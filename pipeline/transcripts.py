@@ -867,6 +867,39 @@ ROLE_LABEL = {"chair": "Chair", "committee member": "Committee member", "sponsor
               "testifier": "Testifier", "staff": "Committee staff", "other": "Speaker", "unknown": "Speaker"}
 SHOW_NAME_AT = ("high", "medium")   # a name assigned with low confidence shows as the speaker's role
 
+def _name_key(s):
+    """Lower case, no punctuation, no single-letter initials, so "F. Bruce Sleeper" matches "Bruce Sleeper"."""
+    words = re.sub(r"[^\w\s'-]", " ", str(s or "")).lower().split()
+    return " ".join(w for w in words if len(w) > 1)
+
+
+def _speaker_links(ld, lds):
+    """Pages on MEPLE a named speaker can link to, by full name only: a legislator's profile first, then an
+    official's "Who testified" profile, then written testimony filed under that name on this bill or a bill
+    heard with it. Two legislators or two officials with the same name get no link."""
+    tiers = [{}, {}, {}]
+    for l in _read(config.OUT / "legislators.json"):
+        tiers[0].setdefault(_name_key(l["name"]), set()).add((f"#/legislator/{l['id']}", "Legislator profile"))
+    idx_p = config.OUT / "profiles" / "index.json"
+    for p in (_read(idx_p) if idx_p.exists() else []):
+        if p.get("type") == "official":
+            tiers[1].setdefault(_name_key(p["name"]), set()).add((f"#/profile/{p['id']}", "Profile on MEPLE"))
+    for n in sorted(lds, key=lambda n: n != ld):          # this bill's letters before a joint bill's
+        bp = config.OUT / "bills" / f"LD{n}.json"
+        for t in (_read(bp).get("testimony", []) if bp.exists() else []):
+            k = _name_key(t.get("name"))
+            if k and k not in tiers[2]:
+                tiers[2][k] = {(f"#/bill/{n}?letter={t['id']}", f"Written testimony from this name on LD {n}")}
+    links = {}
+    for tier in tiers:
+        for k, found in tier.items():
+            if k and k not in links and len(found) == 1:
+                links[k] = next(iter(found))
+            elif k and k not in links:
+                links[k] = None                                 # ambiguous: no link, and lower tiers don't get it
+    return {k: v for k, v in links.items() if v}
+
+
 def publish(ld):
     """Write site/data/transcripts/LD{n}.json for the bill page's Transcripts tab, and list the bill in
     site/data/transcripts/index.json. Only the stretches about the bill are published."""
@@ -907,17 +940,27 @@ def publish(ld):
                              "video": HARMONY_EVENT.format(fk=r["fk"], t=_clock(at(sg["start_ms"], 5))),
                              "turns": lines})
     meetings.sort(key=lambda m: (m["date"], m["start_clock"]))
+    links = _speaker_links(ld, {ld} | {n for m in meetings for n in m["joint_with"]})
+    for m in meetings:
+        for x in m["turns"]:
+            hit = links.get(_name_key(x["who"])) if x["named"] else None
+            if hit:
+                x["link"], x["link_title"] = hit
     out_dir = config.OUT / "transcripts"
     _write(out_dir / f"LD{ld}.json", {
         "ld": ld, "version": 1, "generated": datetime.now().strftime("%Y-%m-%d"),
         "method": f"Transcribed by AssemblyAI ({SPEECH_MODEL}) from the Legislature's video; speakers named by Claude "
-                  f"from what was said in the room. Names assigned with low confidence are shown as roles.",
+                  f"from what was said in the room. Names assigned with low confidence are shown as roles. A name links to a "
+                  f"legislator's or official's profile, or to written testimony filed on the bill, only when the full name matches.",
         "meetings": meetings})
     idx_p = out_dir / "index.json"
     idx = _read(idx_p) if idx_p.exists() else {"lds": []}
     idx["lds"] = sorted(set(idx.get("lds", [])) | {ld})
     _write(idx_p, idx)
     shown = sum(len(m["turns"]) for m in meetings)
+    linked = sorted({x["who"] for m in meetings for x in m["turns"] if x.get("link")})
+    unlinked = sorted({x["who"] for m in meetings for x in m["turns"] if x["named"] and not x.get("link")})
+    print(f"Linked {len(linked)} named speaker(s) to a page on MEPLE. No match for {len(unlinked)}: {', '.join(unlinked) or 'none'}.")
     print(f"Wrote {out_dir / f'LD{ld}.json'}: {len(meetings)} meeting(s), {shown} lines. "
           f"Commit site/data/transcripts and site/index.html, then push to publish.")
 

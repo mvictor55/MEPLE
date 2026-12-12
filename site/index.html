@@ -355,9 +355,9 @@
   select,input,textarea{max-width:100%}
   .tabs{scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .tabs::-webkit-scrollbar{display:none}
-  .tabs.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
-  .tabs.fade-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}
-  .tabs.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+  .tabs.fade-r,.tx-tabs.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+  .tabs.fade-l,.tx-tabs.fade-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}
+  .tabs.fade-l.fade-r,.tx-tabs.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
   .menu-btn{display:none;align-items:center;gap:6px;border:1px solid var(--hairline-2);background:#fff;color:var(--ink-2);border-radius:8px;padding:7px 12px;font-size:14px;font-weight:600}
   .rib-short{display:none}
   .filters-btn{display:none}
@@ -553,16 +553,45 @@
   .g-index{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:6px 0 10px}
   .subh{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600;margin:18px 0 8px}
   /* Hearing transcripts (pilot) */
-  .tx-warn{font-size:14px;color:var(--ink-2);background:var(--amber-soft);border-radius:8px;padding:10px 12px;margin:4px 0 12px}
-  .tx-jump{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-bottom:12px}
+  .tx-warn{font-size:13.5px;color:var(--ink-2);background:var(--amber-soft);border-radius:8px;padding:10px 12px;margin:4px 0 16px;line-height:1.5}
+  .tx-tabs{display:flex;gap:8px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none;padding:2px}
+  .tx-tabs::-webkit-scrollbar{display:none}
+  .tx-tab{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:150px;padding:9px 14px;border:1px solid var(--hairline-2);border-radius:var(--radius);background:var(--card);color:var(--ink-2);font:inherit;text-align:left;cursor:pointer}
+  .tx-tab:hover{border-color:var(--pine-mid)}
+  .tx-tab:focus-visible{outline:2px solid var(--pine-mid);outline-offset:2px}
+  .tx-tab b{font-size:14px;font-weight:600;color:var(--ink)}
+  .tx-tab > span{font-size:12.5px;color:var(--ink-3)}
+  .tx-tab .d-short,.tx-tab .k-short{display:none}
+  .tx-tab.on{border-color:var(--pine);background:var(--pine-soft);box-shadow:inset 0 0 0 1px var(--pine)}
+  .tx-tab.on b{color:var(--pine)}
+  .tx-tab.on > span{color:var(--pine-mid)}
+  .tx-tab .hits{font-style:normal;font-size:11.5px;font-weight:600;background:var(--amber-soft);color:var(--amber-ink);border-radius:999px;padding:1px 8px;margin-top:4px}
+  .tx-tab .hits:empty{display:none}
+  .tx-tab .hits.zero{background:none;color:var(--ink-3);font-weight:500;padding:1px 0}
   .tx-find input{width:100%;border:1px solid var(--hairline-2);border-radius:8px;padding:10px 12px;font-size:14px;outline-color:var(--pine-mid)}
   .tx-count{font-size:13px;color:var(--ink-3);margin-top:6px;min-height:1em}
-  .tx-line{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--hairline);font-size:14.5px;line-height:1.5}
+  .tx-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:13.5px;color:var(--ink-3);padding:10px 0 8px;border-bottom:1px solid var(--hairline-2);margin-top:6px}
+  .tx-meta b{color:var(--ink);font-weight:600}
+  .tx-line{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--hairline);font-size:14.5px;line-height:1.55}
   .tx-lines .tx-line:first-child{border-top:0}
+  .tx-line[hidden],.tx-meeting[hidden]{display:none}
   .tx-t{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;padding-top:2px;white-space:nowrap}
-  .tx-who{font-weight:600;color:var(--ink);margin-right:4px}
+  .tx-t:hover{color:var(--pine-mid)}
+  .tx-who{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:1px}
   .tx-who.role{font-weight:500;color:var(--ink-3);font-style:italic}
-  @media (max-width:640px){ .tx-line{grid-template-columns:1fr;gap:2px} }
+  .tx-who a{color:inherit;text-decoration:underline;text-decoration-color:rgba(26,26,23,.3);text-underline-offset:3px}
+  .tx-who a:hover{color:var(--pine-mid);text-decoration-color:currentColor}
+  .tx-text{display:block;color:var(--ink)}
+  .tx mark{background:#FCE3A6;color:inherit;border-radius:2px;padding:0 1px}
+  @media (max-width:640px){
+    .tx-line{grid-template-columns:1fr;gap:2px}
+    .tx-tabs{gap:6px}
+    .tx-tab{min-width:0;padding:7px 10px;white-space:nowrap}
+    .tx-tab b{font-size:13px}
+    .tx-tab > span{font-size:12px}
+    .tx-tab .d-long,.tx-tab .k-long{display:none}
+    .tx-tab .d-short,.tx-tab .k-short{display:inline}
+  }
 </style>
 </head>
 <body>
@@ -1388,30 +1417,85 @@ function mediaPanel(b, tx){
 }
 // Hearing and work-session transcripts (pilot): machine transcription, speakers named by AI.
 const TX_KIND = {"public hearing":"Public hearing", "work session":"Work session", "other":"Committee meeting"};
+const TX_KIND_SHORT = {"public hearing":"Hearing", "work session":"Work session", "other":"Meeting"};
 function fmtClock(hms){
   const [h, m] = String(hms).split(":").map(Number);
   return `${((h+11)%12)+1}:${String(m).padStart(2,"0")} ${h<12?"am":"pm"}`;
 }
-function txFilter(q){
-  q = q.trim().toLowerCase(); let n = 0;
-  document.querySelectorAll(".tx-line").forEach(el=>{ const hit = !q || el.textContent.toLowerCase().includes(q); el.style.display = hit ? "" : "none"; if(hit && q) n++; });
-  const c = document.getElementById("tx-count"); if(c) c.textContent = q ? `${fmtN(n)} line${n===1?"":"s"} match` : "";
+let txQ = "", txHits = [];
+function txMark(str, q){
+  if(!q) return esc(str);
+  const lo = str.toLowerCase(); let out = "", i = 0, j;
+  while((j = lo.indexOf(q, i)) !== -1){ out += esc(str.slice(i, j)) + "<mark>" + esc(str.slice(j, j + q.length)) + "</mark>"; i = j + q.length; }
+  return out + esc(str.slice(i));
 }
-function transcriptPanels(tx){
-  const ms = tx.meetings||[];
-  const intro = `<div class="panel">
+function txActive(){ const ps = [...document.querySelectorAll(".tx-meeting")]; return Math.max(0, ps.findIndex(p=>!p.hidden)); }
+function txCountLine(){
+  const c = document.getElementById("tx-count"); if(!c) return;
+  if(!txQ){ c.textContent = ""; return; }
+  const i = txActive(), n = txHits[i]||0, others = txHits.reduce((a,b,j)=>a + (j===i ? 0 : b), 0);
+  const here = txHits.length>1 ? " in this meeting" : "";
+  c.textContent = n ? `${fmtN(n)} line${n===1?"":"s"}${here} match${n===1?"es":""}.${others?` ${fmtN(others)} more in the other ${txHits.length===2?"meeting":"meetings"}.`:""}`
+                    : `No lines${here} match.${others?` ${fmtN(others)} in the other ${txHits.length===2?"meeting":"meetings"}.`:""}`;
+}
+function txFilter(q){
+  txQ = q.trim().toLowerCase(); txHits = [];
+  document.querySelectorAll(".tx-meeting").forEach((p, i)=>{
+    let n = 0;
+    p.querySelectorAll(".tx-line").forEach(el=>{
+      const whoBox = el.querySelector(".tx-who"), who = whoBox.querySelector("a") || whoBox, txt = el.querySelector(".tx-text");
+      if(txt.dataset.raw == null){ txt.dataset.raw = txt.textContent; who.dataset.raw = who.textContent; }
+      const hit = !txQ || (who.dataset.raw + " " + txt.dataset.raw).toLowerCase().includes(txQ);
+      el.hidden = !hit;
+      if(hit){ if(txQ) n++; who.innerHTML = txMark(who.dataset.raw, txQ); txt.innerHTML = txMark(txt.dataset.raw, txQ); }
+    });
+    txHits[i] = n;
+    const badge = document.querySelector(`#tx-tab-${i} .hits`);
+    if(badge){ badge.textContent = txQ ? (n ? `${fmtN(n)} match${n===1?"":"es"}` : "No matches") : ""; badge.classList.toggle("zero", !!txQ && !n); }
+  });
+  const strip = document.querySelector(".tx-tabs"); if(strip) strip.dispatchEvent(new Event("scroll"));
+  txCountLine();
+}
+function txShow(i, focus){
+  const tabs = [...document.querySelectorAll(".tx-tab")]; if(!tabs.length) return;
+  i = (i + tabs.length) % tabs.length;
+  tabs.forEach((b,j)=>{ const on = j===i; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; });
+  document.querySelectorAll(".tx-meeting").forEach((p,j)=>{ p.hidden = j!==i; });
+  if(focus) tabs[i].focus();
+  tabs[i].scrollIntoView({block:"nearest", inline:"nearest"});
+  const [path, qs] = location.hash.slice(1).split("?"); const p = new URLSearchParams(qs||"");
+  if(i) p.set("m", String(i)); else p.delete("m");
+  history.replaceState(null, "", "#" + path + (p.toString() ? "?" + p.toString() : ""));
+  txCountLine();
+}
+function txKey(e){
+  const tabs = [...document.querySelectorAll(".tx-tab")], i = tabs.indexOf(document.activeElement); if(i<0) return;
+  const k = {ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:tabs.length-1}[e.key];
+  if(k==null) return; e.preventDefault(); txShow(k, true);
+}
+function txLineHtml(t){
+  return `<div class="tx-line"><a class="tx-t" href="${esc(t.v)}" target="_blank" rel="noopener" title="Watch from here on the Legislature's site">${esc(fmtClock(t.t))}</a><div><span class="tx-who${t.named?"":" role"}">${t.link?`<a href="${esc(t.link)}" title="${esc(t.link_title||"")}">${esc(t.who)}</a>`:esc(t.who)}</span><span class="tx-text">${esc(t.text)}</span></div></div>`;
+}
+function transcriptPanels(tx, params){
+  const ms = tx.meetings||[], many = ms.length>1;
+  const act = Math.min(ms.length-1, Math.max(0, Math.floor(Number(params && params.get("m"))||0)));
+  txQ = ""; txHits = [];
+  const label = m => TX_KIND[m.kind]||"Committee meeting";
+  const tabs = many ? `<div class="tx-tabs" role="tablist" aria-label="Meetings" onkeydown="txKey(event)">${ms.map((m,i)=>`<button type="button" class="tx-tab${i===act?" on":""}" role="tab" id="tx-tab-${i}" aria-controls="tx-p-${i}" aria-selected="${i===act}" tabindex="${i===act?0:-1}" onclick="txShow(${i})"><b><span class="k-long">${esc(label(m))}</span><span class="k-short">${esc(TX_KIND_SHORT[m.kind]||"Meeting")}</span></b><span class="d-long">${esc(fmtDate(m.date))} · ${fmtN(m.minutes)} min</span><span class="d-short">${esc(fmtDate(m.date).replace(/, \d{4}$/, ""))}</span><em class="hits"></em></button>`).join("")}</div>` : "";
+  const meetings = ms.map((m,i)=>`<section class="tx-meeting" id="tx-p-${i}"${many?` role="tabpanel" aria-labelledby="tx-tab-${i}"`:""}${i===act?"":" hidden"}>
+    <div class="tx-meta"><span><b>${esc(label(m))}, ${esc(fmtDate(m.date))}</b> · ${esc(fmtClock(m.start_clock))}–${esc(fmtClock(m.end_clock))} (${fmtN(m.minutes)} min)${(m.joint_with||[]).length?` · Heard with ${m.joint_with.map(n=>`<a href="#/bill/${n}">LD ${n}</a>`).join(", ")}`:""}</span><a href="${esc(m.video)}" target="_blank" rel="noopener">Watch on the Legislature's site ↗</a></div>
+    <div class="tx-lines">${(m.turns||[]).map(txLineHtml).join("")}</div>
+  </section>`).join("");
+  const where = !many ? "this transcript" : ms.length===2 ? "both meetings" : `all ${fmtN(ms.length)} meetings`;
+  return `<div class="panel tx">
     <h2>Hearing and work-session transcripts</h2>
-    <p class="tx-warn"><b>Machine transcript (pilot).</b> The words were transcribed automatically from the Legislature's video, and speakers were named by AI from what was said in the room, such as people introducing themselves or the chair calling on them. Both can be wrong. Where a name wasn't clear, the speaker's role is shown instead. Each time links to that moment in the Legislature's official video.</p>
-    ${ms.length>1?`<div class="tx-jump">${ms.map((m,i)=>`<a href="javascript:void 0" onclick="document.getElementById('tx-${i}').scrollIntoView({behavior:'smooth'})">${esc(TX_KIND[m.kind]||"Committee meeting")}, ${esc(fmtDate(m.date))}</a>`).join("")}</div>`:""}
-    <div class="tx-find"><input type="search" placeholder="Find words in the transcripts" aria-label="Find words in the transcripts" oninput="txFilter(this.value)"></div>
+    <p class="tx-warn"><b>Machine transcript (pilot).</b> The words were transcribed automatically from the Legislature's video, and speakers were named by AI from what was said in the room, such as people introducing themselves or the chair calling on them. Both can be wrong. Where a name wasn't clear, the speaker's role is shown instead. A name links to a legislator's profile or to written testimony only when the full name matches. Each time links to that moment in the Legislature's official video.</p>
+    ${tabs}
+    <div class="tx-find"><input type="search" placeholder="Find words in ${where}" aria-label="Find words in ${where}" oninput="txFilter(this.value)"></div>
     <div class="tx-count" id="tx-count" aria-live="polite"></div>
-  </div>`;
-  const panels = ms.map((m,i)=>`<div class="panel" id="tx-${i}">
-    <h2>${esc(TX_KIND[m.kind]||"Committee meeting")} · ${esc(fmtDate(m.date))}</h2>
-    <div class="src" style="margin:0 0 10px">${esc(fmtClock(m.start_clock))}–${esc(fmtClock(m.end_clock))} (${fmtN(m.minutes)} min)${(m.joint_with||[]).length?` · Heard with ${m.joint_with.map(n=>`<a href="#/bill/${n}">LD ${n}</a>`).join(", ")}`:""} · <a href="${esc(m.video)}" target="_blank" rel="noopener">Watch on the Legislature's site ↗</a></div>
-    <div class="tx-lines">${(m.turns||[]).map(t=>`<div class="tx-line"><a class="tx-t" href="${esc(t.v)}" target="_blank" rel="noopener" title="Watch from here on the Legislature's site">${esc(fmtClock(t.t))}</a><div><span class="tx-who${t.named?"":" role"}">${esc(t.who)}</span> ${esc(t.text)}</div></div>`).join("")}</div>
-  </div>`).join("");
-  return intro + panels + `<div class="src" style="margin:-6px 0 18px">${esc(tx.method||"")} Generated ${esc(fmtDate(tx.generated))}.</div>`;
+    ${meetings}
+  </div>
+  <div class="src" style="margin:-6px 0 18px">${esc(tx.method||"")} Generated ${esc(fmtDate(tx.generated))}.</div>`;
 }
 // "What didn't happen": sentences for bills with no roll calls or no testimony, built from the bill's own record.
 // A bill that died under Joint Rule 310 was reported out unanimously Ought Not to Pass: the journal lists these bills under
@@ -2059,7 +2143,7 @@ async function viewBill(ld, params=new URLSearchParams()){
     body = lobbyingPanel(lob, {sort: params.get("lsort"), csv: true});
   }
   else if(tab==="hearings"){
-    body = transcriptPanels(tx);
+    body = transcriptPanels(tx, params);
   }
   else if(tab==="text"){
     const textLinks = [...docs.map(d=>({label:d.label, url:d.url})), ...amendments.filter(a=>a.url).map(a=>({label:`Amendment ${a.id}${a.status?` (${a.status})`:""}`, url:a.url}))];
@@ -2866,8 +2950,8 @@ function toggleMenu(open){
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") toggleMenu(false); });
 // Tab strips: the active tab is scrolled into view, and a fade marks whichever edge has more tabs hidden.
 function initTabStrips(){
-  document.querySelectorAll(".tabs").forEach(t=>{
-    const on = t.querySelector("a.on");
+  document.querySelectorAll(".tabs, .tx-tabs").forEach(t=>{
+    const on = t.querySelector("a.on, .tx-tab.on");
     if(on && t.scrollWidth > t.clientWidth) t.scrollLeft = on.offsetLeft - (t.clientWidth - on.offsetWidth)/2;
     const fade = () => {
       t.classList.toggle("fade-r", t.scrollLeft + t.clientWidth < t.scrollWidth - 2);
