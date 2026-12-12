@@ -646,25 +646,51 @@
   .hear-app-h{font-size:15px} .hear-app-meta{font-size:13px;color:var(--ink-3);margin:2px 0 4px}
   .hear-app .tx-line{font-size:14px;padding:6px 0}
   .pilot{display:inline-block;vertical-align:middle;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--amber-soft);color:var(--amber-ink);border-radius:5px;padding:2px 7px;margin-left:6px;font-family:inherit}
-  .ask-note{font-size:13.5px;color:var(--ink-2);line-height:1.5;margin:4px 0 12px}
+  .ask{display:flex;flex-direction:column;min-height:420px;scroll-margin-top:80px}
+  .ask-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .ask-about{font-size:13px;color:var(--ink-3)} .ask-about summary{cursor:pointer;text-align:right}
+  .ask-about p{max-width:640px;margin:6px 0 0;line-height:1.5;color:var(--ink-2)}
+  .ask-about[open]{flex-basis:100%} .ask-about[open] summary{text-align:left}
+  .ask-note{font-size:13px;color:var(--ink-3);line-height:1.45;margin:2px 0 10px}
   .ask-status{font-size:14.5px;line-height:1.6}
-  .ask-thread{display:grid;gap:14px;margin-bottom:14px}
-  .ask-thread:empty{display:none}
-  .ask-q{font-weight:600;font-size:15px;color:var(--ink);background:var(--pine-soft);border-radius:10px;padding:9px 13px;justify-self:start}
-  .ask-a{font-size:15px;line-height:1.6;color:var(--ink);padding:4px 2px 0}
+  .ask-thread{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;border:1px solid var(--hairline);border-radius:10px;background:var(--paper);padding:12px 14px;margin-bottom:10px}
+  .ask-empty{margin:auto;text-align:center;display:grid;gap:8px;justify-items:center;padding:12px 0}
+  .ask-empty p{font-size:14.5px;color:var(--ink-2);margin-bottom:2px}
+  .ask-start{border:1px solid var(--hairline-2);background:var(--card);color:var(--pine);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .ask-start:hover{border-color:var(--pine-mid);background:var(--pine-soft)} .ask-start:disabled{opacity:.5;cursor:default}
+  .ask-item > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}
+  .ask-item > summary::-webkit-details-marker{display:none}
+  .ask-item > summary::after{content:"Show answer";font-size:12px;color:var(--ink-3)}
+  .ask-item[open] > summary::after{content:""}
+  .ask-q{font-weight:600;font-size:14.5px;color:var(--ink);background:var(--pine-soft);border-radius:10px;padding:7px 12px}
+  .ask-a{font-size:15px;line-height:1.6;color:var(--ink);padding:8px 2px 0}
   .ask-a p{margin:0 0 10px} .ask-a ul,.ask-a ol{margin:0 0 10px 20px} .ask-a li{margin:3px 0}
-  .ask-a h4{font-size:15px;font-weight:700;margin:14px 0 4px}
+  .ask-a h4{font-size:15px;font-weight:700;margin:14px 0 4px} .ask-a h4:first-child{margin-top:2px}
+  .ask-cut{font-size:13px;color:var(--amber-ink);background:var(--amber-soft);border-radius:6px;padding:5px 9px}
+  .ask-meta{font-size:12px;color:var(--ink-3);margin:2px 0 4px}
   .cites{white-space:normal}
   .cite{display:inline-block;font-size:11.5px;font-weight:600;line-height:1.3;background:var(--paper);border:1px solid var(--hairline-2);color:var(--pine);border-radius:999px;padding:0 7px;margin:0 0 0 3px;vertical-align:1px;text-decoration:none}
+  .ask-thread .cite{background:var(--card)}
   .cite:hover{border-color:var(--pine-mid);text-decoration:none}
-  .ask-wait{font-size:14px;color:var(--ink-3);padding:6px 2px}
+  .ask-wait{font-size:14px;color:var(--ink-3);padding:8px 2px}
   .ask-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pine-mid);animation:askpulse 1s ease-in-out infinite alternate;vertical-align:1px}
   @keyframes askpulse{from{opacity:.25}to{opacity:1}}
-  .ask-err{font-size:14px;color:var(--oppose-ink);padding:6px 2px}
-  .ask-form textarea{width:100%;border:1px solid var(--hairline-2);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;resize:vertical;outline-color:var(--pine-mid)}
+  .ask-err{font-size:14px;color:var(--oppose-ink);padding:8px 2px}
+  .ask-row{display:flex;gap:8px;align-items:stretch}
+  .ask-row textarea{flex:1;min-width:0;border:1px solid var(--hairline-2);border-radius:10px;padding:9px 12px;font:inherit;font-size:15px;resize:none;outline-color:var(--pine-mid)}
+  .ask-row .btn-main{padding:0 20px;border-radius:10px}
   .ask-actions{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
   .ask-left{margin-left:auto;font-size:13px;color:var(--ink-3)}
-  .ask-actions button:disabled{opacity:.5;cursor:default}
+  .ask-form button:disabled{opacity:.5;cursor:default}
+  .ask > .src{margin-top:6px} .ask > .src:empty{display:none}
+  @media (max-width:640px){
+    .panel.ask{padding:14px 12px}
+    .ask-thread{padding:10px 11px}
+    .ask-row textarea{font-size:16px}      /* phones zoom the page for smaller text boxes */
+    .ask-row .btn-main{padding:0 14px}
+    .ask-actions{flex-wrap:nowrap} .ask-left{text-align:right}
+    .ask-start{font-size:13.5px;padding:6px 12px}
+  }
   .tx-chip:hover{border-color:var(--pine-mid)}
   .tx-chip.on{background:var(--pine);border-color:var(--pine);color:#fff} .tx-chip.on span{color:#DCEBE3}
   .tx-filterbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13.5px;background:var(--pine-soft);color:var(--pine);border-radius:8px;padding:8px 12px;margin:12px 0 0}
@@ -1877,31 +1903,36 @@ async function accessStatus(){
 }
 function accessSave(e){ e.preventDefault(); const v = document.getElementById("access-key").value.trim(); if(v){ setAskKey(v); accessStatus(); } }
 
+// One source tag from an answer -> where it links and what the chip says. Tags that match no real record give null.
 function askCite(tag, b, tx){
   const ld = b.ld;
-  if(tag==="B") return `<a class="cite" href="#/bill/${ld}?tab=votes" title="The Legislature's record for this bill">Legislature's record</a>`;
-  if(tag==="S") return `<a class="cite" href="#/bill/${ld}?tab=testimony" title="MEPLE's synthesis of the written testimony">Synthesis</a>`;
-  if(tag==="L") return `<a class="cite" href="#/bill/${ld}?tab=lobbying" title="Lobbying disclosures">Lobbying</a>`;
+  if(tag==="B") return {href:`#/bill/${ld}?tab=votes`, title:"The Legislature's record for this bill", label:"Legislature's record"};
+  if(tag==="T") return {href:`#/bill/${ld}?tab=testimony`, title:"MEPLE's count of the written testimony", label:"Testimony count"};
+  if(tag==="S") return {href:`#/bill/${ld}?tab=testimony`, title:"MEPLE's synthesis of the written testimony", label:"Synthesis"};
+  if(tag==="L") return {href:`#/bill/${ld}?tab=lobbying`, title:"Lobbying disclosures", label:"Lobbying"};
   let m = /^W:(\d+)$/.exec(tag);
-  if(m){ const t = (b.testimony||[]).find(x=>String(x.id)===m[1]); return t ? `<a class="cite" href="#/bill/${ld}?letter=${m[1]}" title="Written testimony">${esc(t.name||t.organization||"Letter")}</a>` : ""; }
+  if(m){ const t = (b.testimony||[]).find(x=>String(x.id)===m[1]); return t ? {href:`#/bill/${ld}?letter=${m[1]}`, title:"Written testimony", label:t.name||t.organization||"Letter"} : null; }
   m = /^H:(\d+)-(\d+)$/.exec(tag);
-  if(m){ const mt = tx && tx.meetings && tx.meetings[+m[1]], ln = mt && (mt.turns||[])[+m[2]];
-    const kind = mt ? (mt.kind==="work session" ? "Work session" : "Hearing") : "Hearing";
-    if(!ln) return "";
-    return `<a class="cite" href="#/bill/${ld}?tab=hearings&m=${m[1]}&l=${m[2]}" title="${esc(ln ? `${ln.who}, ${fmtDate(mt.date)}` : "Hearing transcript")}">${kind}${ln?" "+esc(fmtClock(ln.t)):""}</a>`; }
-  return esc(`[${tag}]`);
+  if(m){ const mt = tx && tx.meetings && tx.meetings[+m[1]], ln = mt && (mt.turns||[])[+m[2]]; if(!ln) return null;
+    return {href:`#/bill/${ld}?tab=hearings&m=${m[1]}&l=${m[2]}`, title:`${ln.who}, ${fmtDate(mt.date)}`, label:`${mt.kind==="work session"?"Work session":"Hearing"} ${fmtClock(ln.t)}`}; }
+  return null;
 }
-// A little Markdown (headings, lists, bold) plus source tags turned into links.
+// A little Markdown (headings, lists, bold) plus source tags turned into links. Tags that sit side by side are
+// shown as one group, and two that would read the same (two lines in the same minute) are shown once.
 function askMd(text, b, tx){
-  const inline = s => esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
-    .replace(/\[((?:W:\d+|H:\d+-\d+|[BSL])(?:\s*[,;]\s*(?:W:\d+|H:\d+-\d+|[BSL]))*)\]/g, (_, inner)=>`<span class="cites">${inner.split(/\s*[,;]\s*/).map(t=>askCite(t, b, tx)).join("")}</span>`);
+  const TAG = "(?:W:\\d+|H:\\d+-\\d+|[BTSL])", GROUP = new RegExp(`\\[${TAG}(?:\\s*[,;]\\s*${TAG})*\\](?:\\s*\\[${TAG}(?:\\s*[,;]\\s*${TAG})*\\])*`, "g");
+  const inline = s => esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(GROUP, grp=>{
+    const seen = new Set(), chips = [];
+    for(const t of grp.match(new RegExp(TAG, "g"))){ const c = askCite(t, b, tx); if(c && !seen.has(c.label)){ seen.add(c.label); chips.push(`<a class="cite" href="${esc(c.href)}" title="${esc(c.title)}">${esc(c.label)}</a>`); } }
+    return chips.length ? `<span class="cites">${chips.join("")}</span>` : "";
+  });
   const out = []; let list = null, para = [];
   const flushP = ()=>{ if(para.length){ out.push(`<p>${inline(para.join(" "))}</p>`); para = []; } };
   const flushL = ()=>{ if(list){ out.push(`<${list.tag}>${list.items.map(i=>`<li>${inline(i)}</li>`).join("")}</${list.tag}>`); list = null; } };
   for(const raw of String(text||"").split(/\r?\n/)){
     const line = raw.trim(); let m;
     if(!line){ flushP(); flushL(); continue; }
-    if((m = /^#{1,4}\s+(.*)$/.exec(line))){ flushP(); flushL(); out.push(`<h4>${inline(m[1].replace(/\*\*/g,""))}</h4>`); continue; }
+    if((m = /^#{1,4}\s+(.*)$/.exec(line)) || (m = /^\*\*([^*]+)\*\*:?$/.exec(line))){ flushP(); flushL(); out.push(`<h4>${inline(m[1].replace(/\*\*/g,""))}</h4>`); continue; }
     if((m = /^[-*•]\s+(.*)$/.exec(line)) || (m = /^\d+[.)]\s+(.*)$/.exec(line))){
       flushP(); const tag = /^\d/.test(line) ? "ol" : "ul";
       if(!list || list.tag!==tag){ flushL(); list = {tag, items:[]}; }
@@ -1912,43 +1943,71 @@ function askMd(text, b, tx){
   flushP(); flushL();
   return out.join("");
 }
-function askItemHtml(it, b, tx){
+// One question and its answer. Earlier ones fold down to the question so the latest is easy to find.
+function askItemHtml(it, b, tx, latest){
   const q = it.mode==="brief" ? "Brief me on this bill" : it.q;
+  const meta = it.a ? [it.of ? `Read ${fmtN(it.letters)} of ${fmtN(it.of)} letters${it.passages?` and ${fmtN(it.passages)} hearing passages`:""}` : "", it.secs ? `${it.secs} s` : ""].filter(Boolean).join(" · ") : "";
   const body = it.error ? `<div class="ask-err">${esc(it.error)}</div>`
-    : it.a ? `<div class="ask-a">${askMd(it.a, b, tx)}</div>`
+    : it.a ? `<div class="ask-a">${askMd(it.a, b, tx)}${it.cut?`<p class="ask-cut">This answer reached its length limit. Ask a follow-up for the rest.</p>`:""}${meta?`<div class="ask-meta">${esc(meta)}</div>`:""}</div>`
     : `<div class="ask-wait"><span class="ask-dot"></span> <span class="ask-wait-t">${esc(it.status||"Starting…")}</span></div>`;
-  return `<div class="ask-item"><div class="ask-q">${esc(q)}</div>${body}</div>`;
+  return `<details class="ask-item"${latest?" open":""}><summary><span class="ask-q">${esc(q)}</span></summary>${body}</details>`;
 }
+const ASK_STARTERS = ["What were the main arguments on each side?", "What did the committee decide, and why?", "Which organizations weighed in, and where did they stand?"];
+function askThreadHtml(b, tx){
+  const thread = ASK_THREADS[b.ld] || [];
+  if(thread.length) return thread.map((it,i)=>askItemHtml(it, b, tx, i===thread.length-1)).join("");
+  return `<div class="ask-empty"><p>Ask anything about LD ${b.ld}, or start here:</p>
+    ${ASK_STARTERS.map((q,i)=>`<button type="button" class="ask-start" onclick="askStart(${i})">${esc(q)}</button>`).join("")}</div>`;
+}
+function askStart(i){ const box = document.getElementById("ask-q"); if(box){ box.value = ASK_STARTERS[i]; askSend("ask"); } }
+// Size the panel to the window so the answers scroll inside it and the question box stays in view.
+function askFit(scrollTo){
+  const p = document.getElementById("ask-panel"), nav = document.querySelector("nav.tabs"), head = document.querySelector("header.site"); if(!p) return;
+  const hh = head ? head.offsetHeight : 0, nh = nav ? nav.offsetHeight : 0;
+  p.style.height = Math.max(420, Math.min(860, window.innerHeight - hh - nh - 44)) + "px";
+  if(scrollTo && nav) window.scrollTo({top: nav.getBoundingClientRect().top + window.scrollY - hh - 6});
+}
+window.addEventListener("resize", ()=>askFit(false));
 let ASK_CTX = null;   // the bill and transcript the open Ask tab is showing
 function askPanel(b, tx){
   ASK_CTX = {b, tx};
-  const thread = ASK_THREADS[b.ld] || [];
-  setTimeout(askRefreshMe, 0);
+  setTimeout(()=>{ askRefreshMe(); askFit(true); askScroll(); }, 0);
   return `<div class="panel ask" id="ask-panel">
-    <h2>Ask about LD ${b.ld} <span class="pilot">Pilot</span></h2>
-    <p class="ask-note">Answers are written by Claude, an AI model, from MEPLE's records for this bill: the Legislature's record, written testimony, the testimony synthesis and any hearing transcripts. Each statement links to its source; check them before relying on an answer. Your question is sent to Claude through AssemblyAI to be answered, so leave out personal details. MEPLE keeps only a count of questions, not the questions or answers.</p>
-    <div class="ask-thread" id="ask-thread">${thread.map(it=>askItemHtml(it, b, tx)).join("")}</div>
+    <div class="ask-head"><h2>Ask about LD ${b.ld} <span class="pilot">Pilot</span></h2>
+      <details class="ask-about"><summary>How this works</summary><p>Answers are written by Claude, an AI model, from MEPLE's records for this bill: the Legislature's record, written testimony, the testimony synthesis and any hearing transcripts. For a bill with many letters, Claude reads the ones that best match your question, taking from each position in turn. Your question is sent to Claude through AssemblyAI to be answered, so leave out personal details. MEPLE keeps only a count of questions, not the questions or answers. During the pilot each visitor gets a few questions a day.</p></details></div>
+    <p class="ask-note">Answers are AI-written from MEPLE's records and can be wrong. Each statement links to its source.</p>
+    <div class="ask-thread" id="ask-thread">${askThreadHtml(b, tx)}</div>
     <div class="ask-form">
-      <textarea id="ask-q" rows="3" placeholder="Ask about LD ${b.ld}. For example: What were opponents' main concerns, and did anyone at the hearing respond to them?" onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();askSend('ask')}"></textarea>
+      <div class="ask-row">
+        <textarea id="ask-q" rows="2" placeholder="Ask about LD ${b.ld}…" aria-label="Your question about LD ${b.ld}" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();askSend('ask')}"></textarea>
+        <button type="button" class="btn-main" onclick="askSend('ask')">Ask</button>
+      </div>
       <div class="ask-actions">
         <button type="button" class="btn-plain" onclick="askSend('brief')">Brief me on this bill</button>
         <span id="ask-left" class="ask-left"></span>
-        <button type="button" class="btn-main" onclick="askSend('ask')">Ask</button>
       </div>
     </div>
     <div class="src" id="ask-who"></div>
   </div>`;
 }
+// Inside the answers box: while waiting, show the newest question; once answered, start at the top of the answer.
+function askScroll(){
+  const box = document.getElementById("ask-thread"); if(!box) return;
+  const last = box.querySelector(".ask-item:last-child"); if(!last) return;
+  box.scrollTop = last.querySelector(".ask-a, .ask-err") ? Math.max(0, last.offsetTop - box.offsetTop - 4) : box.scrollHeight;
+}
 async function askRefreshMe(){
   const left = document.getElementById("ask-left"), whoEl = document.getElementById("ask-who"); if(!left) return;
   const me = await askState();
   if(!me.on){ left.textContent = "Ask isn't switched on right now."; return; }
-  left.textContent = me.full ? "MEPLE has reached today's limit for everyone" : `${fmtN(me.remaining)} of ${fmtN(me.daily)} question${me.daily===1?"":"s"} left today`;
-  whoEl.innerHTML = me.name ? `Using the access key for ${esc(me.name)} · <a href="#/access">Change</a>` : `Each visitor gets ${fmtN(me.daily)} questions a day during the pilot. <a href="#/access">Have an access key?</a>`;
+  left.textContent = me.full ? "Today's limit for everyone is reached" : `${fmtN(me.remaining)} of ${fmtN(me.daily)} questions left today`;
+  whoEl.innerHTML = me.name ? `Using the access key for ${esc(me.name)} · <a href="#/access">Change</a>` : "";
+  askFit(false);
 }
 function askRender(){
   const el = document.getElementById("ask-thread"); if(!el || !ASK_CTX) return;
-  el.innerHTML = (ASK_THREADS[ASK_CTX.b.ld]||[]).map(it=>askItemHtml(it, ASK_CTX.b, ASK_CTX.tx)).join("");
+  el.innerHTML = askThreadHtml(ASK_CTX.b, ASK_CTX.tx);
+  askScroll();
 }
 async function askSend(mode){
   if(askBusy || !ASK_CTX) return;
@@ -1958,7 +2017,7 @@ async function askSend(mode){
   const history = thread.filter(it=>it.a).slice(-3).map(it=>({q: it.mode==="brief" ? "Brief me on this bill" : it.q, a: it.a}));
   const it = {mode, q, status:`Gathering LD ${ld}'s records…`}; thread.push(it);
   if(box && mode==="ask") box.value = "";
-  askBusy = true; document.querySelectorAll(".ask-actions button").forEach(x=>x.disabled = true);
+  askBusy = true; document.querySelectorAll("#ask-panel .ask-form button, .ask-start").forEach(x=>x.disabled = true);
   askRender(); const t0 = Date.now(); let found = "";
   const tick = setInterval(()=>{ const s = Math.round((Date.now()-t0)/1000); const w = document.querySelector(".ask-item:last-child .ask-wait-t"); if(w) w.textContent = `${found || "Claude is reading the records"}… ${s} s`; }, 1000);
   try {
@@ -1974,7 +2033,7 @@ async function askSend(mode){
         const line = buf.slice(0, nl).trim(); buf = buf.slice(nl+1); if(!line) continue;
         const ev = JSON.parse(line);
         if(ev.type==="context") found = `Claude is reading ${fmtN(ev.letters)} of ${fmtN(ev.of)} letters${ev.passages?` and ${fmtN(ev.passages)} hearing passages`:""}`;
-        if(ev.type==="answer"){ it.a = ev.text; if(ASK_ME) ASK_ME.remaining = ev.remaining; }
+        if(ev.type==="answer"){ Object.assign(it, {a: ev.text, cut: ev.cut, secs: ev.secs, letters: ev.letters, of: ev.of, passages: ev.passages}); if(ASK_ME) ASK_ME.remaining = ev.remaining; }
         if(ev.type==="error") it.error = ev.message;
       }
     }
@@ -1982,9 +2041,8 @@ async function askSend(mode){
   } catch(e){ it.error = e.message || "Something went wrong."; }
   finally {
     clearInterval(tick); askBusy = false;
-    document.querySelectorAll(".ask-actions button").forEach(x=>x.disabled = false);
+    document.querySelectorAll("#ask-panel .ask-form button").forEach(x=>x.disabled = false);
     askRender(); askRefreshMe();
-    const last = document.querySelector(".ask-item:last-child"); if(last) last.scrollIntoView({block:"nearest", behavior:"smooth"});
   }
 }
 // "What didn't happen": sentences for bills with no roll calls or no testimony, built from the bill's own record.

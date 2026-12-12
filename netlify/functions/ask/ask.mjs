@@ -29,7 +29,7 @@ const GATEWAY = process.env.ASK_GATEWAY_URL || "https://llm-gateway.assemblyai.c
 const MODEL = process.env.ASK_MODEL || "claude-opus-5-5";
 const DAILY_TOTAL = Number(process.env.ASK_DAILY_TOTAL || 150);
 const DAILY_VISITOR = Number(process.env.ASK_DAILY_PER_VISITOR || 5);
-const MAX_TOKENS = { ask: 900, brief: 1500 };
+const MAX_TOKENS = { ask: 1300, brief: 2400 };   // room to finish; the prompts ask for much less
 const CLAUDE_TIMEOUT_MS = 50_000;          // Netlify ends a streaming function at 60 seconds
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -105,9 +105,17 @@ async function callClaude(messages, maxTokens, signal) {
   if (r.status === 429) throw Object.assign(new Error("Claude is busy right now (the per-minute limit is shared). Please try again in a minute."), { user: true });
   if (!r.ok) throw new Error(`The model call failed (${r.status}): ${(await r.text()).slice(0, 300)}`);
   const out = await r.json();
-  const text = out.choices?.[0]?.message?.content;
-  if (!text) throw new Error("The model returned an empty answer.");
-  return { text: typeof text === "string" ? text : text.map(p => p.text || "").join(""), usage: out.usage || {} };
+  const content = out.choices?.[0]?.message?.content;
+  if (!content) throw new Error("The model returned an empty answer.");
+  let text = typeof content === "string" ? content : content.map(p => p.text || "").join("");
+  // If the answer ran into the length limit, end it at its last complete line or sentence and say so.
+  const cut = ["length", "max_tokens"].includes(out.choices?.[0]?.finish_reason);
+  if (cut) {
+    const lines = text.trimEnd().split("\n"), last = lines.pop() || "";
+    const ended = last.match(/^[\s\S]*[.!?:)\]](?=\s|$)/);          // the part of the last line that is complete
+    text = (ended ? [...lines, ended[0]] : lines).join("\n").trimEnd() || text;
+  }
+  return { text, cut, usage: out.usage || {} };
 }
 
 export default async (req, context) => {
@@ -151,6 +159,7 @@ export default async (req, context) => {
       const send = o => { try { ctrl.enqueue(enc.encode(JSON.stringify(o) + "\n")); } catch {} };
       const beat = setInterval(() => send({ type: "wait" }), 4000);
       const abort = new AbortController(), timer = setTimeout(() => abort.abort(), CLAUDE_TIMEOUT_MS);
+      const began = Date.now();
       try {
         send({ type: "start" });
         let docs;
@@ -170,7 +179,8 @@ export default async (req, context) => {
         const now = await usage(store, user);        // read again: others may have asked while Claude was working
         await store.setJSON(`${d}/${user.hash}`, { ...now.mine, tokens_in: now.mine.tokens_in + tin, tokens_out: now.mine.tokens_out + tout });
         await store.setJSON(`${d}/_total`, { ...now.all, tokens_in: now.all.tokens_in + tin, tokens_out: now.all.tokens_out + tout });
-        send({ type: "answer", text: out.text, remaining: Math.max(0, user.daily - mine.count),
+        send({ type: "answer", text: out.text, cut: out.cut, secs: Math.round((Date.now() - began) / 1000),
+               letters: ctx.stats.letters, of: ctx.stats.of, passages: ctx.stats.passages, remaining: Math.max(0, user.daily - mine.count),
                cached: out.usage.prompt_tokens_details?.cached_tokens || 0 });
       } catch (e) {
         const message = e.name === "AbortError" ? "That took too long to answer. Try a narrower question."

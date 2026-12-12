@@ -5,7 +5,7 @@
 // Then: the letters and hearing passages that best match the question, taken in turn from each position so one
 // side can't crowd out the other, until a token budget is used. "Brief me" picks representative letters instead.
 //
-// Every record carries a tag the answer must cite: [B] the Legislature's record, [S] the synthesis,
+// Every record carries a tag the answer must cite: [B] the Legislature's record, [T] MEPLE's testimony counts, [S] the synthesis,
 // [W:<id>] a letter, [H:<meeting>-<line>] a line of a hearing transcript, [L] lobbying disclosures.
 
 export const BUDGET = { roster: 3500, synthesis: 8000, lobbying: 1200, letters: 18000, hearing: 10000 };   // tokens
@@ -96,9 +96,9 @@ function recordText(b, L, letters) {
     (b.chamber_actions || []).length ? "Floor actions: " + b.chamber_actions.map(a => `${a.date} ${a.chamber}: ${clip(a.action, 220)}`).join("; ") + "." : "",
     (b.roll_calls || []).length ? "Roll calls: " + b.roll_calls.map(r => `${r.date || ""} ${r.chamber || ""} ${r.description || r.motion || ""}: yes ${r.yeas ?? r.yes ?? "?"}, no ${r.nays ?? r.no ?? "?"}`).join("; ") + "." : "No roll-call votes recorded.",
     (b.amendments || []).length ? "Amendments: " + b.amendments.map(a => `${a.label || a.id || ""} ${a.status || ""}`.trim()).join("; ") + "." : "",
-    `Written testimony on MEPLE: ${letters.length} letters; ${c.support} support, ${c.oppose} oppose, ${c.neutral} neither for nor against${c.unclear ? `, ${c.unclear} unclear` : ""}${c.none ? `, ${c.none} with no position recorded` : ""}. Most positions were inferred by a model from each letter's text.`,
   ];
-  return lines.filter(Boolean).join("\n");
+  return lines.filter(Boolean).join("\n") + "\n\n" +
+    `[T] MEPLE's count of the written testimony: ${letters.length} letters; ${c.support} support, ${c.oppose} oppose, ${c.neutral} neither for nor against${c.unclear ? `, ${c.unclear} unclear` : ""}${c.none ? `, ${c.none} with no position recorded` : ""}. Most positions were inferred by a model from each letter's text.`;
 }
 
 function rosterText(letters) {
@@ -231,11 +231,11 @@ export function systemPrompt(ld) {
 
 Rules:
 - Use only the records provided. If they don't answer the question, say so plainly and say what record would. Never fill gaps from memory.
-- Cite every factual statement with the tag of the record it comes from, in square brackets, exactly as given: [B], [S], [L], [W:<id>] or [H:<meeting>-<line>]. Use only tags that appear in the records.
+- Cite every factual statement with the tag of the record it comes from, in square brackets, exactly as given: [B], [T], [S], [L], [W:<id>] or [H:<meeting>-<line>]. Use only tags that appear in the records. One or two tags per statement is enough; don't repeat the same tag within a sentence.
 - Be balanced. When testimony disagrees, give each side's strongest points fairly and say how many letters took each position. Don't take a side or say how anyone should vote.
 - Letter positions were mostly inferred by a model; hearing transcripts are machine transcripts whose speaker names can be wrong. Say so when an answer rests on them.
 - Members of the public: describe what they said; don't speculate about them.
 - Plain English, short paragraphs or short bulleted lists. Keep answers under about 250 words unless asked for more.`;
 }
 
-export const BRIEF_REQUEST = (ld) => `Write a one-page research brief on LD ${ld} for a legislator, under about 450 words, with these short sections: What it does; Where it stands; What testimony said (each side's main arguments and how many letters took each position); What came up at the hearing and in work sessions (if transcribed); Open questions. Cite every statement.`;
+export const BRIEF_REQUEST = (ld) => `Write a short research brief on LD ${ld} for a legislator: at most 350 words, in these sections, each a few short bullets or two or three sentences: What it does; Where it stands; What testimony said (each side's two or three main arguments, with how many letters took each position); At the hearing and work sessions (only if transcribed); Open questions (at most three). Cite every statement, and finish every section.`;
