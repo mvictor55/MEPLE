@@ -1,0 +1,12 @@
+{
+  "_how": "Fixes applied every time the transcript is published. rename: a speaker label that was wrong. role_only: people who asked to be shown by role, not by name. text: [wrong, right] word fixes, each checked against the video or the roster before adding.",
+  "676": {
+    "rename": {},
+    "role_only": [],
+    "text": [
+      ["Senator Fearing", "Senator Farrin"],
+      ["Representative Perry", "Representative Parry"],
+      ["Representative Ankles", "Representative Ankeles"]
+    ]
+  }
+}

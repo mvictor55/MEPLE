@@ -900,15 +900,127 @@ def _speaker_links(ld, lds):
     return {k: v for k, v in links.items() if v}
 
 
+# Hearing parts, from the chair's own announcements ("we will move into opposition"). A line that names three or
+# more parts is the chair describing the order of the day, not moving on, and is skipped.
+PARTS = [("support", r"\bin support\b|\bsupport of\b|\bthose in support\b|\bmove (?:in)?to support\b", "In support"),
+         ("opposition", r"\bopposition\b|\bin opposition\b|\bopposed\b", "In opposition"),
+         ("neither", r"\bneither for nor against\b", "Neither for nor against"),
+         ("online", r"\bonline\b", "Online")]
+PART_MOVE = re.compile(r"\b(?:move|moving|moved)\s+(?:on\s+)?(?:in)?to\b|\bentertain\b|\bwe(?:'ll| will|'d) (?:now )?(?:take|hear|open)\b", re.I)
+MOTION = re.compile(r"\bmotion\b|\bi move\b|^\W*second(?:ed)?\b|\band a second\b|\bought (?:not )?to pass\b|\bnot to pass\b|\boff the table\b|"
+                    r"\btabled\b|\bto table\b|\ball (?:those )?in favor\b|\bunanimous(?:ly)?\b|\broll call\b|\bcarries\b", re.I)
+CORRECTIONS = Path(__file__).with_name("transcript_corrections.json")
+
+
+def _corrections(ld):
+    """Fixes Matt has approved: {"676": {"rename": {old: new}, "role_only": [names], "text": [[wrong, right], ...]}}."""
+    c = _read(CORRECTIONS).get(str(ld), {}) if CORRECTIONS.exists() else {}
+    return c.get("rename", {}), {_name_key(n) for n in c.get("role_only", [])}, c.get("text", [])
+
+
+def _chapters(lines):
+    """Parts of a public hearing, each starting at the chair line that announces it. A part nobody but the
+    committee spoke in (the chair asks, then "seeing none") is dropped."""
+    chs = [{"i": 0, "part": "opening", "label": "Opening and sponsors"}]
+    for i, x in enumerate(lines):
+        if x["role"] != "chair":
+            continue
+        text = re.split(r"seeing none,?", x["text"], flags=re.I)[-1]   # "...in opposition? Seeing none, we'd entertain..."
+        found = [(m.start(), key, label) for key, rx, label in PARTS for m in re.finditer(rx, text, re.I)]
+        if len({k for _, k, _ in found}) >= 3:            # "we'll take those in support, then opposition, then..."
+            continue
+        moves = list(PART_MOVE.finditer(text))
+        after = sorted(f for f in found if moves and f[0] >= moves[-1].end())
+        if not after:
+            continue
+        _, key, label = after[0]                          # the part named right after "move into" / "entertain"
+        if key != chs[-1]["part"]:
+            chs.append({"i": i, "part": key, "label": label})
+    kept = []
+    for n, c in enumerate(chs):
+        stop = chs[n + 1]["i"] if n + 1 < len(chs) else len(lines)
+        if c["part"] == "opening" or any(x["role"] not in ("chair", "committee member") for x in lines[c["i"]:stop]):
+            kept.append(c)
+    for c in kept:
+        c["t"], c["v"] = lines[c["i"]]["t"], lines[c["i"]]["v"]
+    return kept
+
+
+UNNAMED = {"chair": "Chair", "committee member": "Unnamed committee members", "sponsor": "Unnamed sponsors",
+           "staff": "Committee staff"}
+UNNAMED_OTHER = "Unnamed speakers"
+MIN_UNNAMED_SECS = 15     # a few unnamed "thank you"s don't make a speaker worth listing
+
+
+def _speakers(lines, chapters):
+    """Who spoke, grouped: the committee, sponsors, then everyone else by the part of the hearing they first spoke
+    in (or "Others" in a work session), with minutes spoken. Unnamed voices are counted, not listed."""
+    for n, c in enumerate(chapters):
+        stop = chapters[n + 1]["i"] if n + 1 < len(chapters) else len(lines)
+        for x in lines[c["i"]:stop]:
+            x["c"] = n
+    people = {}
+    for i, x in enumerate(lines):
+        unnamed = not x["named"]
+        if x["role"] in ("chair", "committee member"):
+            group = "Committee"
+        elif x["role"] == "sponsor":
+            group = "Sponsors"
+        elif x["role"] == "staff":
+            group = "Committee staff"
+        else:
+            group = chapters[x["c"]]["label"] if chapters else "Others"
+        scoped = unnamed and group not in ("Committee", "Sponsors", "Committee staff")
+        label = (UNNAMED.get(x["role"], UNNAMED_OTHER) if unnamed else x["who"])
+        key = (label, x.get("c") if scoped else None) if unnamed else (x["who"],)
+        p = people.get(key)
+        if not p:
+            p = people[key] = {"who": [], "label": label, "named": not unnamed, "group": group, "secs": 0, "lines": 0,
+                               "first": i, "_voices": set()}
+            if scoped and "c" in x:
+                p["c"] = x["c"]
+            if x.get("link"):
+                p["link"], p["link_title"] = x["link"], x["link_title"]
+        if x["who"] not in p["who"]:
+            p["who"].append(x["who"])
+        p["secs"] += x["_d"]
+        p["lines"] += 1
+        p["_voices"].update(x["_voices"])
+    order = ["Committee", "Sponsors"] + [c["label"] for c in chapters] + ["Others", "Committee staff"]
+    groups = []
+    for g in dict.fromkeys(order):
+        ps = [p for p in people.values() if p.get("group") == g
+              and (p["named"] or p["label"] == "Chair" or p["secs"] >= MIN_UNNAMED_SECS)]
+        if not ps:
+            continue
+        ps.sort(key=lambda p: (not p["named"], p["first"]))
+        for p in ps:
+            if not p["named"] and p["label"] != "Chair":
+                p["voices"] = len(p["_voices"])
+            if p["named"]:
+                p["who"] = p["who"][0]
+            del p["_voices"], p["group"]
+            p["secs"] = round(p["secs"])
+        groups.append({"group": g, "people": ps})
+    return groups
+
+
 def publish(ld):
     """Write site/data/transcripts/LD{n}.json for the bill page's Transcripts tab, and list the bill in
-    site/data/transcripts/index.json. Only the stretches about the bill are published."""
+    site/data/transcripts/index.json. Only the stretches about the bill are published.
+
+    A speaker's name is shown only when Claude was fairly sure of it AND it matches a legislator, an official's
+    profile, or written testimony filed on the bill; everyone else is shown by role. Approved fixes in
+    pipeline/transcript_corrections.json are applied every time."""
     ld = int(ld)
     names_p, seg_p = _ld_dir(ld) / "names.json", _ld_dir(ld) / "segments.json"
     if not names_p.exists():
         sys.exit(f"No names yet; run: python -m pipeline.transcripts name {ld} --yes")
     names, segs = _read(names_p), _read(seg_p)
     recs = {r["rec_id"]: r for r in _recordings(ld)}
+    rename, role_only, text_fixes = _corrections(ld)
+    links = _speaker_links(ld, {ld} | {n for ss in segs.values() for sg in ss for n in sg.get("joint_with", [])})
+    unmatched = set()
     meetings = []
     for rid, turns in names.items():
         r = recs[rid]
@@ -919,48 +1031,76 @@ def publish(ld):
             for t in turns:
                 if not (sg["start_ms"] <= t["start"] <= sg["end_ms"]) or t.get("kind") != sg["kind"]:
                     continue
-                named = bool(t.get("name")) and t.get("confidence") in SHOW_NAME_AT
-                who = t["name"] if named else ROLE_LABEL.get(t.get("role") or "unknown", "Speaker")
+                role = t.get("role") or "unknown"
+                name = rename.get(t.get("name") or "", t.get("name"))
+                hit = links.get(_name_key(name)) if name else None
+                named = bool(name) and t.get("confidence") in SHOW_NAME_AT and _name_key(name) not in role_only and bool(hit)
+                if name and t.get("confidence") in SHOW_NAME_AT and not hit:
+                    unmatched.add(name)
+                who = name if named else ROLE_LABEL.get(role, "Speaker")
+                text = t["text"]
+                for wrong, right in text_fixes:
+                    text = re.sub(rf"\b{re.escape(wrong)}\b", right, text)
+                secs = max(0, (t.get("end", t["start"]) - t["start"]) / 1000)
                 # Consecutive turns by the same named person read as one; unnamed ones join only
                 # when the voice label also matches, so two different testifiers never merge.
                 key = (who, None if named else t["label"])
                 if lines and lines[-1]["_key"] == key:
-                    lines[-1]["text"] += " " + t["text"]
+                    lines[-1]["text"] += " " + text
+                    lines[-1]["_d"] += secs
                     continue
-                lines.append({"_key": key, "t": at(t["start"]).strftime("%H:%M:%S"),
-                              "v": HARMONY_EVENT.format(fk=r["fk"], t=_clock(at(t["start"], 3))),
-                              "who": who, "named": named, "text": t["text"]})
+                x = {"_key": key, "_d": secs, "_voices": {t["label"]}, "t": at(t["start"]).strftime("%H:%M:%S"),
+                     "v": HARMONY_EVENT.format(fk=r["fk"], t=_clock(at(t["start"], 3))),
+                     "who": who, "named": named, "role": role, "text": text}
+                if named:
+                    x["link"], x["link_title"] = hit
+                lines.append(x)
             if not lines:
                 continue
+            chapters = _chapters(lines) if sg["kind"] == "public hearing" else []
+            speakers = _speakers(lines, chapters)
+            motions = []
+            for i, x in enumerate(lines):
+                if sg["kind"] != "work session" or x["role"] not in ("chair", "committee member"):
+                    continue
+                said = [z for z in re.split(r"(?<=[.?!])\s+", x["text"]) if MOTION.search(z)]
+                if said:
+                    quote = " ".join(said).split()
+                    motions.append({"i": i, "quote": " ".join(quote[:45]) + ("…" if len(quote) > 45 else "")})
             for x in lines:
-                x.pop("_key")
+                for k in ("_key", "_d", "_voices", "c"):
+                    x.pop(k, None)
+            for c in chapters:
+                c.pop("part")
             meetings.append({"date": r["date"], "kind": sg["kind"], "joint_with": [n for n in sg.get("joint_with", []) if n != ld],
                              "start_clock": at(sg["start_ms"]).strftime("%H:%M:%S"), "end_clock": at(sg["end_ms"]).strftime("%H:%M:%S"),
                              "minutes": round((sg["end_ms"] - sg["start_ms"]) / 60000),
                              "video": HARMONY_EVENT.format(fk=r["fk"], t=_clock(at(sg["start_ms"], 5))),
+                             "chapters": chapters, "speakers": speakers, "motions": motions,
                              "turns": lines})
     meetings.sort(key=lambda m: (m["date"], m["start_clock"]))
-    links = _speaker_links(ld, {ld} | {n for m in meetings for n in m["joint_with"]})
-    for m in meetings:
-        for x in m["turns"]:
-            hit = links.get(_name_key(x["who"])) if x["named"] else None
-            if hit:
-                x["link"], x["link_title"] = hit
     out_dir = config.OUT / "transcripts"
     _write(out_dir / f"LD{ld}.json", {
-        "ld": ld, "version": 1, "generated": datetime.now().strftime("%Y-%m-%d"),
+        "ld": ld, "version": 2, "generated": datetime.now().strftime("%Y-%m-%d"),
         "method": f"Transcribed by AssemblyAI ({SPEECH_MODEL}) from the Legislature's video; speakers named by Claude "
-                  f"from what was said in the room. Names assigned with low confidence are shown as roles. A name links to a "
-                  f"legislator's or official's profile, or to written testimony filed on the bill, only when the full name matches.",
+                  f"from what was said in the room. A name is shown only when it matches a legislator, an official's profile, "
+                  f"or written testimony filed on the bill; everyone else is shown by role. Parts of the hearing follow the "
+                  f"chair's announcements, and motions are lines that mention one.",
         "meetings": meetings})
     idx_p = out_dir / "index.json"
     idx = _read(idx_p) if idx_p.exists() else {"lds": []}
     idx["lds"] = sorted(set(idx.get("lds", [])) | {ld})
     _write(idx_p, idx)
     shown = sum(len(m["turns"]) for m in meetings)
-    linked = sorted({x["who"] for m in meetings for x in m["turns"] if x.get("link")})
-    unlinked = sorted({x["who"] for m in meetings for x in m["turns"] if x["named"] and not x.get("link")})
-    print(f"Linked {len(linked)} named speaker(s) to a page on MEPLE. No match for {len(unlinked)}: {', '.join(unlinked) or 'none'}.")
+    linked = sorted({x["who"] for m in meetings for x in m["turns"] if x["named"]})
+    print(f"Showing {len(linked)} speaker name(s), each linked to a page on MEPLE.")
+    if unmatched:
+        print(f"Shown by role because the name matched nothing on MEPLE ({len(unmatched)}): {', '.join(sorted(unmatched))}.")
+    for m in meetings:
+        if m["chapters"]:
+            print(f"  {m['date']} {m['kind']}: parts " + "; ".join(f"{c['label']} {c['t'][:5]}" for c in m["chapters"]))
+        if m["motions"]:
+            print(f"  {m['date']} {m['kind']}: {len(m['motions'])} line(s) about motions and votes")
     print(f"Wrote {out_dir / f'LD{ld}.json'}: {len(meetings)} meeting(s), {shown} lines. "
           f"Commit site/data/transcripts and site/index.html, then push to publish.")
 

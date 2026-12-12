@@ -583,8 +583,63 @@
   .tx-who a:hover{color:var(--pine-mid);text-decoration-color:currentColor}
   .tx-text{display:block;color:var(--ink)}
   .tx mark{background:#FCE3A6;color:inherit;border-radius:2px;padding:0 1px}
+  .tx-line.flash{animation:txflash 2.2s ease-out}
+  @keyframes txflash{0%,35%{background:var(--amber-soft)}100%{background:transparent}}
+  .tx-hd{display:flex;align-items:baseline;gap:10px}
+  .tx-fix-btn{margin-left:auto;border:0;background:none;color:var(--ink-3);font:inherit;font-size:12px;cursor:pointer;padding:0 2px;opacity:0}
+  .tx-line:hover .tx-fix-btn,.tx-fix-btn:focus-visible{opacity:1}
+  .tx-fix-btn:hover{color:var(--pine-mid);text-decoration:underline}
+  @media (hover:none){ .tx-fix-btn{opacity:.75} }
+  .tx-box{border:1px solid var(--hairline);border-radius:var(--radius);padding:12px 14px;margin:12px 0 4px;background:var(--paper)}
+  .tx-box h3{font-size:14px;font-weight:700;color:var(--ink);margin:0;display:inline}
+  .tx-sub{display:block;font-size:12.5px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 4px}
+  .tx-record{font-size:14px;margin-top:8px;color:var(--ink-2)}
+  .tx-motions{list-style:none;margin:0;padding:0}
+  .tx-motions li{display:grid;grid-template-columns:78px 1fr;gap:12px;font-size:14px;padding:3px 0;line-height:1.45}
+  .tx-quote{color:var(--ink)} .tx-quote:hover{color:var(--pine-mid)}
+  .tx-parts{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:14px;margin:12px 0 2px}
+  .tx-parts .tx-sub{margin:0 4px 0 0;width:100%}
+  .tx-parts a span{color:var(--ink-3);font-size:12.5px}
+  .tx-whobox summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:8px}
+  .tx-whobox summary::-webkit-details-marker{display:none}
+  .tx-whobox summary::before{content:"▸";color:var(--ink-3);font-size:12px;transition:transform .15s}
+  .tx-whobox[open] summary::before{transform:rotate(90deg)}
+  .tx-whobox summary span{font-size:13px;color:var(--ink-3)}
+  .tx-note{font-size:12.5px;color:var(--ink-3);margin:6px 0 2px}
+  .tx-grp{margin-top:10px}
+  .tx-grp-h{font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+  .tx-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .tx-chip{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--hairline-2);background:var(--card);border-radius:999px;padding:4px 11px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+  .tx-chip span{font-weight:500;font-size:12px;color:var(--ink-3)}
+  .tx-chip.un{font-weight:500;font-style:italic;color:var(--ink-2)}
+  .tx-chip:hover{border-color:var(--pine-mid)}
+  .tx-chip.on{background:var(--pine);border-color:var(--pine);color:#fff} .tx-chip.on span{color:#DCEBE3}
+  .tx-filterbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13.5px;background:var(--pine-soft);color:var(--pine);border-radius:8px;padding:8px 12px;margin:12px 0 0}
+  .tx-filterbar[hidden],.tx-part[hidden]{display:none}
+  .tx-part-hd{position:relative;font-size:12.5px;font-weight:700;color:var(--pine);text-transform:uppercase;letter-spacing:.05em;padding:16px 0 6px;border-bottom:2px solid var(--pine-soft);scroll-margin-top:90px}
+  .tx-part-hd span{font-weight:500;color:var(--ink-3);text-transform:none;letter-spacing:0;margin-left:6px}
+  .tx-part{scroll-margin-top:90px}
+  .tx-line{scroll-margin-top:90px}
+  .btn-plain{border:1px solid var(--hairline-2);background:var(--card);color:var(--ink-2);border-radius:8px;padding:6px 12px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+  .btn-plain:hover{border-color:var(--pine-mid);color:var(--pine)}
+  .btn-main{border:0;background:var(--pine);color:#fff;border-radius:8px;padding:7px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .btn-main:hover{background:var(--pine-deep)}
+  .tx-fix{margin:auto;max-height:calc(100vh - 32px);overflow:auto;border:0;border-radius:var(--radius);padding:20px 22px;max-width:520px;width:calc(100% - 32px);box-shadow:0 10px 40px rgba(20,40,30,.25);color:var(--ink)}
+  .tx-fix::backdrop{background:rgba(14,30,22,.35)}
+  .tx-fix h3{font-size:17px;margin:0 0 8px}
+  .tx-fix-quote{font-size:13.5px;color:var(--ink-2);background:var(--paper);border-radius:8px;padding:8px 10px;margin-bottom:12px}
+  .tx-fix fieldset{border:0;padding:0;margin:0 0 12px;display:grid;gap:6px;font-size:14px}
+  .tx-fix legend{font-weight:600;font-size:14px;margin-bottom:6px}
+  .tx-fix fieldset label{display:flex;gap:8px;align-items:baseline}
+  .tx-fix-me[hidden]{display:none}
+  .tx-fix-f{display:block;font-size:14px;font-weight:600;margin-bottom:10px}
+  .tx-fix-f span{font-weight:400;color:var(--ink-3)}
+  .tx-fix-f textarea,.tx-fix-f input{display:block;width:100%;margin-top:4px;border:1px solid var(--hairline-2);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;font-weight:400}
+  .tx-fix-act{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+  .tx-fix-done{font-size:14px;margin-top:6px} .tx-fix-done.err{color:var(--oppose-ink)} .tx-fix-done .btn-plain{margin-top:10px}
   @media (max-width:640px){
     .tx-line{grid-template-columns:1fr;gap:2px}
+    .tx-motions li{grid-template-columns:1fr;gap:0}
     .tx-tabs{gap:6px}
     .tx-tab{min-width:0;padding:7px 10px;white-space:nowrap}
     .tx-tab b{font-size:13px}
@@ -595,6 +650,10 @@
 </style>
 </head>
 <body>
+<form name="transcript-correction" netlify netlify-honeypot="bot-field" hidden>
+  <input name="ld"><input name="meeting"><input name="time"><input name="speaker"><input name="line"><input name="page">
+  <input name="kind"><textarea name="correction"></textarea><input name="email"><input name="bot-field">
+</form>
 <a class="skip" href="#" onclick="event.preventDefault();var m=document.getElementById('app');m.focus();m.scrollIntoView()">Skip to content</a>
 <div class="ribbon" id="ribbon"></div>
 
@@ -1422,13 +1481,14 @@ function fmtClock(hms){
   const [h, m] = String(hms).split(":").map(Number);
   return `${((h+11)%12)+1}:${String(m).padStart(2,"0")} ${h<12?"am":"pm"}`;
 }
-let txQ = "", txHits = [];
+let txQ = "", txHits = [], txSel = null;   // search text, matches per meeting, the speaker chip in use
 function txMark(str, q){
   if(!q) return esc(str);
   const lo = str.toLowerCase(); let out = "", i = 0, j;
   while((j = lo.indexOf(q, i)) !== -1){ out += esc(str.slice(i, j)) + "<mark>" + esc(str.slice(j, j + q.length)) + "</mark>"; i = j + q.length; }
   return out + esc(str.slice(i));
 }
+function fmtSecs(n){ n = Number(n)||0; if(n < 60) return "under 1 min"; const m = Math.round(n/60); return m < 60 ? `${m} min` : `${Math.floor(m/60)} hr ${m%60} min`; }
 function txActive(){ const ps = [...document.querySelectorAll(".tx-meeting")]; return Math.max(0, ps.findIndex(p=>!p.hidden)); }
 function txCountLine(){
   const c = document.getElementById("tx-count"); if(!c) return;
@@ -1438,23 +1498,48 @@ function txCountLine(){
   c.textContent = n ? `${fmtN(n)} line${n===1?"":"s"}${here} match${n===1?"es":""}.${others?` ${fmtN(others)} more in the other ${txHits.length===2?"meeting":"meetings"}.`:""}`
                     : `No lines${here} match.${others?` ${fmtN(others)} in the other ${txHits.length===2?"meeting":"meetings"}.`:""}`;
 }
-function txFilter(q){
-  txQ = q.trim().toLowerCase(); txHits = [];
-  document.querySelectorAll(".tx-meeting").forEach((p, i)=>{
-    let n = 0;
+// One pass applies both the search box and the speaker chip, then hides parts of the hearing left empty.
+function txApply(){
+  txHits = [];
+  document.querySelectorAll(".tx-meeting").forEach((p, mi)=>{
+    let n = 0, shown = 0;
+    const sel = txSel && txSel.mi === mi ? txSel : null;
     p.querySelectorAll(".tx-line").forEach(el=>{
       const whoBox = el.querySelector(".tx-who"), who = whoBox.querySelector("a") || whoBox, txt = el.querySelector(".tx-text");
       if(txt.dataset.raw == null){ txt.dataset.raw = txt.textContent; who.dataset.raw = who.textContent; }
-      const hit = !txQ || (who.dataset.raw + " " + txt.dataset.raw).toLowerCase().includes(txQ);
-      el.hidden = !hit;
-      if(hit){ if(txQ) n++; who.innerHTML = txMark(who.dataset.raw, txQ); txt.innerHTML = txMark(txt.dataset.raw, txQ); }
+      const hitQ = !txQ || (who.dataset.raw + " " + txt.dataset.raw).toLowerCase().includes(txQ);
+      const hitW = !sel || (sel.who.includes(el.dataset.who) && (sel.c == null || el.dataset.c === String(sel.c)));
+      el.hidden = !(hitQ && hitW);
+      if(hitQ && txQ) n++;
+      if(!el.hidden){ shown++; who.innerHTML = txMark(who.dataset.raw, txQ); txt.innerHTML = txMark(txt.dataset.raw, txQ); }
     });
-    txHits[i] = n;
-    const badge = document.querySelector(`#tx-tab-${i} .hits`);
+    p.querySelectorAll(".tx-part").forEach(part=>{ part.hidden = !part.querySelector(".tx-line:not([hidden])"); });
+    txHits[mi] = n;
+    const badge = document.querySelector(`#tx-tab-${mi} .hits`);
     if(badge){ badge.textContent = txQ ? (n ? `${fmtN(n)} match${n===1?"":"es"}` : "No matches") : ""; badge.classList.toggle("zero", !!txQ && !n); }
+    const bar = p.querySelector(".tx-filterbar");
+    if(bar){
+      bar.hidden = !sel;
+      if(sel) bar.querySelector("span").innerHTML = `Showing ${fmtN(shown)} line${shown===1?"":"s"} from <b>${esc(sel.named ? sel.label : sel.label.charAt(0).toLowerCase() + sel.label.slice(1))}</b>${txQ?` that match “${esc(txQ)}”`:""}.`;
+    }
+    p.querySelectorAll(".tx-chip").forEach(ch=>{ const on = !!sel && ch.dataset.key === sel.key; ch.classList.toggle("on", on); ch.setAttribute("aria-pressed", on ? "true" : "false"); });
   });
   const strip = document.querySelector(".tx-tabs"); if(strip) strip.dispatchEvent(new Event("scroll"));
   txCountLine();
+}
+function txFilter(q){ txQ = q.trim().toLowerCase(); txApply(); }
+function txWho(mi, btn){
+  const key = btn.dataset.key;
+  txSel = txSel && txSel.mi === mi && txSel.key === key ? null
+        : {mi, key, who: JSON.parse(btn.dataset.who), c: btn.dataset.c === "" ? null : Number(btn.dataset.c), label: btn.dataset.label, named: !btn.classList.contains("un")};
+  txApply();
+}
+function txClearWho(){ txSel = null; txApply(); }
+function txGo(mi, i){
+  const el = document.getElementById(`tx-${mi}-${i}`); if(!el) return;
+  if(el.hidden){ txSel = null; const box = document.querySelector(".tx-find input"); if(box) box.value = ""; txQ = ""; txApply(); }
+  el.scrollIntoView({block:"center", behavior:"smooth"});
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
 }
 function txShow(i, focus){
   const tabs = [...document.querySelectorAll(".tx-tab")]; if(!tabs.length) return;
@@ -1466,36 +1551,120 @@ function txShow(i, focus){
   const [path, qs] = location.hash.slice(1).split("?"); const p = new URLSearchParams(qs||"");
   if(i) p.set("m", String(i)); else p.delete("m");
   history.replaceState(null, "", "#" + path + (p.toString() ? "?" + p.toString() : ""));
-  txCountLine();
+  if(txSel && txSel.mi !== i){ txSel = null; txApply(); } else txCountLine();
 }
 function txKey(e){
   const tabs = [...document.querySelectorAll(".tx-tab")], i = tabs.indexOf(document.activeElement); if(i<0) return;
   const k = {ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:tabs.length-1}[e.key];
   if(k==null) return; e.preventDefault(); txShow(k, true);
 }
-function txLineHtml(t){
-  return `<div class="tx-line"><a class="tx-t" href="${esc(t.v)}" target="_blank" rel="noopener" title="Watch from here on the Legislature's site">${esc(fmtClock(t.t))}</a><div><span class="tx-who${t.named?"":" role"}">${t.link?`<a href="${esc(t.link)}" title="${esc(t.link_title||"")}">${esc(t.who)}</a>`:esc(t.who)}</span><span class="tx-text">${esc(t.text)}</span></div></div>`;
+// Suggest a fix: one small form for every line, sent to Netlify Forms ("transcript-correction").
+function txFix(mi, i){
+  const el = document.getElementById(`tx-${mi}-${i}`), d = document.getElementById("tx-fix"); if(!el || !d) return;
+  const f = d.querySelector("form"), m = (TX_DATA.meetings||[])[mi]||{}, t = (m.turns||[])[i]||{};
+  f.reset(); d.querySelector(".tx-fix-done").hidden = true; f.hidden = false;
+  const set = (n, v) => { f.elements[n].value = v; };
+  set("ld", TX_DATA.ld); set("meeting", `${TX_KIND[m.kind]||"Meeting"}, ${m.date}`); set("time", t.t||""); set("speaker", t.who||"");
+  set("line", (t.text||"").slice(0, 500)); set("page", location.href);
+  d.querySelector(".tx-fix-quote").innerHTML = `<b>${esc(fmtClock(t.t))} · ${esc(t.who||"")}</b> “${esc((t.text||"").slice(0, 160))}${(t.text||"").length>160?"…":""}”`;
+  d.querySelector(".tx-fix-me").hidden = t.role !== "testifier" && t.role !== "other" && t.role !== "unknown";
+  if(d.showModal) d.showModal(); else d.setAttribute("open", "");
 }
-function transcriptPanels(tx, params){
+async function txFixSend(e){
+  e.preventDefault();
+  const d = document.getElementById("tx-fix"), f = e.target, msg = d.querySelector(".tx-fix-done");
+  try {
+    const r = await fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body: new URLSearchParams(new FormData(f)).toString()});
+    if(!r.ok) throw new Error(r.status);
+    f.hidden = true; msg.className = "tx-fix-done ok";
+    msg.innerHTML = `<p><b>Thank you.</b> Every suggestion is reviewed before the transcript changes.</p><button type="button" class="btn-plain" onclick="this.closest('dialog').close()">Close</button>`;
+  } catch(err){
+    msg.className = "tx-fix-done err"; msg.textContent = "That didn't send. Please try again in a moment.";
+  }
+  msg.hidden = false;
+  return false;
+}
+function txLineHtml(t, mi, i){
+  return `<div class="tx-line" id="tx-${mi}-${i}" data-who="${esc(t.who)}" data-c="${t._c==null?"":t._c}"><a class="tx-t" href="${esc(t.v)}" target="_blank" rel="noopener" title="Watch from here on the Legislature's site">${esc(fmtClock(t.t))}</a><div><div class="tx-hd"><span class="tx-who${t.named?"":" role"}">${t.link?`<a href="${esc(t.link)}" title="${esc(t.link_title||"")}">${esc(t.who)}</a>`:esc(t.who)}</span><button type="button" class="tx-fix-btn" onclick="txFix(${mi},${i})" aria-label="Suggest a fix to this line">Suggest a fix</button></div><span class="tx-text">${esc(t.text)}</span></div></div>`;
+}
+// Work sessions: the Legislature's own record of what the committee did that day, then what was said about motions.
+function txDecisions(m, mi, b){
+  if(m.kind !== "work session") return "";
+  const acts = ((b && b.committee_actions)||[]).filter(a=>a.date===m.date);
+  const motions = m.motions||[];
+  if(!acts.length && !motions.length) return "";
+  return `<div class="tx-box tx-decide"><h3>What the committee decided</h3>
+    ${acts.length?`<div class="tx-record"><span class="record-tag">Legislature's record</span> ${acts.map(a=>`${esc(a.action)}${a.result?`: <b>${esc(/^table/i.test(a.result) ? "Tabled" : committeeResultPlain(a.result, /^(voted|reported out)$/i.test(a.action||"")?b:null))}</b>`:""}`).join(" · ")}</div>`:""}
+    ${motions.length?`<div class="tx-sub">Motions and votes in the room</div><ol class="tx-motions">${motions.map(x=>{ const t = m.turns[x.i]; return `<li><a class="tx-t" href="${esc(t.v)}" target="_blank" rel="noopener" title="Watch from here on the Legislature's site">${esc(fmtClock(t.t))}</a><span><b>${esc(t.who)}:</b> <a href="javascript:void 0" class="tx-quote" onclick="txGo(${mi},${x.i})" title="Show this line in the transcript">“${esc(x.quote)}”</a></span></li>`; }).join("")}</ol>`:""}
+  </div>`;
+}
+function txParts(m, mi){
+  const ch = m.chapters||[]; if(ch.length < 2) return "";
+  return `<div class="tx-parts"><span class="tx-sub">Parts of the hearing</span>${ch.map((c,n)=>`<a href="javascript:void 0" onclick="document.getElementById('tx-${mi}-c${n}').scrollIntoView({behavior:'smooth'})">${esc(c.label)} <span>${esc(fmtClock(c.t))}</span></a>`).join("")}</div>`;
+}
+function txWhoBox(m, mi){
+  const gs = m.speakers||[]; if(!gs.length) return "";
+  const named = gs.reduce((a,g)=>a + g.people.filter(p=>p.named).length, 0);
+  return `<details class="tx-box tx-whobox" open><summary><h3>Who spoke</h3><span>${fmtN(named)} by name</span></summary>
+    <p class="tx-note">Select a speaker to read only what they said. Times are approximate. “Unnamed” groups speakers whose names weren't clear or didn't match a record.</p>
+    ${gs.map(g=>`<div class="tx-grp"><div class="tx-grp-h">${esc(g.group)}</div><div class="tx-chips">${g.people.map(p=>{
+      const who = Array.isArray(p.who) ? p.who : [p.who], key = `${g.group}|${p.label}`;
+      return `<button type="button" class="tx-chip${p.named?"":" un"}" aria-pressed="false" data-key="${esc(key)}" data-who="${esc(JSON.stringify(who))}" data-c="${p.c==null?"":p.c}" data-label="${esc(p.label)}" onclick="txWho(${mi},this)">${esc(p.label)}<span>${esc(fmtSecs(p.secs))}</span></button>`;
+    }).join("")}</div></div>`).join("")}
+  </details>`;
+}
+let TX_DATA = {};
+function transcriptPanels(tx, params, b){
+  TX_DATA = tx;
   const ms = tx.meetings||[], many = ms.length>1;
   const act = Math.min(ms.length-1, Math.max(0, Math.floor(Number(params && params.get("m"))||0)));
-  txQ = ""; txHits = [];
+  txQ = ""; txHits = []; txSel = null;
   const label = m => TX_KIND[m.kind]||"Committee meeting";
   const tabs = many ? `<div class="tx-tabs" role="tablist" aria-label="Meetings" onkeydown="txKey(event)">${ms.map((m,i)=>`<button type="button" class="tx-tab${i===act?" on":""}" role="tab" id="tx-tab-${i}" aria-controls="tx-p-${i}" aria-selected="${i===act}" tabindex="${i===act?0:-1}" onclick="txShow(${i})"><b><span class="k-long">${esc(label(m))}</span><span class="k-short">${esc(TX_KIND_SHORT[m.kind]||"Meeting")}</span></b><span class="d-long">${esc(fmtDate(m.date))} · ${fmtN(m.minutes)} min</span><span class="d-short">${esc(fmtDate(m.date).replace(/, \d{4}$/, ""))}</span><em class="hits"></em></button>`).join("")}</div>` : "";
-  const meetings = ms.map((m,i)=>`<section class="tx-meeting" id="tx-p-${i}"${many?` role="tabpanel" aria-labelledby="tx-tab-${i}"`:""}${i===act?"":" hidden"}>
+  const meetings = ms.map((m,mi)=>{
+    const turns = m.turns||[], ch = (m.chapters||[]).length ? m.chapters : [{i:0}];
+    const parts = ch.map((c,n)=>{
+      const stop = n+1 < ch.length ? ch[n+1].i : turns.length;
+      const lines = turns.slice(c.i, stop).map((t,k)=>txLineHtml({...t, _c: ch.length>1 ? n : null}, mi, c.i + k)).join("");
+      const hd = ch.length>1 ? `<div class="tx-part-hd">${esc(c.label)} <span>${esc(fmtClock(c.t))}</span></div>` : "";
+      return `<div class="tx-part" id="tx-${mi}-c${n}">${hd}${lines}</div>`;
+    }).join("");
+    return `<section class="tx-meeting" id="tx-p-${mi}"${many?` role="tabpanel" aria-labelledby="tx-tab-${mi}"`:""}${mi===act?"":" hidden"}>
     <div class="tx-meta"><span><b>${esc(label(m))}, ${esc(fmtDate(m.date))}</b> · ${esc(fmtClock(m.start_clock))}–${esc(fmtClock(m.end_clock))} (${fmtN(m.minutes)} min)${(m.joint_with||[]).length?` · Heard with ${m.joint_with.map(n=>`<a href="#/bill/${n}">LD ${n}</a>`).join(", ")}`:""}</span><a href="${esc(m.video)}" target="_blank" rel="noopener">Watch on the Legislature's site ↗</a></div>
-    <div class="tx-lines">${(m.turns||[]).map(txLineHtml).join("")}</div>
-  </section>`).join("");
+    ${txDecisions(m, mi, b)}${txParts(m, mi)}${txWhoBox(m, mi)}
+    <div class="tx-filterbar" hidden><span></span> <button type="button" class="btn-plain" onclick="txClearWho()">Show everyone</button></div>
+    <div class="tx-lines">${parts}</div>
+  </section>`;
+  }).join("");
   const where = !many ? "this transcript" : ms.length===2 ? "both meetings" : `all ${fmtN(ms.length)} meetings`;
+  const fix = `<dialog id="tx-fix" class="tx-fix" aria-labelledby="tx-fix-h">
+    <h3 id="tx-fix-h">Suggest a fix</h3>
+    <p class="tx-fix-quote"></p>
+    <form onsubmit="return txFixSend(event)">
+      <input type="hidden" name="form-name" value="transcript-correction">
+      ${["ld","meeting","time","speaker","line","page"].map(n=>`<input type="hidden" name="${n}">`).join("")}
+      <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <fieldset><legend>What needs fixing?</legend>
+        <label><input type="radio" name="kind" value="name" required> The speaker's name</label>
+        <label><input type="radio" name="kind" value="words"> The words</label>
+        <label class="tx-fix-me"><input type="radio" name="kind" value="show me by role"> This is me, and I'd rather be shown as a testifier than by name</label>
+        <label><input type="radio" name="kind" value="other"> Something else</label>
+      </fieldset>
+      <label class="tx-fix-f">What should it say? <span>(optional)</span><textarea name="correction" rows="3"></textarea></label>
+      <label class="tx-fix-f">Your email, if you'd like a reply <span>(optional)</span><input type="email" name="email" autocomplete="email"></label>
+      <div class="tx-fix-act"><button type="button" class="btn-plain" onclick="this.closest('dialog').close()">Cancel</button><button type="submit" class="btn-main">Send</button></div>
+    </form>
+    <div class="tx-fix-done" hidden></div>
+  </dialog>`;
   return `<div class="panel tx">
     <h2>Hearing and work-session transcripts</h2>
-    <p class="tx-warn"><b>Machine transcript (pilot).</b> The words were transcribed automatically from the Legislature's video, and speakers were named by AI from what was said in the room, such as people introducing themselves or the chair calling on them. Both can be wrong. Where a name wasn't clear, the speaker's role is shown instead. A name links to a legislator's profile or to written testimony only when the full name matches. Each time links to that moment in the Legislature's official video.</p>
+    <p class="tx-warn"><b>Machine transcript (pilot).</b> The words were transcribed automatically from the Legislature's video, and speakers were identified by AI from what was said in the room. Both can be wrong. A name is shown only when it matches a legislator, an official, or someone who filed written testimony on the bill; otherwise the speaker's role is shown. Each time links to that moment in the Legislature's official video, and any line can be corrected with “Suggest a fix.”</p>
     ${tabs}
     <div class="tx-find"><input type="search" placeholder="Find words in ${where}" aria-label="Find words in ${where}" oninput="txFilter(this.value)"></div>
     <div class="tx-count" id="tx-count" aria-live="polite"></div>
     ${meetings}
   </div>
-  <div class="src" style="margin:-6px 0 18px">${esc(tx.method||"")} Generated ${esc(fmtDate(tx.generated))}.</div>`;
+  <div class="src" style="margin:-6px 0 18px">${esc(tx.method||"")} Generated ${esc(fmtDate(tx.generated))}.</div>${fix}`;
 }
 // "What didn't happen": sentences for bills with no roll calls or no testimony, built from the bill's own record.
 // A bill that died under Joint Rule 310 was reported out unanimously Ought Not to Pass: the journal lists these bills under
@@ -2143,7 +2312,7 @@ async function viewBill(ld, params=new URLSearchParams()){
     body = lobbyingPanel(lob, {sort: params.get("lsort"), csv: true});
   }
   else if(tab==="hearings"){
-    body = transcriptPanels(tx, params);
+    body = transcriptPanels(tx, params, b);
   }
   else if(tab==="text"){
     const textLinks = [...docs.map(d=>({label:d.label, url:d.url})), ...amendments.filter(a=>a.url).map(a=>({label:`Amendment ${a.id}${a.status?` (${a.status})`:""}`, url:a.url}))];

@@ -92,11 +92,40 @@ python -m pipeline.transcripts publish 676
 ```
 
 This writes `site/data/transcripts/LD676.json` with only the stretches about
-the bill, and the bill page shows a **Transcripts** tab. Names Claude gave with
-low confidence appear as the speaker's role ("Testifier", "Committee member").
-The tab says plainly that it is a machine transcript and that names can be
-wrong. Commit `site/index.html` and `site/data/transcripts`, then push; Netlify
-publishes the push.
+the bill, and the bill page shows a **Transcripts** tab. Commit `site/index.html`
+and `site/data/transcripts`, then push; Netlify publishes the push.
+
+**Which names are shown.** A name appears only when Claude was fairly sure of it
+*and* it matches a legislator, an official's profile, or written testimony filed
+on the bill (or a bill heard with it). Everyone else appears by role
+("Testifier", "Committee member"). The publish step prints the names it held
+back; those are also the likeliest to be wrong.
+
+**What else the page builds from the transcript.**
+- *Who spoke*: speakers grouped as committee, sponsors, then by the part of the
+  hearing they spoke in, with approximate minutes. Selecting one filters the
+  transcript.
+- *Parts of the hearing*: taken from the chair's own announcements ("we will move
+  into opposition"). If a chair words things differently and no parts are found,
+  the page simply leaves them out.
+- *What the committee decided* (work sessions): the Legislature's record of the
+  committee's action that day, then the sentences in the room that mention a
+  motion, a second, tabling or a vote.
+
+## Corrections
+
+Every line has **Suggest a fix**. Suggestions arrive as Netlify form submissions
+named `transcript-correction` (Netlify: Forms). Two one-time steps in Netlify:
+1. Forms → **Enable form detection**, then push (detection starts with the next deploy).
+2. Forms → form notifications → add an email notification for `transcript-correction`.
+
+To apply a fix, add it to `pipeline/transcript_corrections.json` and publish again:
+- `rename`: a wrong speaker label, `{"Mark Wiggley": "Mark Wakely"}`
+- `role_only`: someone who asked to be shown by role, `["Frank Day"]`
+- `text`: wrong words, `[["Senator Fearing", "Senator Farrin"]]`, each checked
+  against the video or the roster first
+
+The fixes are reapplied every time `publish` runs, so they survive a re-run.
 
 ## What the score should decide
 
