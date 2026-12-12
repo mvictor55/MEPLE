@@ -1832,6 +1832,18 @@ function askState(){
 }
 // Don't hold a page up for a slow first answer from the server; the tab appears on the next page view.
 function askStateSoon(ms){ return Promise.race([askState(), new Promise(r=>setTimeout(()=>r(ASK_ME || {on:false}), ms))]); }
+// The server answered after the bill page was already drawn: add the Ask tab then, without redrawing the page
+// (the reader may already be scrolling). If they arrived on a link to the Ask tab itself, show it.
+function askLate(ld){
+  askState().then(me=>{
+    if(!me.on) return;
+    const m = /^#\/bill\/(\d+)/.exec(location.hash); if(!m || Number(m[1])!==Number(ld)) return;
+    if(/[?&]tab=ask\b/.test(location.hash)){ render(false); return; }
+    const nav = document.querySelector("nav.tabs"); if(!nav || nav.querySelector('a[href$="tab=ask"]')) return;
+    nav.insertAdjacentHTML("beforeend", `<a href="#/bill/${m[1]}?tab=ask">Ask (pilot)</a>`);
+    nav.dispatchEvent(new Event("scroll"));     // refresh the strip's edge fade on narrow screens
+  });
+}
 function viewAccess(params){
   const k = params.get("k");
   if(k){ setAskKey(k); history.replaceState(history.state, "", "#/access"); }   // keep the key out of the address bar
@@ -2554,6 +2566,7 @@ async function viewBill(ld, params=new URLSearchParams()){
   if(tab==="lobbying" && !nOrgs) tab = "overview";
   if(tab==="hearings" && !(tx && (tx.meetings||[]).length)) tab = "overview";
   const askOn = (await askStateSoon(1500)).on;
+  if(!askOn) askLate(ld);
   if(tab==="ask" && !askOn) tab = "overview";
   if(tab==="hearings" && params.get("l")!=null){ const id = `tx-${Number(params.get("m"))||0}-${Number(params.get("l"))||0}`; pendingScroll = id; pendingFlash = id; }
   const base = `/bill/${b.ld}`;
