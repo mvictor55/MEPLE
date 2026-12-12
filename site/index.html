@@ -301,12 +301,12 @@
   .badge{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--pine-soft);color:var(--pine)}
   .badge:hover{text-decoration:none;filter:brightness(.96)}
   .badge.chair{background:var(--maple-soft);color:var(--amber-ink)}
-  .bill-mini{display:grid;grid-template-columns:62px 1fr auto;gap:4px 14px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--hairline);color:inherit}
+  .bill-mini{display:grid;grid-template-columns:62px minmax(0,1fr);gap:5px 14px;align-items:baseline;padding:11px 6px;border-bottom:1px solid var(--hairline);color:inherit}
   .bill-mini:last-child{border-bottom:none}
   .bill-mini:hover{background:var(--pine-soft);text-decoration:none}
   .bill-mini .ld{font-size:12.5px;font-weight:700;color:var(--ink-3)}
   .bill-mini .t{font-size:14.5px;color:var(--ink);font-weight:500;line-height:1.35}
-  .bill-mini .r{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+  .bill-mini .r{grid-column:2;display:flex;gap:6px 12px;align-items:center;justify-content:flex-start;flex-wrap:wrap}
   .stancebar.sm{height:8px;margin:6px 0 4px}
   .stance-legend.sm{font-size:12px;gap:10px;color:var(--ink-3)}
   .stance-legend.sm b{color:var(--ink-2)}
@@ -612,6 +612,13 @@
   .tx-chip{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--hairline-2);background:var(--card);border-radius:999px;padding:4px 11px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
   .tx-chip span{font-weight:500;font-size:12px;color:var(--ink-3)}
   .tx-chip.un{font-weight:500;font-style:italic;color:var(--ink-2)}
+  .tx-tag{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:4px;padding:1px 5px;line-height:1.4}
+  .tx-tag.leg{background:var(--pine-soft);color:var(--pine)}
+  .tx-tag.off{background:var(--amber-soft);color:var(--amber-ink)}
+  .tx-chip.on .tx-tag{background:rgba(255,255,255,.18);color:#fff}
+  .tx-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--ink-3);margin:4px 0 2px}
+  .tx-legend span{display:inline}
+  .tx-legend .tx-tag{margin-right:4px}
   .tx-chip:hover{border-color:var(--pine-mid)}
   .tx-chip.on{background:var(--pine);border-color:var(--pine);color:#fff} .tx-chip.on span{color:#DCEBE3}
   .tx-filterbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13.5px;background:var(--pine-soft);color:var(--pine);border-radius:8px;padding:8px 12px;margin:12px 0 0}
@@ -1602,14 +1609,26 @@ function txParts(m, mi){
   const ch = m.chapters||[]; if(ch.length < 2) return "";
   return `<div class="tx-parts"><span class="tx-sub">Parts of the hearing</span>${ch.map((c,n)=>`<a href="javascript:void 0" onclick="document.getElementById('tx-${mi}-c${n}').scrollIntoView({behavior:'smooth'})">${esc(c.label)} <span>${esc(fmtClock(c.t))}</span></a>`).join("")}</div>`;
 }
+// What kind of speaker a name is, from the page it links to: a legislator (Sen./Rep.) or a state official.
+function txSpeakerTag(p){
+  const l = p.link||"";
+  if(l.startsWith("#/legislator/")){
+    const L = (D.legById||{})[l.split("/")[2]], sen = L ? L.chamber==="Senate" : /^#\/legislator\/s-/.test(l);
+    const who = sen ? "Senator" : "Representative";
+    return `<em class="tx-tag leg" title="${esc(L && L.party ? `${who} (${L.party}${L.district?`-${L.district}`:""})` : who)}">${sen?"Sen.":"Rep."}</em>`;
+  }
+  if(l.startsWith("#/profile/")) return `<em class="tx-tag off" title="${esc(p.link_title||"State official")}">Official</em>`;
+  return "";
+}
 function txWhoBox(m, mi){
   const gs = m.speakers||[]; if(!gs.length) return "";
   const named = gs.reduce((a,g)=>a + g.people.filter(p=>p.named).length, 0);
-  return `<details class="tx-box tx-whobox" open><summary><h3>Who spoke</h3><span>${fmtN(named)} by name</span></summary>
-    <p class="tx-note">Select a speaker to read only what they said. Times are approximate. “Unnamed” groups speakers whose names weren't clear or didn't match a record.</p>
+  return `<details class="tx-box tx-whobox"><summary><h3>Who spoke</h3><span>${fmtN(named)} by name</span></summary>
+    <p class="tx-note">Select a speaker to read only what they said. Times are approximate.</p>
+    <p class="tx-legend"><span><em class="tx-tag leg">Sen.</em><em class="tx-tag leg">Rep.</em> Legislator</span><span><em class="tx-tag off">Official</em> State agency</span><span>Untagged names spoke for themselves or an organization</span><span><i>Unnamed</i> means the name wasn't clear or didn't match a record</span></p>
     ${gs.map(g=>`<div class="tx-grp"><div class="tx-grp-h">${esc(g.group)}</div><div class="tx-chips">${g.people.map(p=>{
       const who = Array.isArray(p.who) ? p.who : [p.who], key = `${g.group}|${p.label}`;
-      return `<button type="button" class="tx-chip${p.named?"":" un"}" aria-pressed="false" data-key="${esc(key)}" data-who="${esc(JSON.stringify(who))}" data-c="${p.c==null?"":p.c}" data-label="${esc(p.label)}" onclick="txWho(${mi},this)">${esc(p.label)}<span>${esc(fmtSecs(p.secs))}</span></button>`;
+      return `<button type="button" class="tx-chip${p.named?"":" un"}" aria-pressed="false" data-key="${esc(key)}" data-who="${esc(JSON.stringify(who))}" data-c="${p.c==null?"":p.c}" data-label="${esc(p.label)}" onclick="txWho(${mi},this)">${esc(p.label)}${p.named?txSpeakerTag(p):""}<span>${esc(fmtSecs(p.secs))}</span></button>`;
     }).join("")}</div></div>`).join("")}
   </details>`;
 }

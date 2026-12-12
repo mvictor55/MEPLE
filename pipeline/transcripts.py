@@ -883,7 +883,8 @@ def _speaker_links(ld, lds):
     idx_p = config.OUT / "profiles" / "index.json"
     for p in (_read(idx_p) if idx_p.exists() else []):
         if p.get("type") == "official":
-            tiers[1].setdefault(_name_key(p["name"]), set()).add((f"#/profile/{p['id']}", "Profile on MEPLE"))
+            about = ", ".join(x for x in (p.get("title"), p.get("agency_name")) if x) or "Profile on MEPLE"
+            tiers[1].setdefault(_name_key(p["name"]), set()).add((f"#/profile/{p['id']}", about))
     for n in sorted(lds, key=lambda n: n != ld):          # this bill's letters before a joint bill's
         bp = config.OUT / "bills" / f"LD{n}.json"
         for t in (_read(bp).get("testimony", []) if bp.exists() else []):
