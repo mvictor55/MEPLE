@@ -2,6 +2,10 @@
   publish = "site"
   command = ""
 
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 [[headers]]
   for = "/data/*"
   [headers.values]

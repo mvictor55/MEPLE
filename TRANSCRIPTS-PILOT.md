@@ -112,6 +112,27 @@ back; those are also the likeliest to be wrong.
   committee's action that day, then the sentences in the room that mention a
   motion, a second, tabling or a vote.
 
+## AI summary and key moments
+
+```
+python -m pipeline.transcripts insights 676          # prints the cost estimate (about $0.40 for LD 676)
+python -m pipeline.transcripts insights 676 --yes    # runs it, then publishes
+```
+
+One Claude call per meeting adds three things to the Transcripts tab:
+- **Summary**: the main points from the sponsor, each side and the committee, each linked to its lines.
+- **In the room and in writing**: which arguments from the written-testimony synthesis were also made aloud,
+  which were not, and what was raised only in the room. (Needs a synthesis for the bill.)
+- **Key moments**: quotes grouped by theme, with a note when a theme has quotes from one side only. "Copy
+  quote" appears only for legislators, officials and people who spoke for an organization.
+
+Everything Claude returns is checked before it is shown: a point whose line numbers don't exist is dropped, and
+a quote that isn't word for word in the transcript line is dropped. If the transcript changes afterwards (a
+correction that renames a speaker, say), the summary is left off until you run `insights` again.
+
+Publishing also writes `site/data/transcripts/speakers.json`, which puts an **In hearings** tab on legislators'
+pages and an **At hearings** panel on officials' and organizations' "Who testified" profiles.
+
 ## Corrections
 
 Every line has **Suggest a fix**. Suggestions arrive as Netlify form submissions

@@ -1,7 +1,7 @@
 {
  "ld": 676,
  "version": 2,
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "method": "Transcribed by AssemblyAI (assemblyai-stt-3-7) from the Legislature's video; speakers named by Claude from what was said in the room. A name is shown only when it matches a legislator, an official's profile, or written testimony filed on the bill; everyone else is shown by role. Parts of the hearing follow the chair's announcements, and motions are lines that mention one.",
  "meetings": [
   {
@@ -49,6 +49,8 @@
    "speakers": [
     {
      "group": "Committee",
+     "secs": 1561,
+     "about_people": 6,
      "people": [
       {
        "who": "Karen Montell",
@@ -125,6 +127,8 @@
     },
     {
      "group": "Sponsors",
+     "secs": 1777,
+     "about_people": 3,
      "people": [
       {
        "who": "Richard Bennett",
@@ -159,7 +163,15 @@
      ]
     },
     {
+     "group": "Opening and sponsors",
+     "secs": 1,
+     "about_people": 0,
+     "people": []
+    },
+    {
      "group": "In support",
+     "secs": 1639,
+     "about_people": 8,
      "people": [
       {
        "who": "Doug Smith",
@@ -238,6 +250,8 @@
     },
     {
      "group": "In opposition",
+     "secs": 2843,
+     "about_people": 16,
      "people": [
       {
        "who": "Peter Cole",
@@ -356,6 +370,8 @@
     },
     {
      "group": "Neither for nor against",
+     "secs": 294,
+     "about_people": 1,
      "people": [
       {
        "who": "Nate Moulton",
@@ -371,6 +387,8 @@
     },
     {
      "group": "Online",
+     "secs": 607,
+     "about_people": 5,
      "people": [
       {
        "who": "Alvion Kimball",
@@ -426,6 +444,12 @@
        "voices": 9
       }
      ]
+    },
+    {
+     "group": "Committee staff",
+     "secs": 10,
+     "about_people": 0,
+     "people": []
     }
    ],
    "motions": [],
@@ -984,7 +1008,7 @@
      "who": "Doug Smith",
      "named": true,
      "role": "testifier",
-     "text": "Good afternoon, Senator Nangle and Representative Kraft and the other esteemed members of the Transportation Committee. My name is Doug Smith and I'm a resident of Windom and I live about half a mile from the Mountain Division Trail. So I have a unique perspective on it. Given my family uses it several times a week. We're the after kind of image, you know, when the trail is fully built for recreation out to Freiburg and beyond. I've been actively involved with the Mountain Division Trail for over 25 years. And as a member of the Friends of the Mountain Division Trail, in fact, the president of that organization for advocating for trail use, I follow with keen interest the efforts to extend the trail and thereby increase the value of this largely dormant state of Maine asset. Senator Bennett has provided the background on how we got here. The LD 440 was looked at and amply vetted by this committee a year, year and a half ago. And leading up to that, of course, there was the formation of the RUAC, and that RUAC that for 9 months and resulted in an 11-to-1 recommendation for interim conversion of 31 miles of existing railroad track to a trail until rail for pedestrian use, bicycle use, and use by snowmobiles. But one of the key factors in that decision in the RUAC— and we have somebody here today who's going to be testifying in favor of this particular piece of legislation who served on the RUAC, Dan Hester, was the financial differences between the various uses and the economic benefits that would be derived from those various uses. In particular, the estimates for the trail use alone was $20 million to construct it. For rail only was $60 million. And for the rail with the trail, which seems to be a compromise position, over $140 million, or 7 times the amount of investment for the trail. I would advocate that a decision for rail with trails is the decision to do nothing because the funds aren't adequate, nor is the economic benefit to support it. So, one of the other things particularly consistent with what our organization does is the testimony that was given through the letters of support from each of the towns as voted by the selectmen and, and councils to support this in the towns between Standish and Freiburg. By the way, those cost numbers are available in the RUAC report that was submitted to the RUAC committee and is available at the Department of Transportation's website. So some of the other things I wanted to emphasize are that construction of a trail on tilt rail is greatly facilitated by the fact that that rail bed is already there. This came up a little bit earlier in the discussions today. The trail— the rail bed is there. The rail themselves will be removed. The ties will be removed and taken care of because they're toxic. And on that ballast that's there, the trail would be constructed. So there are some other comments I've got about the economic benefits and the draw. We get about 100 people a day in the summer coming to the Fryburg section and over 200 a day coming to the Windham, Gorham, and Standish section. From experiences in the Eastern Trail, when they improved the trail, they added additional lengths to that trail, their increase in a 4-year period of time was threefold. And that's one of the benefits.",
+     "text": "Good afternoon, Senator Nangle and Representative Crafts and the other esteemed members of the Transportation Committee. My name is Doug Smith and I'm a resident of Windom and I live about half a mile from the Mountain Division Trail. So I have a unique perspective on it. Given my family uses it several times a week. We're the after kind of image, you know, when the trail is fully built for recreation out to Freiburg and beyond. I've been actively involved with the Mountain Division Trail for over 25 years. And as a member of the Friends of the Mountain Division Trail, in fact, the president of that organization for advocating for trail use, I follow with keen interest the efforts to extend the trail and thereby increase the value of this largely dormant state of Maine asset. Senator Bennett has provided the background on how we got here. The LD 440 was looked at and amply vetted by this committee a year, year and a half ago. And leading up to that, of course, there was the formation of the RUAC, and that RUAC that for 9 months and resulted in an 11-to-1 recommendation for interim conversion of 31 miles of existing railroad track to a trail until rail for pedestrian use, bicycle use, and use by snowmobiles. But one of the key factors in that decision in the RUAC— and we have somebody here today who's going to be testifying in favor of this particular piece of legislation who served on the RUAC, Dan Hester, was the financial differences between the various uses and the economic benefits that would be derived from those various uses. In particular, the estimates for the trail use alone was $20 million to construct it. For rail only was $60 million. And for the rail with the trail, which seems to be a compromise position, over $140 million, or 7 times the amount of investment for the trail. I would advocate that a decision for rail with trails is the decision to do nothing because the funds aren't adequate, nor is the economic benefit to support it. So, one of the other things particularly consistent with what our organization does is the testimony that was given through the letters of support from each of the towns as voted by the selectmen and, and councils to support this in the towns between Standish and Freiburg. By the way, those cost numbers are available in the RUAC report that was submitted to the RUAC committee and is available at the Department of Transportation's website. So some of the other things I wanted to emphasize are that construction of a trail on tilt rail is greatly facilitated by the fact that that rail bed is already there. This came up a little bit earlier in the discussions today. The trail— the rail bed is there. The rail themselves will be removed. The ties will be removed and taken care of because they're toxic. And on that ballast that's there, the trail would be constructed. So there are some other comments I've got about the economic benefits and the draw. We get about 100 people a day in the summer coming to the Fryburg section and over 200 a day coming to the Windham, Gorham, and Standish section. From experiences in the Eastern Trail, when they improved the trail, they added additional lengths to that trail, their increase in a 4-year period of time was threefold. And that's one of the benefits.",
      "link": "#/bill/676?letter=10041155",
      "link_title": "Written testimony from this name on LD 676"
     },
@@ -3858,7 +3882,412 @@
      "role": "chair",
      "text": "Bibber. Any questions from the committee? Seeing none, thank you for testifying. Thanks for hanging in there with us. Is there anyone else here to testify in support or opposition of LD 676 or 956? Seeing none, we will close the public hearing. And I would like to thank everyone in the audience for a really productive public set of public hearings today. And thank you for being here."
     }
-   ]
+   ],
+   "insights": {
+    "summary": [
+     {
+      "side": "sponsor",
+      "text": "Senator Bennett said LD 676 puts a $500 federal placeholder in the budget so MaineDOT can receive outside money to replace 31 miles of unused track between Standish and Fryeburg with a paved trail.",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "side": "sponsor",
+      "text": "Bennett said the line has been unused for decades and is badly deteriorated, and he called Conway Scenic's rail proposal a pipe dream that lacks a business plan.",
+      "lines": [
+       2
+      ]
+     },
+     {
+      "side": "committee",
+      "text": "Representative Montell asked about the environmental impacts of removing the rails. She also asked for the names of advisory council members and for current return-on-investment figures for all three options.",
+      "lines": [
+       4,
+       13,
+       19,
+       67
+      ]
+     },
+     {
+      "side": "support",
+      "text": "Supporters cited the council's 11-1 vote and letters of support from every town along the line. They said the trail would cost about $20 million, versus $60 million for rail and over $140 million for rail with trail.",
+      "lines": [
+       60,
+       22,
+       149
+      ]
+     },
+     {
+      "side": "support",
+      "text": "Supporters said paving the rail bed protects it from erosion. They also said extending the trail would draw tourists and give people a trail safely separated from vehicle traffic.",
+      "lines": [
+       5,
+       74,
+       63,
+       149
+      ]
+     },
+     {
+      "side": "committee",
+      "text": "Representative White asked why ATVs would be excluded. Supporters said ATVs had already damaged the rail bed and could conflict with walkers on a 10-foot trail.",
+      "lines": [
+       71,
+       72,
+       88,
+       89
+      ]
+     },
+     {
+      "side": "oppose",
+      "text": "Opponents said that once rails are removed, rail service will never return. They argued the State Rail Preservation Act treats a trail as temporary and should give way now that a railroad has come forward.",
+      "lines": [
+       187,
+       179,
+       189,
+       273
+      ]
+     },
+     {
+      "side": "oppose",
+      "text": "Conway Scenic Railroad officials said they would repair the track at their own expense if federal funds covered materials. They plan freight service hauling propane and municipal waste and have identified 20 potential customers.",
+      "lines": [
+       221,
+       236,
+       238,
+       187
+      ]
+     },
+     {
+      "side": "committee",
+      "text": "Senator Nangle asked whether Conway Scenic had a business plan to fund repairs. Representative Ankeles asked whether it had any confirmed clients, and the answer was potential clients only.",
+      "lines": [
+       220,
+       224,
+       237,
+       238
+      ]
+     },
+     {
+      "side": "oppose",
+      "text": "Opponents urged building the trail beside the rails, as already exists in Fryeburg and Windham. They asked the committee to table or pause the bill while the railroad's proposal is evaluated.",
+      "lines": [
+       179,
+       251,
+       245,
+       304
+      ]
+     },
+     {
+      "side": "oppose",
+      "text": "Some opponents objected to the $500 placeholder. They said it could later carry the full cost of more than $33 million through a non-transparent appropriations process.",
+      "lines": [
+       189,
+       275
+      ]
+     },
+     {
+      "side": "neither",
+      "text": "MaineDOT testified only on LD 956, not LD 676. On LD 956 it raised concerns about the lack of a safe trailhead and parking where the proposed trail ends at Route 1 near Calais.",
+      "lines": [
+       309,
+       329,
+       330
+      ]
+     },
+     {
+      "side": "support",
+      "text": "Senator Moore and others supported the companion bill LD 956, which would extend the Downeast Sunrise Trail 12 miles to Calais. They cited that trail's economic benefits and its rail removal that paid for itself.",
+      "lines": [
+       35,
+       56,
+       94
+      ]
+     },
+     {
+      "side": "outcome",
+      "text": "The chair closed the public hearing on LD 676 and LD 956 without any committee vote.",
+      "lines": [
+       393
+      ]
+     }
+    ],
+    "arguments": [
+     {
+      "id": "a1",
+      "lines": [
+       2,
+       149
+      ],
+      "side": "support",
+      "label": "A safe place to walk, bike and get outdoors"
+     },
+     {
+      "id": "a2",
+      "lines": [
+       2,
+       63
+      ],
+      "side": "support",
+      "label": "Trail would bring visitors and business to rural towns"
+     },
+     {
+      "id": "a3",
+      "lines": [
+       2
+      ],
+      "side": "support",
+      "label": "Lets MaineDOT accept and spend federal or outside funds"
+     },
+     {
+      "id": "a4",
+      "lines": [
+       2,
+       149
+      ],
+      "side": "support",
+      "label": "Carries out the advisory council's recommendation and LD 404"
+     },
+     {
+      "id": "a6",
+      "lines": [
+       2,
+       60,
+       149
+      ],
+      "side": "support",
+      "label": "Restoring rail service on this line is not practical"
+     },
+     {
+      "id": "a7",
+      "lines": [
+       187,
+       251,
+       302
+      ],
+      "side": "oppose",
+      "label": "Removing the track ends future freight and passenger rail"
+     },
+     {
+      "id": "a8",
+      "lines": [
+       179,
+       189,
+       273
+      ],
+      "side": "oppose",
+      "label": "A railroad wants to run the line; state law favors rail"
+     },
+     {
+      "id": "a9",
+      "lines": [
+       242,
+       187
+      ],
+      "side": "oppose",
+      "label": "Trail costs outweigh its benefits"
+     },
+     {
+      "id": "a10",
+      "lines": [
+       277
+      ],
+      "side": "oppose",
+      "label": "The rail line is history worth preserving"
+     },
+     {
+      "id": "a11",
+      "lines": [
+       179,
+       189,
+       261
+      ],
+      "side": "amend",
+      "label": "Keep the rails and build the trail beside them"
+     },
+     {
+      "id": "a12",
+      "lines": [
+       251,
+       273,
+       245
+      ],
+      "side": "amend",
+      "label": "Pause track removal until rail proposals are evaluated"
+     }
+    ],
+    "only_in_room": [
+     {
+      "side": "committee",
+      "text": "Committee members questioned whether an environmental review of removing the rails and ties had been done.",
+      "lines": [
+       4,
+       13,
+       14
+      ]
+     },
+     {
+      "side": "support",
+      "text": "Supporters said ATVs should be kept off the Mountain Division trail because they have already damaged the rail bed and conflict with walkers.",
+      "lines": [
+       72,
+       89
+      ]
+     },
+     {
+      "side": "oppose",
+      "text": "A Brownfield selectman said rail service could haul municipal waste from the town transfer station and help with rising disposal costs.",
+      "lines": [
+       207,
+       208
+      ]
+     },
+     {
+      "side": "oppose",
+      "text": "Opponents disputed the claim that the Mountain Division was never profitable, saying it made money for Maine Central until 1983.",
+      "lines": [
+       270,
+       291,
+       217
+      ]
+     },
+     {
+      "side": "oppose",
+      "text": "Opponents called the $500 placeholder misleading, saying full trail funding could later be added through appropriations.",
+      "lines": [
+       189,
+       275
+      ]
+     },
+     {
+      "side": "oppose",
+      "text": "A rail engineer said MaineDOT's upkeep has preserved the track well enough that parts could be run on today.",
+      "lines": [
+       251,
+       254
+      ]
+     }
+    ],
+    "moments": [
+     {
+      "theme": "Rail revival viability",
+      "position": "support",
+      "line": 2,
+      "quote": "This is a pipe dream.",
+      "why": "Sponsor dismisses Conway Scenic's proposal as unrealistic.",
+      "card": true,
+      "org": ""
+     },
+     {
+      "theme": "Federal funding placeholder",
+      "position": "support",
+      "line": 2,
+      "quote": "It simply allows for the receipt of federal dollars to this project if we could be so fortunate as to get some.",
+      "why": "Sponsor frames the bill as a modest funding mechanism.",
+      "card": true,
+      "org": ""
+     },
+     {
+      "theme": "Cost of options",
+      "position": "support",
+      "line": 60,
+      "quote": "I would advocate that a decision for rail with trails is the decision to do nothing because the funds aren't adequate, nor is the economic benefit to support it.",
+      "why": "Rejects the rail-with-trail compromise on cost grounds.",
+      "card": false,
+      "org": ""
+     },
+     {
+      "theme": "Trail versus nothing",
+      "position": "support",
+      "line": 149,
+      "quote": "In this instance, with adequate review from rail use advisory councils, we feel that the choice is not between passenger rail or rail use and trail use, but rather between having a trail and not having anything at all for the foreseeable future, right?",
+      "why": "Environmental group frames the realistic choice for the corridor.",
+      "card": true,
+      "org": "Natural Resources Council of Maine"
+     },
+     {
+      "theme": "Permanence of track removal",
+      "position": "oppose",
+      "line": 187,
+      "quote": "Once you've ripped up the rails, it is not cost-effective to put them back in.",
+      "why": "Core claim that the 'interim' trail is effectively permanent.",
+      "card": true,
+      "org": "TrainRiders Northeast"
+     },
+     {
+      "theme": "Rail revival viability",
+      "position": "oppose",
+      "line": 238,
+      "quote": "What I want is for a commitment from Washington to give MaineDOT and New Hampshire DOT the money for the materials, and then I'll install those materials.",
+      "why": "Describes Conway Scenic's proposed funding arrangement.",
+      "card": false,
+      "org": ""
+     },
+     {
+      "theme": "Pause and evaluate",
+      "position": "oppose",
+      "line": 251,
+      "quote": "So it's been maintained by MDOT for 40 years waiting for the right person to come along, and I respectfully ask you to consider simply tabling this bill for 12 months while this opportunity is vetted.",
+      "why": "Concrete request to table the bill rather than defeat it.",
+      "card": false,
+      "org": ""
+     },
+     {
+      "theme": "Federal funding placeholder",
+      "position": "oppose",
+      "line": 275,
+      "quote": "This placeholder bill, if passed, will allow 676 to sit on the appropriations table where it will be searching for the full $33 million plus to fund this trail, utilizing the murky, obscure, and non-transparent appropriations process.",
+      "why": "Challenges the placeholder approach to funding.",
+      "card": false,
+      "org": ""
+     },
+     {
+      "theme": "Environmental impact questions",
+      "position": "committee",
+      "line": 4,
+      "quote": "Question— my question is, are you aware of the environmental impacts of removing rail lines?",
+      "why": "Committee concern about environmental review of track removal.",
+      "card": true,
+      "org": ""
+     },
+     {
+      "theme": "Rail revival viability",
+      "position": "committee",
+      "line": 220,
+      "quote": "Have you got a plan or a business plan that would fund the repair of the tracks, or are you looking for the state to repair the tracks?",
+      "why": "Probes who would pay for the railroad's proposal.",
+      "card": true,
+      "org": ""
+     },
+     {
+      "theme": "Rail revival viability",
+      "position": "committee",
+      "line": 237,
+      "quote": "So I guess my question was, do you, do you have any confirmed clients yet at this point?",
+      "why": "Tests whether freight demand is confirmed.",
+      "card": true,
+      "org": ""
+     },
+     {
+      "theme": "Trailhead and access concerns",
+      "position": "neither",
+      "line": 309,
+      "quote": "We believe, the department, that it's important for any project, should it go forward, should have a connection to a safe location for parking and a trailhead and/or access to the town.",
+      "why": "MaineDOT's main reservation about the companion bill LD 956.",
+      "card": true,
+      "org": ""
+     }
+    ],
+    "not_voiced": [
+     {
+      "id": "a5",
+      "side": "support",
+      "label": "Links existing sections into a Portland-to-New Hampshire route"
+     }
+    ],
+    "model": "claude-opus-5-5 via AssemblyAI's LLM Gateway",
+    "generated": "2026-12-12"
+   }
   },
   {
    "date": "2025-04-15",
@@ -3872,6 +4301,8 @@
    "speakers": [
     {
      "group": "Committee",
+     "secs": 464,
+     "about_people": 4,
      "people": [
       {
        "who": "Wayne Parry",
@@ -3908,6 +4339,8 @@
     },
     {
      "group": "Sponsors",
+     "secs": 227,
+     "about_people": 1,
      "people": [
       {
        "who": "Richard Bennett",
@@ -3934,6 +4367,8 @@
     },
     {
      "group": "Others",
+     "secs": 73,
+     "about_people": 1,
      "people": [
       {
        "who": "Nate Moulton",
@@ -3961,6 +4396,8 @@
     },
     {
      "group": "Committee staff",
+     "secs": 114,
+     "about_people": 1,
      "people": [
       {
        "who": [
@@ -4511,7 +4948,104 @@
      "role": "chair",
      "text": "Second. 676. I might be back up, so I'll sit right where all those in favor?"
     }
-   ]
+   ],
+   "insights": {
+    "summary": [
+     {
+      "side": "neither",
+      "text": "Committee staff explained LD 676 is a one-time placeholder allocation for track replacement on 31 miles between Fryeburg and Standish, noting the committee already approved the trail recommendation and Conway Scenic recently submitted a freight proposal.",
+      "lines": [
+       3
+      ]
+     },
+     {
+      "side": "neither",
+      "text": "MaineDOT's Nate Moulton said the department is already doing engineering and design using federal carbon reduction funds and, in his opinion, does not really need this bill.",
+      "lines": [
+       11
+      ]
+     },
+     {
+      "side": "sponsor",
+      "text": "Senator Bennett said the bill replaces an identical $500 placeholder that died on the table last session and signals to the congressional delegation that a vehicle exists to receive congressionally directed spending.",
+      "lines": [
+       17,
+       20,
+       24
+      ]
+     },
+     {
+      "side": "committee",
+      "text": "Members asked whether DOT could receive federal funds without the bill and whether Maine would be stuck paying if federal money never came; they were told it carries only a $500 placeholder and no funding commitment.",
+      "lines": [
+       19,
+       27,
+       30
+      ]
+     },
+     {
+      "side": "committee",
+      "text": "One member objected that the committee was disregarding a pending rail-lease proposal whose lessee would pay for upkeep; another member responded that the trail use was already decided.",
+      "lines": [
+       35,
+       38,
+       39
+      ]
+     },
+     {
+      "side": "outcome",
+      "text": "Representative Parry moved ought not to pass and others voiced support for the empty account; after DOT said the bill was not needed, the committee moved and seconded to table LD 676.",
+      "lines": [
+       42,
+       47,
+       55,
+       57
+      ]
+     }
+    ],
+    "arguments": [],
+    "only_in_room": [],
+    "moments": [
+     {
+      "theme": "Need for the bill",
+      "position": "neither",
+      "line": 11,
+      "quote": "And so we, to be honest with you, we don't really need this, in my opinion.",
+      "why": "MaineDOT says the bill is unnecessary because work is already funded federally.",
+      "card": true,
+      "org": ""
+     },
+     {
+      "theme": "Signal to Congress",
+      "position": "support",
+      "line": 20,
+      "quote": "So it is another avenue of communication to the federal government, particularly directed at congressionally designated spending.",
+      "why": "Sponsor's main rationale for the placeholder bill.",
+      "card": true,
+      "org": ""
+     },
+     {
+      "theme": "Need for the bill",
+      "position": "committee",
+      "line": 42,
+      "quote": "I think that if there's federal money, the DOT can take the federal money in. I don't think think we need additional legislation to make them feel good.",
+      "why": "Basis for the ought-not-to-pass motion.",
+      "card": true,
+      "org": ""
+     },
+     {
+      "theme": "Signal to Congress",
+      "position": "committee",
+      "line": 47,
+      "quote": "And all it is is the creation of an account, an empty vessel.",
+      "why": "Member argues the bill carries no harm and may help funding.",
+      "card": false,
+      "org": ""
+     }
+    ],
+    "model": "claude-opus-5-5 via AssemblyAI's LLM Gateway",
+    "generated": "2026-12-12"
+   }
   },
   {
    "date": "2025-04-17",
@@ -4525,6 +5059,8 @@
    "speakers": [
     {
      "group": "Committee",
+     "secs": 96,
+     "about_people": 0,
      "people": [
       {
        "who": "Bradlee Farrin",
@@ -4710,7 +5246,76 @@
      "link": "#/legislator/h-ankeles-daniel",
      "link_title": "Legislator profile"
     }
-   ]
+   ],
+   "insights": {
+    "summary": [
+     {
+      "side": "sponsor",
+      "text": "Senator Bennett, the bill's sponsor, sent the committee a letter asking it to vote ought not to pass on LD 676.",
+      "lines": [
+       2,
+       3
+      ]
+     },
+     {
+      "side": "committee",
+      "text": "The committee unanimously voted to take LD 676 off the table, where it had been left at Tuesday's work session.",
+      "lines": [
+       4,
+       5,
+       7,
+       8
+      ]
+     },
+     {
+      "side": "committee",
+      "text": "Representative Ankeles said DOT testified it can already do everything the bill seeks, so the bill would be duplicative, and he supported the ought not to pass motion.",
+      "lines": [
+       11
+      ]
+     },
+     {
+      "side": "outcome",
+      "text": "Senator Farrin moved ought not to pass on LD 676; the motion was seconded and opened for discussion.",
+      "lines": [
+       9,
+       10
+      ]
+     }
+    ],
+    "arguments": [],
+    "only_in_room": [
+     {
+      "side": "committee",
+      "text": "DOT stated on the record and in later discussions that it can already accomplish what the bill would require.",
+      "lines": [
+       11
+      ]
+     }
+    ],
+    "moments": [
+     {
+      "theme": "Sponsor withdraws support",
+      "position": "committee",
+      "line": 3,
+      "quote": "Yeah, Senator Bennett submitted that letter to us and asked us to proceed forward with an ought not to pass on LD676.",
+      "why": "The sponsor himself asked the committee to reject the bill.",
+      "card": true,
+      "org": ""
+     },
+     {
+      "theme": "Bill duplicates DOT authority",
+      "position": "committee",
+      "line": 11,
+      "quote": "And just as a refresher, we heard pretty definitive testimony from DOT that, that this— the thing that this bill sought to accomplish DOT was pretty clear and on mic and in discussions later that they're already able to accomplish all of those things that the bill does and that the bill would be duplicative.",
+      "why": "Gives the stated reason for the ought not to pass motion.",
+      "card": true,
+      "org": ""
+     }
+    ],
+    "model": "claude-opus-5-5 via AssemblyAI's LLM Gateway",
+    "generated": "2026-12-12"
+   }
   }
  ]
 }

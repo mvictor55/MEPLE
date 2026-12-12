@@ -9,6 +9,7 @@ Hearing and work-session transcripts: PILOT. See TRANSCRIPTS-PILOT.md.
     python -m pipeline.transcripts review 676            a sheet for checking the names against the video
     python -m pipeline.transcripts score 676             accuracy, once the sheet is filled in
     python -m pipeline.transcripts publish 676           write site/data/transcripts/LD676.json for the bill page
+    python -m pipeline.transcripts insights 676 --yes    AI summary, arguments also made aloud, key moments; then publishes
     python -m pipeline.transcripts all 676 --yes         find through review, in order
 
 Paid steps print an estimate and stop unless --yes is given. Every step skips
@@ -31,6 +32,7 @@ sitting under the id of the first event of that sitting; later events' ids
 redirect to "NoEvent". So each event in the room that day is tried in time
 order until the recordings found cover the meetings we need.
 """
+import hashlib
 import csv, json, random, re, shutil, subprocess, sys, time
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
@@ -951,6 +953,7 @@ UNNAMED = {"chair": "Chair", "committee member": "Unnamed committee members", "s
            "staff": "Committee staff"}
 UNNAMED_OTHER = "Unnamed speakers"
 MIN_UNNAMED_SECS = 15     # a few unnamed "thank you"s don't make a speaker worth listing
+MIN_TESTIFIER_SECS = 45   # counting people: a voice that spoke less than this is an aside, not a turn at the podium
 
 
 def _speakers(lines, chapters):
@@ -960,7 +963,7 @@ def _speakers(lines, chapters):
         stop = chapters[n + 1]["i"] if n + 1 < len(chapters) else len(lines)
         for x in lines[c["i"]:stop]:
             x["c"] = n
-    people = {}
+    people, totals = {}, {}
     for i, x in enumerate(lines):
         unnamed = not x["named"]
         if x["role"] in ("chair", "committee member"):
@@ -971,6 +974,10 @@ def _speakers(lines, chapters):
             group = "Committee staff"
         else:
             group = chapters[x["c"]]["label"] if chapters else "Others"
+        tot = totals.setdefault(group, {"secs": 0, "ids": {}})
+        tot["secs"] += x["_d"]
+        for ident in x["_ids"]:
+            tot["ids"][ident] = tot["ids"].get(ident, 0) + x["_d"] / len(x["_ids"])
         scoped = unnamed and group not in ("Committee", "Sponsors", "Committee staff")
         label = (UNNAMED.get(x["role"], UNNAMED_OTHER) if unnamed else x["who"])
         key = (label, x.get("c") if scoped else None) if unnamed else (x["who"],)
@@ -992,7 +999,7 @@ def _speakers(lines, chapters):
     for g in dict.fromkeys(order):
         ps = [p for p in people.values() if p.get("group") == g
               and (p["named"] or p["label"] == "Chair" or p["secs"] >= MIN_UNNAMED_SECS)]
-        if not ps:
+        if g not in totals:
             continue
         ps.sort(key=lambda p: (not p["named"], p["first"]))
         for p in ps:
@@ -1002,8 +1009,178 @@ def _speakers(lines, chapters):
                 p["who"] = p["who"][0]
             del p["_voices"], p["group"]
             p["secs"] = round(p["secs"])
-        groups.append({"group": g, "people": ps})
+        groups.append({"group": g, "secs": round(totals[g]["secs"]), "about_people": sum(1 for v in totals[g]["ids"].values() if v >= MIN_TESTIFIER_SECS), "people": ps})
     return groups
+
+
+def _meeting_key(m):
+    return f"{m['date']} {m['kind']} {m['start_clock']}"
+
+
+def _fingerprint(turns):
+    """Changes whenever the published lines change, so an AI summary never points at the wrong lines."""
+    return hashlib.sha256("\n".join(f"{x['who']}|{x['text'][:60]}" for x in turns).encode()).hexdigest()[:16]
+
+
+def _speaker_index(out_dir, lds):
+    """site/data/transcripts/speakers.json: every transcribed meeting a legislator, an official or an organization's
+    representative spoke at, with their lines. Legislator and "Who testified" pages read it."""
+    by = {}
+    for n in lds:
+        fp = out_dir / f"LD{n}.json"
+        if not fp.exists():
+            continue
+        tx, bp = _read(fp), config.OUT / "bills" / f"LD{n}.json"
+        bill = _read(bp) if bp.exists() else {}
+        letters = {}
+        for j in sorted({n} | {k for m in tx["meetings"] for k in m.get("joint_with", [])}):
+            jp = config.OUT / "bills" / f"LD{j}.json"
+            for t in (_read(jp).get("testimony", []) if jp.exists() else []):
+                letters[(j, str(t["id"]))] = t
+        for mi, m in enumerate(tx["meetings"]):
+            group = {p["who"]: (g["group"], p["secs"]) for g in m.get("speakers", []) for p in g["people"] if p.get("named")}
+            mine = {}
+            for i, x in enumerate(m["turns"]):
+                if x.get("named") and x.get("link"):
+                    mine.setdefault((x["who"], x["link"]), []).append(i)
+            for (who, link), idxs in mine.items():
+                keys = []
+                if link.startswith("#/legislator/"):
+                    keys = ["leg:" + link.split("/")[2]]
+                elif link.startswith("#/profile/"):
+                    keys = ["prof:" + link.split("/")[2]]
+                else:
+                    mm = re.match(r"#/bill/(\d+)\?letter=(.+)$", link)
+                    t = letters.get((int(mm.group(1)), mm.group(2))) if mm else None
+                    keys = ["prof:" + t[k] for k in ("org_profile_id", "person_profile_id") if t and t.get(k)]
+                g, secs = group.get(who, ("", 0))
+                entry = {"ld": n, "title": bill.get("title", ""), "m": mi, "date": m["date"], "kind": m["kind"], "who": who,
+                         "group": g, "secs": secs, "n": len(idxs),
+                         "lines": [{"i": i, "t": m["turns"][i]["t"], "q": "?" in m["turns"][i]["text"],
+                                    "text": m["turns"][i]["text"][:240] + ("…" if len(m["turns"][i]["text"]) > 240 else "")}
+                                   for i in sorted(idxs, key=lambda i: -len(m["turns"][i]["text"]))[:12]]}
+                entry["lines"].sort(key=lambda l: l["i"])
+                for k in keys:
+                    by.setdefault(k, []).append(entry)
+    for v in by.values():
+        v.sort(key=lambda e: (e["date"], e["ld"]), reverse=True)
+    _write(out_dir / "speakers.json", {"generated": datetime.now().strftime("%Y-%m-%d"), "by": by})
+    return len(by)
+
+
+# ---------------------------------------------------------------- insights (AI summary of a meeting)
+INSIGHTS_SYSTEM = """You are reading a machine transcript of one committee meeting of the Maine Legislature about one bill, for MEPLE, a nonpartisan public-record site. Each line starts with its line number in square brackets. Speaker names can be wrong; many speakers are shown only by role.
+
+Return ONLY a JSON object with these keys:
+
+"summary": 6 to 14 items, each {"side": one of "sponsor", "support", "oppose", "neither", "committee", "outcome", "text": one plain sentence of at most 40 words, "lines": [line numbers that sentence rests on, 1 to 4]}. Cover the main arguments made on each side and what committee members asked about or seemed concerned with. For a work session, cover what was discussed and what was decided. Give each side its strongest points fairly; do not take a side; do not say which side was more persuasive.
+
+"arguments": for each written-testimony argument listed in the request that was ALSO made aloud in this meeting, {"id": the argument's id, "lines": [1 to 3 line numbers where it was said]}. Leave out arguments nobody voiced. An empty list is fine.
+
+"only_in_room": up to 6 items, each {"side": as above, "text": one sentence, "lines": [...]}, for points raised in this meeting that are NOT among the written-testimony arguments listed. An empty list is fine.
+
+"moments": 6 to 12 key moments, each {"theme": a short neutral theme of 2 to 5 words shared by related moments, "position": one of "support", "oppose", "neither", "committee", "line": one line number, "quote": one or two whole sentences copied EXACTLY from that line, at most 60 words, "why": at most 20 words on why it matters}. Choose moments from every position that spoke. Prefer legislators, officials and people speaking for organizations. Never choose a moment where a private person describes their own health, family hardship or other sensitive personal circumstances, or where the speaker appears to be a minor.
+
+Use only what is in the transcript. Every line number must be one that appears in it."""
+INSIGHTS_OUT = 6000
+SIDES = {"sponsor", "support", "oppose", "neither", "committee", "outcome"}
+
+
+def _clean_insights(res, turns, args_by_id, letters):
+    """Keep only what checks out against the transcript: real line numbers, quotes that are in the line."""
+    n = len(turns)
+    ok = lambda ls: [int(i) for i in (ls or []) if str(i).lstrip("-").isdigit() and 0 <= int(i) < n][:4]
+    norm = lambda t: re.sub(r"\s+", " ", str(t or "")).strip()
+    out = {"summary": [], "arguments": [], "only_in_room": [], "moments": []}
+    for key in ("summary", "only_in_room"):
+        for it in res.get(key) or []:
+            ls, text = ok(it.get("lines")), norm(it.get("text"))
+            if ls and text and it.get("side") in SIDES:
+                out[key].append({"side": it["side"], "text": text, "lines": ls})
+    for it in res.get("arguments") or []:
+        a, ls = args_by_id.get(str(it.get("id"))), ok(it.get("lines"))
+        if a and ls:
+            out["arguments"].append({"id": a["id"], "lines": ls[:3]})
+    for it in res.get("moments") or []:
+        ls, quote = ok([it.get("line")]), norm(it.get("quote")).strip('"“”')
+        if not ls or not quote or it.get("position") not in SIDES:
+            continue
+        x = turns[ls[0]]
+        if quote.lower() not in norm(x["text"]).lower():
+            continue                                   # not the speaker's exact words: drop it
+        link = x.get("link") or ""
+        mm = re.match(r"#/bill/(\d+)\?letter=(.+)$", link)
+        org = (letters.get((int(mm.group(1)), mm.group(2))) or {}).get("organization") if mm else None
+        out["moments"].append({"theme": norm(it.get("theme"))[:60] or "Other", "position": it["position"], "line": ls[0],
+                               "quote": quote, "why": norm(it.get("why"))[:200],
+                               # quote cards only for legislators, officials and people speaking for an organization
+                               "card": bool(link.startswith(("#/legislator/", "#/profile/")) or org), "org": org or ""})
+    return out
+
+
+def insights(ld, yes=False):
+    """Ask Claude for a summary of each published meeting, which written-testimony arguments were also made
+    aloud, and key moments. Everything it returns is checked against the transcript; then the page is republished."""
+    ld = int(ld)
+    pub = config.OUT / "transcripts" / f"LD{ld}.json"
+    if not pub.exists():
+        publish(ld)
+    tx, bill = _read(pub), _bill(ld)
+    syn_p = config.OUT / "synthesis" / f"LD{ld}.json"
+    args = [{"id": str(a["id"]), "side": a.get("side"), "label": a.get("label")} for a in (_read(syn_p).get("arguments") or [])] if syn_p.exists() else []
+    args_by_id = {a["id"]: a for a in args}
+    letters = {}
+    for j in sorted({ld} | {k for m in tx["meetings"] for k in m.get("joint_with", [])}):
+        jp = config.OUT / "bills" / f"LD{j}.json"
+        for t in (_read(jp).get("testimony", []) if jp.exists() else []):
+            letters[(j, str(t["id"]))] = t
+    ins_p = _ld_dir(ld) / "insights.json"
+    saved = _read(ins_p) if ins_p.exists() else {}
+    todo = [m for m in tx["meetings"] if len(m["turns"]) >= 8
+            and (saved.get(_meeting_key(m)) or {}).get("fingerprint") != _fingerprint(m["turns"])]
+    if not todo:
+        print("Nothing to summarize (done already, or the meetings are too short to need it).")
+        publish(ld)
+        return
+    def body(m):
+        part = lambda i: next((c["label"] for c in reversed(m.get("chapters") or []) if c["i"] <= i), "")
+        return "\n".join(f"[{i}] {x['who']}" + (f" ({part(i)})" if part(i) else "") + f": {x['text']}" for i, x in enumerate(m["turns"]))
+    pin, pout = _prices()
+    toks = sum(_tok(body(m)) for m in todo)
+    print(f"{len(todo)} meeting(s), ~{toks / 1000:.0f}k tokens to read; about ${toks / 1e6 * pin + len(todo) * 3500 / 1e6 * pout:.2f} with {_model_label()}.")
+    if not yes:
+        print("Re-run with --yes to run.")
+        return
+    usage = []
+    for m in todo:
+        head = (f"Bill: LD {ld}, \"{bill.get('title')}\". Meeting: {m['kind']}, {m['date']}.\n"
+                + ("Arguments already found in the written testimony (id, side, label):\n" + "\n".join(f"{a['id']} ({a['side']}): {a['label']}" for a in args)
+                   if args and m["kind"] == "public hearing" else "No written-testimony arguments are listed for this meeting; return an empty \"arguments\" list.")
+                + ("\nThis meeting is short: 2 to 6 summary items and 0 to 4 moments are enough." if len(m["turns"]) < 80 else "")
+                + "\n\nTranscript:\n")
+        text = body(m)
+        room = _request_budget() - _tok(INSIGHTS_SYSTEM) - _tok(head) - INSIGHTS_OUT - 300
+        if _tok(text) > room:
+            print(f"  {m['date']} {m['kind']}: too long for one request at this rate limit ({_tok(text) // 1000}k tokens); skipped.")
+            continue
+        res, u = _claude(INSIGHTS_SYSTEM, head + text, INSIGHTS_OUT)
+        usage.append(u)
+        clean = _clean_insights(res, m["turns"], args_by_id, letters)
+        for a in clean["arguments"]:
+            a.update(side=args_by_id[a["id"]]["side"], label=args_by_id[a["id"]]["label"])
+        if m["kind"] == "public hearing" and args:
+            said = {a["id"] for a in clean["arguments"]}
+            clean["not_voiced"] = [{"id": a["id"], "side": a["side"], "label": a["label"]} for a in args if a["id"] not in said]
+        saved[_meeting_key(m)] = {**clean, "fingerprint": _fingerprint(m["turns"]), "model": _model_label(),
+                                  "generated": datetime.now().strftime("%Y-%m-%d")}
+        _write(ins_p, saved)                    # saved after every meeting, so a re-run never pays twice
+        dropped = len(res.get("moments") or []) - len(clean["moments"])
+        print(f"  {m['date']} {m['kind']}: {len(clean['summary'])} summary points, {len(clean['arguments'])} written arguments also voiced, "
+              f"{len(clean['only_in_room'])} raised only in the room, {len(clean['moments'])} key moments"
+              + (f" ({dropped} dropped: quote not found word for word)" if dropped else ""))
+    if usage:
+        print(f"Spent about ${_cost(usage):.2f}.")
+    publish(ld)
 
 
 def publish(ld):
@@ -1046,11 +1223,13 @@ def publish(ld):
                 # Consecutive turns by the same named person read as one; unnamed ones join only
                 # when the voice label also matches, so two different testifiers never merge.
                 key = (who, None if named else t["label"])
+                ident = _name_key(name) if name and t.get("confidence") in SHOW_NAME_AT else "voice " + t["label"]
                 if lines and lines[-1]["_key"] == key:
                     lines[-1]["text"] += " " + text
                     lines[-1]["_d"] += secs
+                    lines[-1]["_ids"].add(ident)
                     continue
-                x = {"_key": key, "_d": secs, "_voices": {t["label"]}, "t": at(t["start"]).strftime("%H:%M:%S"),
+                x = {"_key": key, "_d": secs, "_voices": {t["label"]}, "_ids": {ident}, "t": at(t["start"]).strftime("%H:%M:%S"),
                      "v": HARMONY_EVENT.format(fk=r["fk"], t=_clock(at(t["start"], 3))),
                      "who": who, "named": named, "role": role, "text": text}
                 if named:
@@ -1069,7 +1248,7 @@ def publish(ld):
                     quote = " ".join(said).split()
                     motions.append({"i": i, "quote": " ".join(quote[:45]) + ("…" if len(quote) > 45 else "")})
             for x in lines:
-                for k in ("_key", "_d", "_voices", "c"):
+                for k in ("_key", "_d", "_voices", "_ids", "c"):
                     x.pop(k, None)
             for c in chapters:
                 c.pop("part")
@@ -1080,6 +1259,14 @@ def publish(ld):
                              "chapters": chapters, "speakers": speakers, "motions": motions,
                              "turns": lines})
     meetings.sort(key=lambda m: (m["date"], m["start_clock"]))
+    ins_p, stale = _ld_dir(ld) / "insights.json", []
+    saved = _read(ins_p) if ins_p.exists() else {}
+    for m in meetings:
+        got = saved.get(_meeting_key(m))
+        if got and got.get("fingerprint") == _fingerprint(m["turns"]):
+            m["insights"] = {k: v for k, v in got.items() if k != "fingerprint"}
+        elif got:
+            stale.append(_meeting_key(m))
     out_dir = config.OUT / "transcripts"
     _write(out_dir / f"LD{ld}.json", {
         "ld": ld, "version": 2, "generated": datetime.now().strftime("%Y-%m-%d"),
@@ -1092,6 +1279,7 @@ def publish(ld):
     idx = _read(idx_p) if idx_p.exists() else {"lds": []}
     idx["lds"] = sorted(set(idx.get("lds", [])) | {ld})
     _write(idx_p, idx)
+    n_people = _speaker_index(out_dir, idx["lds"])
     shown = sum(len(m["turns"]) for m in meetings)
     linked = sorted({x["who"] for m in meetings for x in m["turns"] if x["named"]})
     print(f"Showing {len(linked)} speaker name(s), each linked to a page on MEPLE.")
@@ -1102,6 +1290,10 @@ def publish(ld):
             print(f"  {m['date']} {m['kind']}: parts " + "; ".join(f"{c['label']} {c['t'][:5]}" for c in m["chapters"]))
         if m["motions"]:
             print(f"  {m['date']} {m['kind']}: {len(m['motions'])} line(s) about motions and votes")
+    if stale:
+        print(f"  The AI summary for {', '.join(stale)} no longer matches the transcript and was left off; "
+              f"run: python -m pipeline.transcripts insights {ld} --yes")
+    print(f"  Hearing appearances indexed for {n_people} legislator(s), official(s) and organization(s).")
     print(f"Wrote {out_dir / f'LD{ld}.json'}: {len(meetings)} meeting(s), {shown} lines. "
           f"Commit site/data/transcripts and site/index.html, then push to publish.")
 
@@ -1113,7 +1305,7 @@ def main(argv):
     cmd, ld, yes = argv[0], int(argv[1]), "--yes" in argv
     steps = {"find": lambda: find(ld), "audio": lambda: audio(ld), "transcribe": lambda: transcribe(ld, yes),
              "locate": lambda: locate(ld, yes), "name": lambda: name(ld, yes), "review": lambda: review(ld),
-             "score": lambda: score(ld), "publish": lambda: publish(ld)}
+             "score": lambda: score(ld), "publish": lambda: publish(ld), "insights": lambda: insights(ld, yes)}
     if cmd == "all":
         # Without --yes this stops after printing the transcription estimate.
         for s in ["find", "audio", "transcribe", "locate", "name", "review"]:

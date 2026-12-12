@@ -4,9 +4,22 @@
     "rename": {},
     "role_only": [],
     "text": [
-      ["Senator Fearing", "Senator Farrin"],
-      ["Representative Perry", "Representative Parry"],
-      ["Representative Ankles", "Representative Ankeles"]
+      [
+        "Senator Fearing",
+        "Senator Farrin"
+      ],
+      [
+        "Representative Perry",
+        "Representative Parry"
+      ],
+      [
+        "Representative Ankles",
+        "Representative Ankeles"
+      ],
+      [
+        "Representative Kraft",
+        "Representative Crafts"
+      ]
     ]
   }
 }

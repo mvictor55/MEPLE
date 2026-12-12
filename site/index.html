@@ -619,6 +619,52 @@
   .tx-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--ink-3);margin:4px 0 2px}
   .tx-legend span{display:inline}
   .tx-legend .tx-tag{margin-right:4px}
+  .tx-tag.sup{background:var(--support-soft);color:var(--support-ink)} .tx-tag.opp{background:var(--oppose-soft);color:var(--oppose-ink)} .tx-tag.neu{background:var(--neutral-soft);color:var(--neutral-ink)}
+  .tx-ai{background:var(--card);border-color:var(--hairline-2)}
+  .tx-pts{margin:2px 0 4px 18px;padding:0;font-size:14.5px;line-height:1.55}
+  .tx-pts li{margin:4px 0}
+  .tx-cmp-h{font-size:13.5px;font-weight:600;color:var(--ink-2);margin:8px 0 2px}
+  .tx-cmp-more{margin-top:8px;font-size:13.5px;color:var(--ink-2)} .tx-cmp-more summary{cursor:pointer}
+  .tx-moments summary,.tx-time summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:8px}
+  .tx-moments summary::-webkit-details-marker,.tx-time summary::-webkit-details-marker{display:none}
+  .tx-moments summary::before,.tx-time summary::before{content:"▸";color:var(--ink-3);font-size:12px;transition:transform .15s}
+  .tx-moments[open] summary::before,.tx-time[open] summary::before{transform:rotate(90deg)}
+  .tx-moments summary span,.tx-time summary span{font-size:13px;color:var(--ink-3)}
+  .tx-theme{margin-top:12px}
+  .tx-balance{font-size:12.5px;color:var(--amber-ink);background:var(--amber-soft);border-radius:6px;padding:5px 9px;margin:2px 0 6px}
+  .tx-moment{border-left:3px solid var(--hairline-2);padding:2px 0 2px 12px;margin:8px 0}
+  .tx-moment blockquote{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
+  .tx-moment-by{font-size:13px;color:var(--ink-2);margin-top:4px}
+  .tx-moment-why{font-size:13px;color:var(--ink-3);margin-top:2px}
+  .tx-copy{border:0;background:none;padding:0;font:inherit;color:var(--pine-mid);cursor:pointer} .tx-copy:hover{text-decoration:underline}
+  .tx-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:10px 0 8px;background:var(--hairline)}
+  .tx-bar span{display:block;min-width:2px}
+  .tx-bar-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--ink-2)}
+  .tx-bar-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  .tx-turnout{font-size:14px;margin:10px 0 2px}
+  .hear-app{padding:12px 0;border-top:1px solid var(--hairline-2)}
+  .hear-app-h{font-size:15px} .hear-app-meta{font-size:13px;color:var(--ink-3);margin:2px 0 4px}
+  .hear-app .tx-line{font-size:14px;padding:6px 0}
+  .pilot{display:inline-block;vertical-align:middle;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--amber-soft);color:var(--amber-ink);border-radius:5px;padding:2px 7px;margin-left:6px;font-family:inherit}
+  .ask-note{font-size:13.5px;color:var(--ink-2);line-height:1.5;margin:4px 0 12px}
+  .ask-status{font-size:14.5px;line-height:1.6}
+  .ask-thread{display:grid;gap:14px;margin-bottom:14px}
+  .ask-thread:empty{display:none}
+  .ask-q{font-weight:600;font-size:15px;color:var(--ink);background:var(--pine-soft);border-radius:10px;padding:9px 13px;justify-self:start}
+  .ask-a{font-size:15px;line-height:1.6;color:var(--ink);padding:4px 2px 0}
+  .ask-a p{margin:0 0 10px} .ask-a ul,.ask-a ol{margin:0 0 10px 20px} .ask-a li{margin:3px 0}
+  .ask-a h4{font-size:15px;font-weight:700;margin:14px 0 4px}
+  .cites{white-space:normal}
+  .cite{display:inline-block;font-size:11.5px;font-weight:600;line-height:1.3;background:var(--paper);border:1px solid var(--hairline-2);color:var(--pine);border-radius:999px;padding:0 7px;margin:0 0 0 3px;vertical-align:1px;text-decoration:none}
+  .cite:hover{border-color:var(--pine-mid);text-decoration:none}
+  .ask-wait{font-size:14px;color:var(--ink-3);padding:6px 2px}
+  .ask-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pine-mid);animation:askpulse 1s ease-in-out infinite alternate;vertical-align:1px}
+  @keyframes askpulse{from{opacity:.25}to{opacity:1}}
+  .ask-err{font-size:14px;color:var(--oppose-ink);padding:6px 2px}
+  .ask-form textarea{width:100%;border:1px solid var(--hairline-2);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;resize:vertical;outline-color:var(--pine-mid)}
+  .ask-actions{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+  .ask-left{margin-left:auto;font-size:13px;color:var(--ink-3)}
+  .ask-actions button:disabled{opacity:.5;cursor:default}
   .tx-chip:hover{border-color:var(--pine-mid)}
   .tx-chip.on{background:var(--pine);border-color:var(--pine);color:#fff} .tx-chip.on span{color:#DCEBE3}
   .tx-filterbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13.5px;background:var(--pine-soft);color:var(--pine);border-radius:8px;padding:8px 12px;margin:12px 0 0}
@@ -1601,7 +1647,7 @@ function txDecisions(m, mi, b){
   const motions = m.motions||[];
   if(!acts.length && !motions.length) return "";
   return `<div class="tx-box tx-decide"><h3>What the committee decided</h3>
-    ${acts.length?`<div class="tx-record"><span class="record-tag">Legislature's record</span> ${acts.map(a=>`${esc(a.action)}${a.result?`: <b>${esc(/^table/i.test(a.result) ? "Tabled" : committeeResultPlain(a.result, /^(voted|reported out)$/i.test(a.action||"")?b:null))}</b>`:""}`).join(" · ")}</div>`:""}
+    ${acts.length?`<div class="tx-record"><span class="record-tag">Legislature's record</span> ${acts.map(a=>`${esc(a.action)}${a.result?`: <b>${(r=>glossLink(/^table/i.test(a.result)?"tabled":/ONTP|not to pass/i.test(a.result)?"ontp":/OTP-AM|as amended/i.test(a.result)?"otpa":/OTP|ought to pass/i.test(a.result)?"otp":"", r))(/^table/i.test(a.result) ? "Tabled" : committeeResultPlain(a.result, /^(voted|reported out)$/i.test(a.action||"")?b:null))}</b>`:""}`).join(" · ")}</div>`:""}
     ${motions.length?`<div class="tx-sub">Motions and votes in the room</div><ol class="tx-motions">${motions.map(x=>{ const t = m.turns[x.i]; return `<li><a class="tx-t" href="${esc(t.v)}" target="_blank" rel="noopener" title="Watch from here on the Legislature's site">${esc(fmtClock(t.t))}</a><span><b>${esc(t.who)}:</b> <a href="javascript:void 0" class="tx-quote" onclick="txGo(${mi},${x.i})" title="Show this line in the transcript">“${esc(x.quote)}”</a></span></li>`; }).join("")}</ol>`:""}
   </div>`;
 }
@@ -1632,6 +1678,84 @@ function txWhoBox(m, mi){
     }).join("")}</div></div>`).join("")}
   </details>`;
 }
+// A source chip for one transcript line: its time, and a click shows the line.
+function txChip(m, mi, i){
+  const t = (m.turns||[])[i]; if(!t) return "";
+  return `<a class="cite" href="javascript:void 0" onclick="txGo(${mi},${i})" title="${esc(t.who)}: show this line">${esc(fmtClock(t.t))}</a>`;
+}
+const TX_SIDE = {sponsor:"The sponsor", support:"In support", oppose:"In opposition", neither:"Neither for nor against", committee:"From the committee", outcome:"Outcome"};
+const TX_SIDE_TAG = {sponsor:"Sponsor", support:"Support", oppose:"Oppose", neither:"Neither", committee:"Committee", outcome:"Outcome"};
+// AI-written summary of a meeting, and how what was said aloud lines up with the written testimony.
+function txInsights(m, mi){
+  const x = m.insights; if(!x || !(x.summary||[]).length) return "";
+  const chips = ls => `<span class="cites">${(ls||[]).map(i=>txChip(m, mi, i)).join("")}</span>`;
+  const sides = Object.keys(TX_SIDE).filter(k=>x.summary.some(p=>p.side===k));
+  const said = x.arguments||[], unsaid = x.not_voiced||[], room = x.only_in_room||[];
+  const compare = (said.length || unsaid.length || room.length) ? `<div class="tx-sub">In the room and in writing</div>
+    ${said.length?`<p class="tx-cmp-h">Arguments from the written testimony that were also made aloud</p><ul class="tx-pts">${said.map(a=>`<li><em class="tx-tag ${a.side==="support"?"sup":a.side==="oppose"?"opp":"neu"}">${esc(TX_SIDE_TAG[a.side]||a.side||"")}</em> ${esc(a.label)} ${chips(a.lines)}</li>`).join("")}</ul>`:""}
+    ${room.length?`<p class="tx-cmp-h">Raised in the room but not among the written arguments</p><ul class="tx-pts">${room.map(a=>`<li><em class="tx-tag neu">${esc(TX_SIDE_TAG[a.side]||"")}</em> ${esc(a.text)} ${chips(a.lines)}</li>`).join("")}</ul>`:""}
+    ${unsaid.length?`<details class="tx-cmp-more"><summary>${fmtN(unsaid.length)} written argument${unsaid.length===1?"":"s"} not found in what was said aloud</summary><ul class="tx-pts">${unsaid.map(a=>`<li><em class="tx-tag ${a.side==="support"?"sup":a.side==="oppose"?"opp":"neu"}">${esc(TX_SIDE_TAG[a.side]||a.side||"")}</em> ${esc(a.label)}</li>`).join("")}</ul></details>`:""}` : "";
+  return `<div class="tx-box tx-ai"><h3>${m.kind==="work session"?"Summary of this work session":"Summary of this hearing"}</h3><span class="pilot">AI-written</span>
+    <p class="tx-note">Written by ${esc((x.model||"Claude").replace(/ via .*| \(.*/, "").replace(/^claude-([a-z]+)-(\d+)-(\d+)$/, (_, f, a, b)=>`Claude ${f[0].toUpperCase()+f.slice(1)} ${a}.${b}`))} from the machine transcript below. Each point links to the lines it rests on; check them before relying on it.</p>
+    ${sides.map(k=>`<div class="tx-sub">${esc(TX_SIDE[k])}</div><ul class="tx-pts">${x.summary.filter(p=>p.side===k).map(p=>`<li>${esc(p.text)} ${chips(p.lines)}</li>`).join("")}</ul>`).join("")}
+    ${compare}
+  </div>`;
+}
+function txCopyQuote(mi, k, btn){
+  const m = (TX_DATA.meetings||[])[mi], q = m && m.insights && m.insights.moments[k], t = q && m.turns[q.line]; if(!t) return;
+  const url = location.href.split("#")[0] + `#/bill/${TX_DATA.ld}?tab=hearings&m=${mi}&l=${q.line}`;
+  const text = `“${q.quote}” — ${t.who}${q.org?`, ${q.org}`:""}, ${TX_KIND[m.kind]||"meeting"} on LD ${TX_DATA.ld}, ${fmtDate(m.date)} (machine transcript). ${url}`;
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(()=>{ btn.textContent = "Copied"; setTimeout(()=>{ btn.textContent = "Copy quote"; }, 1600); }).catch(()=>{ btn.textContent = "Couldn't copy"; });
+}
+// Key moments: grouped by theme, in the order they were said, never ranked.
+function txMoments(m, mi){
+  const ms = (m.insights && m.insights.moments)||[]; if(!ms.length) return "";
+  const themes = [...new Set(ms.map(q=>q.theme))];
+  return `<details class="tx-box tx-moments"><summary><h3>Key moments</h3><span>${fmtN(ms.length)}, chosen by AI</span></summary>
+    <p class="tx-note">Grouped by theme, in the order they were said. Not ranked. Quotes are the machine transcript's words; listen at the linked time before quoting.</p>
+    ${themes.map(th=>{
+      const list = ms.map((q,k)=>({...q, k})).filter(q=>q.theme===th).sort((a,b)=>a.line-b.line);
+      const stances = new Set(list.map(q=>q.position).filter(p=>p==="support"||p==="oppose"));
+      const oneSided = list.length>1 && stances.size===1 && !list.some(q=>q.position==="neither");
+      return `<div class="tx-theme"><div class="tx-grp-h">${esc(th)}</div>
+        ${oneSided?`<p class="tx-balance">Every moment under this theme comes from ${stances.has("support")?"supporters":"opponents"}. That reflects what was picked, not everything that was said; search the transcript for the other side.</p>`:""}
+        ${list.map(q=>{ const t = m.turns[q.line]; return `<div class="tx-moment">
+          <blockquote>“${esc(q.quote)}”</blockquote>
+          <div class="tx-moment-by"><em class="tx-tag ${q.position==="support"?"sup":q.position==="oppose"?"opp":"neu"}">${esc(TX_SIDE_TAG[q.position]||"")}</em> <b>${esc(t.who)}</b>${q.org?`, ${esc(q.org)}`:""} · <a href="${esc(t.v)}" target="_blank" rel="noopener" title="Watch from here on the Legislature's site">${esc(fmtClock(t.t))} ↗</a> · <a href="javascript:void 0" onclick="txGo(${mi},${q.line})">Show in transcript</a>${q.card?` · <button type="button" class="tx-copy" onclick="txCopyQuote(${mi},${q.k},this)">Copy quote</button>`:""}</div>
+          ${q.why?`<div class="tx-moment-why">${esc(q.why)}</div>`:""}
+        </div>`; }).join("")}
+      </div>`; }).join("")}
+    <p class="tx-note" style="margin-top:10px">Quotes can be copied only for legislators, officials and people who spoke for an organization. Think a line belongs here? Use “Suggest a fix” on it and choose “this line is a key moment.”</p>
+  </details>`;
+}
+// How the meeting's time was used, and roughly how many people spoke.
+const TX_GROUP_COLOR = {"Committee":"#3F4A5A", "Sponsors":"var(--pine-mid)", "In support":"var(--support)", "In opposition":"var(--oppose)", "Neither for nor against":"var(--neutral)", "Online":"#C98A2B", "Others":"#C9C6BC", "Committee staff":"#C9C6BC"};
+function txTimeBox(m, mi, b){
+  const gs = (m.speakers||[]).filter(g=>(g.secs||0) >= 30); if(gs.length < 2) return "";
+  const total = gs.reduce((a,g)=>a+g.secs, 0);
+  const witness = (m.speakers||[]).filter(g=>!["Committee","Sponsors","Committee staff","Opening and sponsors"].includes(g.group));
+  const people = witness.reduce((a,g)=>a+(g.about_people||0), 0), online = (witness.find(g=>g.group==="Online")||{}).about_people||0;
+  const matched = witness.reduce((a,g)=>a + g.people.filter(p=>p.named && /letter=/.test(p.link||"")).length, 0);
+  const letters = ((b && b.testimony)||[]).length;
+  const turnout = m.kind==="public hearing" && people ? `<p class="tx-turnout">About <b>${fmtN(people)}</b> ${people===1?"person":"people"} testified aloud${online?`, ${fmtN(online)} of them online`:""}. ${matched?`${fmtN(matched)} could be matched by name to written testimony. `:""}${letters?`<a href="#/bill/${b.ld}?tab=testimony">${fmtN(letters)} letters</a> were filed on LD ${b.ld} in all.`:""}</p>` : "";
+  return `<details class="tx-box tx-time"><summary><h3>Time and turnout</h3><span>${fmtSecs(total)} of speaking</span></summary>
+    <div class="tx-bar" role="img" aria-label="${esc(gs.map(g=>`${g.group}: ${fmtSecs(g.secs)}`).join("; "))}">${gs.map(g=>`<span style="width:${(g.secs/total*100).toFixed(2)}%;background:${TX_GROUP_COLOR[g.group]||"#B9B6AC"}" title="${esc(g.group)}: ${esc(fmtSecs(g.secs))}"></span>`).join("")}</div>
+    <div class="tx-bar-key">${gs.map(g=>`<span><i style="background:${TX_GROUP_COLOR[g.group]||"#B9B6AC"}"></i>${esc(g.group)} <b>${esc(fmtSecs(g.secs))}</b>${witness.includes(g) && g.about_people?` · about ${fmtN(g.about_people)} ${g.about_people===1?"person":"people"}`:""}</span>`).join("")}</div>
+    ${turnout}
+    <p class="tx-note">Time follows the order of the hearing and how many people signed up to speak. It isn't a measure of support. Committee time includes members' questions to witnesses. Counts are estimates from the recording.</p>
+  </details>`;
+}
+// Legislator and "Who testified" pages: the transcribed meetings this person spoke at, with their longest remarks.
+function hearingAppearances(list, title){
+  return `<div class="panel"><h2>${esc(title)} · ${fmtN(list.length)} meeting${list.length===1?"":"s"}</h2>
+    <p class="tx-warn" style="margin-top:0"><b>Machine transcripts (pilot).</b> Words and speaker names come from an automatic transcript and can be wrong. Each time opens that line in the full transcript, which links to the Legislature's video.</p>
+    ${list.map(e=>`<div class="hear-app">
+      <div class="hear-app-h"><a href="#/bill/${e.ld}?tab=hearings${e.m?`&m=${e.m}`:""}"><b>LD ${e.ld}</b> ${esc(e.title||"")}</a></div>
+      <div class="hear-app-meta">${esc(TX_KIND[e.kind]||"Meeting")}, ${esc(fmtDate(e.date))}${({"Committee":" · spoke as a committee member", "Sponsors":" · spoke as a sponsor", "In support":" · testified in support", "In opposition":" · testified in opposition", "Neither for nor against":" · testified neither for nor against", "Online":" · testified online"})[e.group]||""} · ${esc(fmtSecs(e.secs))} · ${fmtN(e.n)} turn${e.n===1?"":"s"}${e.n>e.lines.length?` (the ${e.lines.length} longest shown)`:""}</div>
+      ${e.lines.map(l=>`<div class="tx-line"><a class="tx-t" href="#/bill/${e.ld}?tab=hearings&m=${e.m}&l=${l.i}">${esc(fmtClock(l.t))}</a><div>${l.q?`<em class="tx-tag neu" style="margin-right:6px">Question</em>`:""}<span class="tx-text" style="display:inline">${esc(l.text)}</span></div></div>`).join("")}
+    </div>`).join("")}
+  </div>`;
+}
 let TX_DATA = {};
 function transcriptPanels(tx, params, b){
   TX_DATA = tx;
@@ -1649,8 +1773,8 @@ function transcriptPanels(tx, params, b){
       return `<div class="tx-part" id="tx-${mi}-c${n}">${hd}${lines}</div>`;
     }).join("");
     return `<section class="tx-meeting" id="tx-p-${mi}"${many?` role="tabpanel" aria-labelledby="tx-tab-${mi}"`:""}${mi===act?"":" hidden"}>
-    <div class="tx-meta"><span><b>${esc(label(m))}, ${esc(fmtDate(m.date))}</b> · ${esc(fmtClock(m.start_clock))}–${esc(fmtClock(m.end_clock))} (${fmtN(m.minutes)} min)${(m.joint_with||[]).length?` · Heard with ${m.joint_with.map(n=>`<a href="#/bill/${n}">LD ${n}</a>`).join(", ")}`:""}</span><a href="${esc(m.video)}" target="_blank" rel="noopener">Watch on the Legislature's site ↗</a></div>
-    ${txDecisions(m, mi, b)}${txParts(m, mi)}${txWhoBox(m, mi)}
+    <div class="tx-meta"><span><b>${glossLink(m.kind==="work session"?"worksession":"hearing", label(m))}, ${esc(fmtDate(m.date))}</b> · ${esc(fmtClock(m.start_clock))}–${esc(fmtClock(m.end_clock))} (${fmtN(m.minutes)} min)${(m.joint_with||[]).length?` · Heard with ${m.joint_with.map(n=>`<a href="#/bill/${n}">LD ${n}</a>`).join(", ")}`:""}</span><a href="${esc(m.video)}" target="_blank" rel="noopener">Watch on the Legislature's site ↗</a></div>
+    ${txDecisions(m, mi, b)}${txInsights(m, mi)}${txParts(m, mi)}${txWhoBox(m, mi)}${txTimeBox(m, mi, b)}${txMoments(m, mi)}
     <div class="tx-filterbar" hidden><span></span> <button type="button" class="btn-plain" onclick="txClearWho()">Show everyone</button></div>
     <div class="tx-lines">${parts}</div>
   </section>`;
@@ -1667,6 +1791,7 @@ function transcriptPanels(tx, params, b){
         <label><input type="radio" name="kind" value="name" required> The speaker's name</label>
         <label><input type="radio" name="kind" value="words"> The words</label>
         <label class="tx-fix-me"><input type="radio" name="kind" value="show me by role"> This is me, and I'd rather be shown as a testifier than by name</label>
+        <label><input type="radio" name="kind" value="key moment"> Nothing: this line is a key moment worth featuring</label>
         <label><input type="radio" name="kind" value="other"> Something else</label>
       </fieldset>
       <label class="tx-fix-f">What should it say? <span>(optional)</span><textarea name="correction" rows="3"></textarea></label>
@@ -1684,6 +1809,171 @@ function transcriptPanels(tx, params, b){
     ${meetings}
   </div>
   <div class="src" style="margin:-6px 0 18px">${esc(tx.method||"")} Generated ${esc(fmtDate(tx.generated))}.</div>${fix}`;
+}
+// ---- Ask about a bill (pilot, open to everyone). The server is netlify/functions/ask. Access keys are optional
+// and give a higher daily limit; they come from pipeline/access_key.py.
+const ASK_KEY = "meple-ask-key"; let askKeyMem = null, ASK_ME = null; const ASK_THREADS = {}; let askBusy = false;
+function askKey(){ try { return localStorage.getItem(ASK_KEY) || askKeyMem; } catch(e){ return askKeyMem; } }
+function setAskKey(k){ askKeyMem = k || null; ASK_ME = null; askStateP = null; try { if(k) localStorage.setItem(ASK_KEY, k); else localStorage.removeItem(ASK_KEY); } catch(e){} }
+// Is Ask switched on, and how many questions does this visitor have left today? Asked once, then remembered.
+// If the server function isn't deployed or set up, Ask simply doesn't appear.
+let askStateP = null;
+function askState(){
+  if(!askStateP) askStateP = (async ()=>{
+    try {
+      const k = askKey();
+      const r = await fetch("/api/ask", {headers: k ? {"x-meple-key": k} : {}, cache:"no-store"});
+      const j = r.ok ? await r.json() : null;
+      ASK_ME = j && j.on ? j : null;
+    } catch(e){ ASK_ME = null; }
+    return ASK_ME || {on:false};
+  })();
+  return askStateP;
+}
+// Don't hold a page up for a slow first answer from the server; the tab appears on the next page view.
+function askStateSoon(ms){ return Promise.race([askState(), new Promise(r=>setTimeout(()=>r(ASK_ME || {on:false}), ms))]); }
+function viewAccess(params){
+  const k = params.get("k");
+  if(k){ setAskKey(k); history.replaceState(history.state, "", "#/access"); }   // keep the key out of the address bar
+  setTitle("Ask about a bill (pilot)");
+  setTimeout(accessStatus, 0);
+  return `<div class="wrap" style="max-width:720px">
+    <div class="crumb" style="margin-top:22px"><a href="#/">Home</a> / Ask about a bill</div>
+    <h1 class="bill-h1">Ask about a bill <span class="pilot">Pilot</span></h1>
+    <div class="panel">
+      <p style="font-size:15px;line-height:1.6">MEPLE is testing an assistant that answers questions about a bill from MEPLE's own records: the Legislature's record, written testimony, the testimony synthesis and hearing transcripts, with a source link on every statement. Answers are written by Claude, an AI model, and can be wrong; check the sources. It's on every bill page, under the <b>Ask</b> tab, and anyone can use it for a few questions a day.</p>
+      <div id="access-status" class="ask-status" aria-live="polite">Checking…</div>
+      <form id="access-form" onsubmit="accessSave(event)" style="margin-top:14px" hidden>
+        <label class="tx-fix-f">Access key <span>(only if MEPLE gave you one, for a higher daily limit)</span><input id="access-key" autocomplete="off" spellcheck="false" placeholder="Paste your key"></label>
+        <button class="btn-main" type="submit">Use this key</button>
+      </form>
+    </div>
+  </div>`;
+}
+async function accessStatus(){
+  const st = document.getElementById("access-status"), form = document.getElementById("access-form"); if(!st) return;
+  const me = await askState();
+  if(!me.on){ st.textContent = "Ask isn't switched on right now."; form.hidden = true; return; }
+  const left = `${fmtN(me.remaining)} of ${fmtN(me.daily)} questions left today`, tryIt = `Try it on <a href="#/bill/676?tab=ask">LD 676</a>.`;
+  if(me.name){
+    st.innerHTML = `Using the access key for <b>${esc(me.name)}</b>: ${left}. ${tryIt} <button type="button" class="btn-plain" style="margin-left:6px" onclick="setAskKey(null);accessStatus()">Remove key</button>`;
+    form.hidden = true;
+  } else {
+    st.innerHTML = `${me.key==="unrecognized"?`<span style="color:var(--oppose-ink)">That access key isn't recognized.</span> `:""}You have ${left}. ${tryIt}`;
+    form.hidden = false;
+  }
+}
+function accessSave(e){ e.preventDefault(); const v = document.getElementById("access-key").value.trim(); if(v){ setAskKey(v); accessStatus(); } }
+
+function askCite(tag, b, tx){
+  const ld = b.ld;
+  if(tag==="B") return `<a class="cite" href="#/bill/${ld}?tab=votes" title="The Legislature's record for this bill">Legislature's record</a>`;
+  if(tag==="S") return `<a class="cite" href="#/bill/${ld}?tab=testimony" title="MEPLE's synthesis of the written testimony">Synthesis</a>`;
+  if(tag==="L") return `<a class="cite" href="#/bill/${ld}?tab=lobbying" title="Lobbying disclosures">Lobbying</a>`;
+  let m = /^W:(\d+)$/.exec(tag);
+  if(m){ const t = (b.testimony||[]).find(x=>String(x.id)===m[1]); return t ? `<a class="cite" href="#/bill/${ld}?letter=${m[1]}" title="Written testimony">${esc(t.name||t.organization||"Letter")}</a>` : ""; }
+  m = /^H:(\d+)-(\d+)$/.exec(tag);
+  if(m){ const mt = tx && tx.meetings && tx.meetings[+m[1]], ln = mt && (mt.turns||[])[+m[2]];
+    const kind = mt ? (mt.kind==="work session" ? "Work session" : "Hearing") : "Hearing";
+    if(!ln) return "";
+    return `<a class="cite" href="#/bill/${ld}?tab=hearings&m=${m[1]}&l=${m[2]}" title="${esc(ln ? `${ln.who}, ${fmtDate(mt.date)}` : "Hearing transcript")}">${kind}${ln?" "+esc(fmtClock(ln.t)):""}</a>`; }
+  return esc(`[${tag}]`);
+}
+// A little Markdown (headings, lists, bold) plus source tags turned into links.
+function askMd(text, b, tx){
+  const inline = s => esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/\[((?:W:\d+|H:\d+-\d+|[BSL])(?:\s*[,;]\s*(?:W:\d+|H:\d+-\d+|[BSL]))*)\]/g, (_, inner)=>`<span class="cites">${inner.split(/\s*[,;]\s*/).map(t=>askCite(t, b, tx)).join("")}</span>`);
+  const out = []; let list = null, para = [];
+  const flushP = ()=>{ if(para.length){ out.push(`<p>${inline(para.join(" "))}</p>`); para = []; } };
+  const flushL = ()=>{ if(list){ out.push(`<${list.tag}>${list.items.map(i=>`<li>${inline(i)}</li>`).join("")}</${list.tag}>`); list = null; } };
+  for(const raw of String(text||"").split(/\r?\n/)){
+    const line = raw.trim(); let m;
+    if(!line){ flushP(); flushL(); continue; }
+    if((m = /^#{1,4}\s+(.*)$/.exec(line))){ flushP(); flushL(); out.push(`<h4>${inline(m[1].replace(/\*\*/g,""))}</h4>`); continue; }
+    if((m = /^[-*•]\s+(.*)$/.exec(line)) || (m = /^\d+[.)]\s+(.*)$/.exec(line))){
+      flushP(); const tag = /^\d/.test(line) ? "ol" : "ul";
+      if(!list || list.tag!==tag){ flushL(); list = {tag, items:[]}; }
+      list.items.push(m[1]); continue;
+    }
+    flushL(); para.push(line);
+  }
+  flushP(); flushL();
+  return out.join("");
+}
+function askItemHtml(it, b, tx){
+  const q = it.mode==="brief" ? "Brief me on this bill" : it.q;
+  const body = it.error ? `<div class="ask-err">${esc(it.error)}</div>`
+    : it.a ? `<div class="ask-a">${askMd(it.a, b, tx)}</div>`
+    : `<div class="ask-wait"><span class="ask-dot"></span> <span class="ask-wait-t">${esc(it.status||"Starting…")}</span></div>`;
+  return `<div class="ask-item"><div class="ask-q">${esc(q)}</div>${body}</div>`;
+}
+let ASK_CTX = null;   // the bill and transcript the open Ask tab is showing
+function askPanel(b, tx){
+  ASK_CTX = {b, tx};
+  const thread = ASK_THREADS[b.ld] || [];
+  setTimeout(askRefreshMe, 0);
+  return `<div class="panel ask" id="ask-panel">
+    <h2>Ask about LD ${b.ld} <span class="pilot">Pilot</span></h2>
+    <p class="ask-note">Answers are written by Claude, an AI model, from MEPLE's records for this bill: the Legislature's record, written testimony, the testimony synthesis and any hearing transcripts. Each statement links to its source; check them before relying on an answer. Your question is sent to Claude through AssemblyAI to be answered, so leave out personal details. MEPLE keeps only a count of questions, not the questions or answers.</p>
+    <div class="ask-thread" id="ask-thread">${thread.map(it=>askItemHtml(it, b, tx)).join("")}</div>
+    <div class="ask-form">
+      <textarea id="ask-q" rows="3" placeholder="Ask about LD ${b.ld}. For example: What were opponents' main concerns, and did anyone at the hearing respond to them?" onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();askSend('ask')}"></textarea>
+      <div class="ask-actions">
+        <button type="button" class="btn-plain" onclick="askSend('brief')">Brief me on this bill</button>
+        <span id="ask-left" class="ask-left"></span>
+        <button type="button" class="btn-main" onclick="askSend('ask')">Ask</button>
+      </div>
+    </div>
+    <div class="src" id="ask-who"></div>
+  </div>`;
+}
+async function askRefreshMe(){
+  const left = document.getElementById("ask-left"), whoEl = document.getElementById("ask-who"); if(!left) return;
+  const me = await askState();
+  if(!me.on){ left.textContent = "Ask isn't switched on right now."; return; }
+  left.textContent = me.full ? "MEPLE has reached today's limit for everyone" : `${fmtN(me.remaining)} of ${fmtN(me.daily)} question${me.daily===1?"":"s"} left today`;
+  whoEl.innerHTML = me.name ? `Using the access key for ${esc(me.name)} · <a href="#/access">Change</a>` : `Each visitor gets ${fmtN(me.daily)} questions a day during the pilot. <a href="#/access">Have an access key?</a>`;
+}
+function askRender(){
+  const el = document.getElementById("ask-thread"); if(!el || !ASK_CTX) return;
+  el.innerHTML = (ASK_THREADS[ASK_CTX.b.ld]||[]).map(it=>askItemHtml(it, ASK_CTX.b, ASK_CTX.tx)).join("");
+}
+async function askSend(mode){
+  if(askBusy || !ASK_CTX) return;
+  const box = document.getElementById("ask-q"), q = box ? box.value.trim() : "";
+  if(mode==="ask" && q.length < 3){ if(box) box.focus(); return; }
+  const ld = ASK_CTX.b.ld, thread = (ASK_THREADS[ld] ||= []);
+  const history = thread.filter(it=>it.a).slice(-3).map(it=>({q: it.mode==="brief" ? "Brief me on this bill" : it.q, a: it.a}));
+  const it = {mode, q, status:`Gathering LD ${ld}'s records…`}; thread.push(it);
+  if(box && mode==="ask") box.value = "";
+  askBusy = true; document.querySelectorAll(".ask-actions button").forEach(x=>x.disabled = true);
+  askRender(); const t0 = Date.now(); let found = "";
+  const tick = setInterval(()=>{ const s = Math.round((Date.now()-t0)/1000); const w = document.querySelector(".ask-item:last-child .ask-wait-t"); if(w) w.textContent = `${found || "Claude is reading the records"}… ${s} s`; }, 1000);
+  try {
+    const r = await fetch("/api/ask", {method:"POST", headers:{"content-type":"application/json", "x-meple-key": askKey()||""},
+                                       body: JSON.stringify({ld, question: q, mode, history})});
+    if(!r.ok || !r.body){ const j = await r.json().catch(()=>({})); if(r.status===429) askStateP = null; throw new Error(j.error || `Error ${r.status}`); }
+    const reader = r.body.getReader(), dec = new TextDecoder(); let buf = "";
+    for(;;){
+      const {value, done} = await reader.read(); if(done) break;
+      buf += dec.decode(value, {stream:true});
+      let nl;
+      while((nl = buf.indexOf("\n")) >= 0){
+        const line = buf.slice(0, nl).trim(); buf = buf.slice(nl+1); if(!line) continue;
+        const ev = JSON.parse(line);
+        if(ev.type==="context") found = `Claude is reading ${fmtN(ev.letters)} of ${fmtN(ev.of)} letters${ev.passages?` and ${fmtN(ev.passages)} hearing passages`:""}`;
+        if(ev.type==="answer"){ it.a = ev.text; if(ASK_ME) ASK_ME.remaining = ev.remaining; }
+        if(ev.type==="error") it.error = ev.message;
+      }
+    }
+    if(!it.a && !it.error) it.error = "The answer didn't arrive. Please try again.";
+  } catch(e){ it.error = e.message || "Something went wrong."; }
+  finally {
+    clearInterval(tick); askBusy = false;
+    document.querySelectorAll(".ask-actions button").forEach(x=>x.disabled = false);
+    askRender(); askRefreshMe();
+    const last = document.querySelector(".ask-item:last-child"); if(last) last.scrollIntoView({block:"nearest", behavior:"smooth"});
+  }
 }
 // "What didn't happen": sentences for bills with no roll calls or no testimony, built from the bill's own record.
 // A bill that died under Joint Rule 310 was reported out unanimously Ought Not to Pass: the journal lists these bills under
@@ -2246,7 +2536,7 @@ async function viewBill(ld, params=new URLSearchParams()){
   const fiscalHead = /^fiscal impact$/i.test(b.fiscal_status||"") ? `<span>Fiscal impact${fiscalNote?` · <a href="${esc(fiscalNote.url)}" target="_blank" rel="noopener">${esc(fiscalNote.label)} ↗</a>`:""}</span>` : "";
 
   // Which tab: ?tab= wins; otherwise a deep link picks it (letter/filters -> Testimony, rc -> History & votes, theme -> Overview).
-  const TABS = ["overview","testimony","votes","hearings","lobbying","text"];
+  const TABS = ["overview","testimony","votes","hearings","lobbying","text","ask"];
   const v2 = !!(syn && syn.version===2 && syn.computed);
   if(v2 && params.get("theme")!=null){   // old theme links: the v2 arguments are in the same order as the v1 themes
     const a = (syn.arguments||[])[Number(params.get("theme"))];
@@ -2263,10 +2553,13 @@ async function viewBill(ld, params=new URLSearchParams()){
   }
   if(tab==="lobbying" && !nOrgs) tab = "overview";
   if(tab==="hearings" && !(tx && (tx.meetings||[]).length)) tab = "overview";
+  const askOn = (await askStateSoon(1500)).on;
+  if(tab==="ask" && !askOn) tab = "overview";
+  if(tab==="hearings" && params.get("l")!=null){ const id = `tx-${Number(params.get("m"))||0}-${Number(params.get("l"))||0}`; pendingScroll = id; pendingFlash = id; }
   const base = `/bill/${b.ld}`;
   const tabs = [["overview","Overview"],["testimony","Testimony",all.length],["votes","History & votes",rolls.length],
                 ...(tx && (tx.meetings||[]).length?[["hearings","Transcripts",tx.meetings.length]]:[]),
-                ...(nOrgs?[["lobbying","Lobbying",nOrgs]]:[]),["text","Text & summary"]];
+                ...(nOrgs?[["lobbying","Lobbying",nOrgs]]:[]),["text","Text & summary"], ...(askOn?[["ask","Ask (pilot)"]]:[])];
 
   const linked = params.get("letter") ? all.find(t=>String(t.id)===params.get("letter")) : null;
   setTitle(`LD ${b.ld} · ${clampTitle(b.title, 80 - `LD ${b.ld} · `.length - " — MEPLE".length)}`);
@@ -2332,6 +2625,9 @@ async function viewBill(ld, params=new URLSearchParams()){
   }
   else if(tab==="hearings"){
     body = transcriptPanels(tx, params, b);
+  }
+  else if(tab==="ask"){
+    body = askPanel(b, tx);
   }
   else if(tab==="text"){
     const textLinks = [...docs.map(d=>({label:d.label, url:d.url})), ...amendments.filter(a=>a.url).map(a=>({label:`Amendment ${a.id}${a.status?` (${a.status})`:""}`, url:a.url}))];
@@ -2583,12 +2879,14 @@ async function viewLegislator(id, params=new URLSearchParams()){
   const [det, fin] = await Promise.all([loadOptional(`legislators/${encodeURIComponent(id)}.json`),
     finIdx && (finIdx.ids||[]).includes(id) ? loadOptional(`finance/${encodeURIComponent(id)}.json`) : null]);
   const votes = (det&&det.votes)||[], sigs = (det&&det.signatures)||[];
+  const hearIdx = await loadOptional("transcripts/speakers.json");
+  const heard = (hearIdx && hearIdx.by && hearIdx.by["leg:"+id]) || [];
   const enacted = sponsored.filter(b=>b.status==="enacted").length;
   const tTotal = sponsored.reduce((s,b)=>s+(b.testimony_count||0),0);
   const pos = sponsored.reduce((a,b)=>{ const p=b.positions||{}; a.support+=p.support||0; a.neutral+=p.neutral||0; a.oppose+=p.oppose||0; return a; }, {support:0,neutral:0,oppose:0});
   const base = `/legislator/${encodeURIComponent(id)}`;
   const tabs = [["overview","Overview"],["sponsored","Sponsored",sponsored.length],["cosponsored","Cosponsored",cosponsored.length],
-    ["votes","Votes",votes.length],["committee","Committee work",sigs.length],["testimony","Testimony",tTotal], ...(fin?[["money","Money"]]:[])];
+    ["votes","Votes",votes.length],["committee","Committee work",sigs.length],["testimony","Testimony",tTotal], ...(heard.length?[["hearings","In hearings",heard.length]]:[]), ...(fin?[["money","Money"]]:[])];
   const n = Math.max(25, Number(params.get("n"))||25);
   const sortBills = (list, s) => [...list].sort(s==="ld" ? (a,b)=>a.ld-b.ld : s==="status" ? (a,b)=>String(a.status).localeCompare(String(b.status)) || a.ld-b.ld : (a,b)=>(b.testimony_count||0)-(a.testimony_count||0) || a.ld-b.ld);
   const sortSel = s => `<select onchange="updateParam('sort', this.value, true)" aria-label="Sort bills"><option value="">Most testimony</option><option value="ld" ${s==="ld"?"selected":""}>LD number</option><option value="status" ${s==="status"?"selected":""}>Outcome</option></select>`;
@@ -2630,6 +2928,9 @@ async function viewLegislator(id, params=new URLSearchParams()){
       ${explain?`<p style="font-size:14.5px;margin:12px 0 4px">${explain}</p>`:!list.length?`<p style="font-size:14.5px;color:var(--ink-2)">No votes match.</p>`:`<table class="plain votes-tbl"><tr><th>Date</th><th>Bill and motion</th><th>Vote</th></tr>
       ${list.slice(0,nv).map(v=>`<tr><td>${esc(v.date||"")}</td><td style="white-space:normal"><div class="m-date">${esc(v.date?fmtDate(v.date):"")}</div><a href="#/bill/${v.ld}">LD ${v.ld}</a> <span class="clamp2" style="font-size:12.5px;color:var(--ink-2)" title="${esc(v.title||"")}">${esc(v.title||"")}</span><div style="font-size:12.5px;color:var(--ink-3)">${glossLink(motionGlossId(v.motion), plainMotion(v.motion), ` Recorded as: ${v.motion||""}`)}${v.yea!=null?` · ${v.yea}–${v.nay}`:""}${v.result?` · ${esc(v.result)}`:""}</div></td><td><span class="stance-pill ${voteCls(v.vote)}">${esc(v.vote||"—")}</span></td></tr>`).join("")}
       </table>`}${moreBtn("n", Math.min(nv, list.length), list.length, 50)}</div>`;
+  }
+  else if(tab==="hearings" && heard.length){
+    body = hearingAppearances(heard, "What they said at transcribed hearings");
   }
   else if(tab==="committee"){
     body = `<div class="panel"><h2>Committee assignments</h2>${coms.length?coms.map(c=>`<div style="font-size:14.5px;margin-bottom:6px"><a href="#/committee/${esc(c.code)}">${esc(comName(c.code))}</a>${c.role?` <span style="color:var(--ink-3)">· ${esc(c.role)}</span>`:""}</div>`).join(""):`<p style="font-size:14px;color:var(--ink-2)">No current assignments.</p>`}</div>
@@ -2925,6 +3226,8 @@ async function viewProfile(id, params){
   const tn = Math.max(PAGE, Number(params.get("tn"))||PAGE);
   const shown = [...items].reverse().slice(0, tn);
   const officials = (p.officials||[]).map(o=>byId[o]).filter(Boolean);
+  const profHearIdx = await loadOptional("transcripts/speakers.json");
+  const profHeard = (profHearIdx && profHearIdx.by && profHearIdx.by["prof:"+p.id]) || [];
   const lobIdx = await loadOptional("lobbying/index.json");
   const lobby = lobIdx && p.type!=="official" ? (lobIdx.by_client||[]).find(c=>c.profile_id===p.id) : null;
   const lobbyC = lobby && lobby.slug ? await loadOptional(`lobbying/clients/${encodeURIComponent(lobby.slug)}.json`) : null;
@@ -2941,6 +3244,7 @@ async function viewProfile(id, params){
           <h2>Positions in testimony · ${fmtN(items.length)} on ${fmtN(p.bill_count)} bill${p.bill_count===1?"":"s"}</h2>
           ${stanceBar(items)}
         </div>
+        ${profHeard.length?hearingAppearances(profHeard, "At hearings"):""}
         <div class="panel">
           <h2>Testimony</h2>
           <div class="csv-row">${csvButton("profile", ()=>({name:[p.id, "testimony"], cols:[["profile", ()=>p.name], ...letterCols.map(([h,f])=>[h, t=>f({...t, id:t.testimony_id, organization:t.organization||(p.type!=="official"?p.name:"")})])], rows:[...items].reverse()}), `Download CSV (${fmtN(items.length)})`)}</div>
@@ -3184,6 +3488,7 @@ async function render(scroll=true){
     else if(seg[0]==="lobbying" && seg[1]==="client"){ html = await viewLobbyClient(decodeURIComponent(seg[2]||""), params); nav="lobbying"; }
     else if(seg[0]==="lobbying"){ html = await viewLobbying(params); nav="lobbying"; }
     else if(seg[0]==="about"){ html = viewAbout(); nav="about"; }
+    else if(seg[0]==="access"){ html = viewAccess(params); }
     else if(seg[0]==="glossary"){ html = viewGlossary(params); nav="about"; }
     else { html = viewNotFound(); }
   }catch(e){ console.error(e); html = `<div class="wrap"><div class="empty">Something went wrong loading this page.</div></div>`; }

@@ -1,0 +1,8 @@
+{
+  "name": "meple",
+  "private": true,
+  "description": "Netlify installs these for the server functions in netlify/functions. The site itself needs no build.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}
