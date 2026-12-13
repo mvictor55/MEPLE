@@ -133,6 +133,19 @@ correction that renames a speaker, say), the summary is left off until you run `
 Publishing also writes `site/data/transcripts/speakers.json`, which puts an **In hearings** tab on legislators'
 pages and an **At hearings** panel on officials' and organizations' "Who testified" profiles.
 
+## Hearings page and search
+
+`#/hearings` lists every transcribed meeting and searches what was said across all of them (words, names, or a
+"phrase in quotes"), filtered by committee or by hearing/work session. Each result opens that line in the full
+transcript. Committee pages list their own transcribed meetings. Both read `site/data/transcripts/index.json`,
+which `publish` keeps up to date.
+
+The search runs in the visitor's browser by loading each bill's transcript file. That is fine for a few dozen
+bills. Past that it will get slow to load, and search should move to the backend when MEPLE has one.
+
+The page isn't in the top navigation yet. It is linked from each bill's Transcripts tab, committee pages and
+legislators' In hearings tab.
+
 ## Corrections
 
 Every line has **Suggest a fix**. Suggestions arrive as Netlify form submissions

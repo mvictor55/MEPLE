@@ -1022,6 +1022,24 @@ def _fingerprint(turns):
     return hashlib.sha256("\n".join(f"{x['who']}|{x['text'][:60]}" for x in turns).encode()).hexdigest()[:16]
 
 
+def _meeting_index(out_dir, lds):
+    """Every transcribed meeting, for the Hearings page and committee pages: which bill, which committee, when,
+    how long. Kept in site/data/transcripts/index.json beside the list of bills."""
+    rows = []
+    for n in lds:
+        fp, bp = out_dir / f"LD{n}.json", config.OUT / "bills" / f"LD{n}.json"
+        if not fp.exists():
+            continue
+        bill = _read(bp) if bp.exists() else {}
+        for mi, m in enumerate(_read(fp)["meetings"]):
+            rows.append({"ld": n, "m": mi, "title": bill.get("title", ""), "committee_code": bill.get("committee_code", ""),
+                         "committee_name": bill.get("committee_name", ""), "date": m["date"], "kind": m["kind"],
+                         "start_clock": m["start_clock"], "minutes": m["minutes"], "lines": len(m["turns"]),
+                         "joint_with": m.get("joint_with", []), "summary": bool(m.get("insights"))})
+    rows.sort(key=lambda r: (r["date"], r["start_clock"], r["ld"]), reverse=True)
+    return rows
+
+
 def _speaker_index(out_dir, lds):
     """site/data/transcripts/speakers.json: every transcribed meeting a legislator, an official or an organization's
     representative spoke at, with their lines. Legislator and "Who testified" pages read it."""
@@ -1278,6 +1296,7 @@ def publish(ld):
     idx_p = out_dir / "index.json"
     idx = _read(idx_p) if idx_p.exists() else {"lds": []}
     idx["lds"] = sorted(set(idx.get("lds", [])) | {ld})
+    idx["meetings"] = _meeting_index(out_dir, idx["lds"])
     _write(idx_p, idx)
     n_people = _speaker_index(out_dir, idx["lds"])
     shown = sum(len(m["turns"]) for m in meetings)

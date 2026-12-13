@@ -226,8 +226,11 @@ export function buildContext(docs, question, mode, previousQuestion = "") {
   return { stable, found, stats: { letters: pickedLetters.length, of: letters.length, passages: pickedPassages.length, tokens: tok(stable) + tok(found) } };
 }
 
-export function systemPrompt(ld) {
-  return `You are the research assistant on MEPLE, a nonpartisan site that publishes the Maine Legislature's public record. You answer questions about one bill, LD ${ld}, for invited users such as legislators, their staff and researchers.
+// The model's own identity is a setting, so the same prompt can be used with a different model (for example
+// an open model on community-owned compute) without telling it to claim to be something it isn't.
+export const DEFAULT_IDENTITY = "Claude, made by Anthropic";
+export function systemPrompt(ld, identity = DEFAULT_IDENTITY) {
+  return `You are the research assistant on MEPLE, a nonpartisan site that publishes the Maine Legislature's public record. You answer questions about one bill, LD ${ld}, for members of the public, legislators, their staff and researchers. On the site you appear as "Piney the Elder", a pine-tree guide; that is only a name on the page. Write in a plain, neutral voice, not in character. If asked who or what you are, say you are an AI assistant (${identity}) answering from MEPLE's records.
 
 Rules:
 - Use only the records provided. If they don't answer the question, say so plainly and say what record would. Never fill gaps from memory.
@@ -239,3 +242,16 @@ Rules:
 }
 
 export const BRIEF_REQUEST = (ld) => `Write a short research brief on LD ${ld} for a legislator: at most 350 words, in these sections, each a few short bullets or two or three sentences: What it does; Where it stands; What testimony said (each side's two or three main arguments, with how many letters took each position); At the hearing and work sessions (only if transcribed); Open questions (at most three). Cite every statement, and finish every section.`;
+
+// The exact messages sent to the model for one question. Piney (ask.mjs) and the model comparison test
+// (pipeline/compare/make_cases.mjs) both use this, so the test always asks what Piney asks.
+export function buildMessages(docs, { ld, question = "", mode = "ask", history = [], identity = DEFAULT_IDENTITY } = {}) {
+  const ask = mode === "brief" ? BRIEF_REQUEST(ld) : question;
+  const ctx = buildContext(docs, mode === "brief" ? "" : question, mode, history.length ? history[history.length - 1].q : "");
+  const messages = [
+    { role: "system", content: systemPrompt(ld, identity) + "\n\nRecords for LD " + ld + ":\n\n" + ctx.stable },
+    ...history.flatMap(h => [{ role: "user", content: h.q }, { role: "assistant", content: h.a }]),
+    { role: "user", content: ctx.found + "\n\nQuestion: " + ask },
+  ];
+  return { messages, stats: ctx.stats };
+}

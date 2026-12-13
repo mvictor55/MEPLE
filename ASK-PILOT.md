@@ -1,9 +1,13 @@
 # Ask about a bill (pilot, open to everyone)
 
-An **Ask** tab on every bill page. Anyone can type a question about the bill, or press **Brief me on this
-bill**, and Claude answers from MEPLE's own records: the Legislature's record, written testimony, the testimony
-synthesis (where there is one), lobbying disclosures and hearing transcripts. Every statement in an answer
-carries a link to the letter, transcript line or record it came from.
+**Piney the Elder**, a pine tree in the corner of every bill page, opens a panel beside whatever you're reading.
+Anyone can type a question about the bill, or press **Brief me on this bill**, and Claude answers from MEPLE's
+own records: the Legislature's record, written testimony, the testimony synthesis (where there is one),
+lobbying disclosures and hearing transcripts. Every statement in an answer carries a link to the letter,
+transcript line or record it came from, and the panel stays open while you follow one.
+
+Piney is a name and a picture on the page. The panel says plainly that answers are written by AI (Claude), and
+Claude is told to answer in a plain, neutral voice, not in character.
 
 ## How it works
 
@@ -18,7 +22,7 @@ carries a link to the letter, transcript line or record it came from.
 - MEPLE stores a count of questions and tokens per visitor per day. It does not store questions or answers, and
   it does not store network addresses (visitors are counted by a fingerprint that changes every day).
   AssemblyAI and the model provider handle the question text under AssemblyAI's terms; the page tells people so.
-- If the function isn't deployed or the key isn't set, the Ask tab simply doesn't appear.
+- If the function isn't deployed or the key isn't set, Piney simply doesn't appear.
 
 ## What limits spending
 
@@ -72,3 +76,25 @@ stays on your PC in `access_keys.local.json`, which git ignores. Keyed questions
   answer says how many it read. Counts of positions come from MEPLE's data, not from Claude.
 - Not tested against the live model from the build environment (it can't reach AssemblyAI). The function was
   tested end to end against a stand-in; the first real question is the real test.
+
+## Trying another model
+
+Piney's model is three settings in Netlify: `ASK_GATEWAY_URL` (any OpenAI-style chat endpoint), `ASK_MODEL`, and
+`ASK_MODEL_IDENTITY` (what the model says it is if asked; set it whenever the model isn't Claude). The key for the
+endpoint goes in `ASSEMBLYAI_API_KEY`.
+
+Before switching, compare the candidate with what Piney uses today:
+
+```
+.venv\Scripts\python -m pipeline.model_compare models       # what each service offers
+.venv\Scripts\python -m pipeline.model_compare run          # what would run, and the rough cost
+.venv\Scripts\python -m pipeline.model_compare run --yes
+start pipeline\raw\compare\report.html
+```
+
+Every model gets exactly what Piney sends for ten questions on LD 676, and each answer is checked for sources
+that don't exist, statements with no source, quotes that aren't in the records and figures that aren't in the
+records. `report --blind` hides the model names. The models are listed in `pipeline/compare/contenders.json`;
+Public AI's models need `PUBLICAI_API_KEY=...` in `.env`. The questions and records are in
+`pipeline/compare/cases.json`, rebuilt with `node pipeline/compare/make_cases.mjs` when the data or Piney's
+prompt changes.

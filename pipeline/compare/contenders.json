@@ -1,0 +1,31 @@
+{
+  "_how": "The models compared by `python -m pipeline.model_compare`. url: any OpenAI-style chat endpoint. key_env: the name of the key in .env (a model is skipped if its key is missing). auth: 'plain' for AssemblyAI, 'bearer' for most others. identity: what the model is told it is. price_in/price_out: dollars per million tokens, for the cost estimate only. params: extra request settings. Check model IDs with `python -m pipeline.model_compare models`.",
+  "contenders": [
+    {
+      "id": "claude-opus", "name": "Claude Opus 5.5 (Piney today)", "model": "claude-opus-5-5",
+      "url": "https://llm-gateway.assemblyai.com/v1/chat/completions", "key_env": "ASSEMBLYAI_API_KEY", "auth": "plain",
+      "identity": "Claude, made by Anthropic", "price_in": 4.0, "price_out": 20.0, "tokens_per_minute": 90000
+    },
+    {
+      "id": "kimi-k3", "name": "Kimi K3 (open weights, very large)", "model": "kimi-k3",
+      "url": "https://llm-gateway.assemblyai.com/v1/chat/completions", "key_env": "ASSEMBLYAI_API_KEY", "auth": "plain",
+      "identity": "Kimi K3, an open-weight model made by Moonshot AI", "price_in": 3.0, "price_out": 15.0,
+      "params": {"reasoning_effort": "low"}, "extra_tokens": 4000, "tokens_per_minute": 60000
+    },
+    {
+      "id": "qwen3-32b", "name": "Qwen3 32B (open, mid-size)", "model": "qwen3-32B",
+      "url": "https://llm-gateway.assemblyai.com/v1/chat/completions", "key_env": "ASSEMBLYAI_API_KEY", "auth": "plain",
+      "identity": "Qwen3, an open-weight model made by Alibaba", "price_in": null, "price_out": null, "tokens_per_minute": 60000
+    },
+    {
+      "id": "apertus-70b", "name": "Apertus 70B (public model, Public AI)", "model": "swiss-ai/apertus-v1.5-70b",
+      "url": "https://api.publicai.co/v1/chat/completions", "key_env": "PUBLICAI_API_KEY", "auth": "bearer",
+      "identity": "Apertus, an open model from the Swiss AI Initiative", "price_in": 0.82, "price_out": 2.92, "tokens_per_minute": 60000
+    },
+    {
+      "id": "sea-lion-32b", "name": "SEA-LION 32B (public model, Public AI)", "model": "aisingapore/Qwen-SEA-LION-v4-32B-IT",
+      "url": "https://api.publicai.co/v1/chat/completions", "key_env": "PUBLICAI_API_KEY", "auth": "bearer",
+      "identity": "SEA-LION, an open model from AI Singapore", "price_in": 0.25, "price_out": 0.5, "tokens_per_minute": 60000
+    }
+  ]
+}

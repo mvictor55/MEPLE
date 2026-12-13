@@ -14,6 +14,9 @@
 //   MEPLE_ACCESS_KEYS    optional, people with a higher limit: {"<sha-256 of their key>": {"name": "...", "daily": 25}, ...}
 //                        made by: python -m pipeline.access_key "Their name"
 //   ASK_MODEL            optional, default claude-opus-5-5
+//   ASK_MODEL_IDENTITY   optional, what the model says it is if asked; default "Claude, made by Anthropic".
+//                        Set it whenever ASK_MODEL is not a Claude model.
+//   ASK_GATEWAY_URL      optional, any OpenAI-compatible chat endpoint; default AssemblyAI's LLM Gateway
 //   ASK_DAILY_TOTAL      optional, questions per day across everyone, default 150
 //   ASK_PROMPT_CACHE     optional, "0" turns off prompt caching
 //
@@ -21,7 +24,7 @@
 // Visitors are counted by a one-day fingerprint of their network address; the address itself is never stored.
 
 import { getStore } from "@netlify/blobs";
-import { buildContext, systemPrompt, BRIEF_REQUEST } from "./context.mjs";
+import { buildMessages, DEFAULT_IDENTITY } from "./context.mjs";
 
 export const config = { path: "/api/ask" };
 
@@ -165,15 +168,10 @@ export default async (req, context) => {
         let docs;
         try { docs = await loadBill(origin, ld); }
         catch (e) { throw Object.assign(new Error(`MEPLE doesn't have a bill numbered LD ${ld}.`), { user: true }); }
-        const ask = mode === "brief" ? BRIEF_REQUEST(ld) : question;
-        const ctx = buildContext(docs, mode === "brief" ? "" : question, mode, history.length ? history[history.length - 1].q : "");
-        send({ type: "context", letters: ctx.stats.letters, of: ctx.stats.of, passages: ctx.stats.passages });
-        const cache = process.env.ASK_PROMPT_CACHE !== "0" ? { cache_control: { type: "ephemeral" } } : {};
-        const messages = [
-          { role: "system", content: systemPrompt(ld) + "\n\nRecords for LD " + ld + ":\n\n" + ctx.stable, ...cache },
-          ...history.flatMap(h => [{ role: "user", content: h.q }, { role: "assistant", content: h.a }]),
-          { role: "user", content: ctx.found + "\n\nQuestion: " + ask },
-        ];
+        const { messages, stats } = buildMessages(docs, { ld, question, mode, history, identity: process.env.ASK_MODEL_IDENTITY || DEFAULT_IDENTITY });
+        const ctx = { stats };
+        send({ type: "context", letters: stats.letters, of: stats.of, passages: stats.passages });
+        if (process.env.ASK_PROMPT_CACHE !== "0") messages[0].cache_control = { type: "ephemeral" };
         const out = await callClaude(messages, MAX_TOKENS[mode], abort.signal);
         const tin = out.usage.prompt_tokens || 0, tout = out.usage.completion_tokens || 0;
         const now = await usage(store, user);        // read again: others may have asked while Claude was working

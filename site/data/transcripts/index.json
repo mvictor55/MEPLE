@@ -1,5 +1,51 @@
 {
  "lds": [
   676
+ ],
+ "meetings": [
+  {
+   "ld": 676,
+   "m": 2,
+   "title": "An Act to Fund the Recommendations of the Mountain Division Rail Use Advisory Council",
+   "committee_code": "TRA",
+   "committee_name": "Transportation",
+   "date": "2025-04-17",
+   "kind": "work session",
+   "start_clock": "16:05:30",
+   "minutes": 2,
+   "lines": 12,
+   "joint_with": [],
+   "summary": true
+  },
+  {
+   "ld": 676,
+   "m": 1,
+   "title": "An Act to Fund the Recommendations of the Mountain Division Rail Use Advisory Council",
+   "committee_code": "TRA",
+   "committee_name": "Transportation",
+   "date": "2025-04-15",
+   "kind": "work session",
+   "start_clock": "16:40:16",
+   "minutes": 17,
+   "lines": 60,
+   "joint_with": [],
+   "summary": true
+  },
+  {
+   "ld": 676,
+   "m": 0,
+   "title": "An Act to Fund the Recommendations of the Mountain Division Rail Use Advisory Council",
+   "committee_code": "TRA",
+   "committee_name": "Transportation",
+   "date": "2025-04-04",
+   "kind": "public hearing",
+   "start_clock": "12:18:11",
+   "minutes": 160,
+   "lines": 394,
+   "joint_with": [
+    956
+   ],
+   "summary": true
+  }
  ]
 }
