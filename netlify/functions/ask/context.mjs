@@ -9,6 +9,9 @@
 // [W:<id>] a letter, [H:<meeting>-<line>] a line of a hearing transcript, [L] lobbying disclosures.
 
 export const BUDGET = { roster: 3500, synthesis: 8000, lobbying: 1200, letters: 18000, hearing: 10000 };   // tokens
+// The most the model may write per answer, in tokens. Claude spends 600 to 750 of these reasoning before it writes
+// (measured 15 Dec 2026), so the limit has to cover that plus the answer, or answers stop mid-sentence.
+export const MAX_TOKENS = { ask: 2200, brief: 3600 };
 const LETTER_CHARS = 3000;        // a long letter is cut to its first ~750 tokens
 const PASSAGE_CHARS = 1400;       // hearing passages: runs of consecutive lines up to this length
 const ROSTER_MAX = 260;           // above this many letters the roster becomes counts and organizations
@@ -80,6 +83,14 @@ function legName(L, id) {
   return `${l.chamber === "Senate" ? "Sen." : "Rep."} ${l.name} (${l.party || "?"}${l.district ? "-" + l.district : ""})`;
 }
 
+// Died under Joint Rule 310 after an Ought Not to Pass vote: the same test the bill page uses before it says "unanimous".
+function rule310(b) {
+  const label = ((b.final_disposition || {}).label || "") + " " + (b.status_label || "");
+  const ontp = (b.committee_actions || []).some(a => /^ontp\b|ought not to pass/i.test(String(a.result || ""))) ||
+               (b.committee_reports || []).some(r => /^ontp\b|ought not to pass/i.test(String(r.recommendation || "")));
+  return /joint rule 310\b/i.test(label) && ontp;
+}
+
 function recordText(b, L, letters) {
   const c = { support: 0, oppose: 0, neutral: 0, unclear: 0, none: 0 };
   for (const t of letters) c[t.position in c ? t.position : "none"]++;
@@ -90,6 +101,7 @@ function recordText(b, L, letters) {
     (b.heard_with || []).length ? `Heard together with: ${b.heard_with.map(n => "LD " + n).join(", ")}.` : "",
     b.summary && b.summary.text ? `Summary (from the Legislature): ${b.summary.text}` : "",
     `Status: ${b.status_label || b.status}${b.final_disposition ? ` (${b.final_disposition.label}, ${b.final_disposition.date || "date not recorded"})` : ""}.`,
+    rule310(b) ? "What Joint Rule 310 means here: a bill goes to the legislative files under Joint Rule 310, with no floor vote, when the committee's Ought Not to Pass report is unanimous. So the committee's report on this bill was a unanimous Ought Not to Pass. A unanimous report names no members, and a member absent from the vote may register a vote with the clerk afterward, so \"unanimous\" does not mean every member was present and voted." : "",
     b.fiscal_status ? `Fiscal: ${b.fiscal_status}.` : "",
     (b.committee_actions || []).length ? "Committee actions: " + b.committee_actions.map(a => `${a.date} ${a.action}${a.result ? ": " + a.result : ""}`).join("; ") + "." : "",
     (b.committee_reports || []).length ? "Committee reports: " + b.committee_reports.map(r => `${r.label}: ${r.recommendation}${(r.signers || []).length ? ` (${r.signers.length} signers)` : ""}`).join("; ") + "." : "",

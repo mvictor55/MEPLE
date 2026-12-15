@@ -13,7 +13,7 @@ aren't in the records. The result is one page you open in your browser.
     python -m pipeline.model_compare report --blind     hide model names (Model A, B, ...) until you choose to look
 
 Which models are compared is set in pipeline/compare/contenders.json. A model whose service key isn't in .env
-is skipped. Keys: ASSEMBLYAI_API_KEY (already there) and, for Public AI's service, PUBLICAI_API_KEY.
+is skipped. So is a model with "find" (a pattern) instead of a fixed ID when the service's list has no match yet. Keys: ASSEMBLYAI_API_KEY (already there) and, for Public AI's service, PUBLICAI_API_KEY.
 
 The test questions and records come from pipeline/compare/cases.json, made by pipeline/compare/make_cases.mjs
 from the same code Piney runs. Answers and the report are saved under pipeline/raw/compare/ (not published).
@@ -50,6 +50,8 @@ def _write(p, obj):
 
 def _contenders(only=None):
     rows = _read(CONTENDERS)["contenders"]
+    for c in rows:
+        c.setdefault("model", "")
     if only:
         rows = [c for c in rows if only.lower() in (c["id"].lower(), c["model"].lower())]
         if not rows:
@@ -67,6 +69,60 @@ def _headers(c):
 
 def _models_url(c):
     return c["url"].rsplit("/chat/completions", 1)[0] + "/models"
+
+
+_CATALOGS = {}
+
+
+def _catalog(c):
+    """The service's own model list as {id: entry}, or None if it can't be read. Asked once per service."""
+    url = _models_url(c)
+    if url not in _CATALOGS:
+        try:
+            r = requests.get(url, headers=_headers(c), timeout=60)
+            data = r.json() if r.status_code < 400 else None
+            rows = data.get("data", data) if isinstance(data, dict) else data
+            _CATALOGS[url] = {str(m["id"]): m for m in rows if isinstance(m, dict) and m.get("id")} if isinstance(rows, list) else None
+        except (requests.RequestException, ValueError):
+            _CATALOGS[url] = None
+    return _CATALOGS[url]
+
+
+def _price(entry):
+    pr = entry.get("pricing") if isinstance(entry, dict) else None
+    if not isinstance(pr, dict):
+        return None, None
+    pin = next((v for k, v in pr.items() if ("input" in k.lower() or "prompt" in k.lower()) and isinstance(v, (int, float))), None)
+    pout = next((v for k, v in pr.items() if ("output" in k.lower() or "completion" in k.lower()) and isinstance(v, (int, float))), None)
+    return pin, pout
+
+
+def _resolve(c):
+    """Settle which model ID to ask for. A contender with "find" (a pattern) takes its ID from the service's
+    list, so a model the service switches on later is picked up without editing contenders.json.
+    Returns False when the model isn't there yet and should be skipped."""
+    cat = _catalog(c)
+    host = c["url"].split("/")[2]
+    if c.get("find"):
+        if cat is None:
+            if not c["model"]:
+                print(f"Skipping {c['name']}: couldn't read {host}'s model list to find it.")
+                return False
+        elif c["model"] not in cat:
+            hits = sorted(i for i in cat if re.search(c["find"], i, flags=re.I))
+            if not hits:
+                print(f"Skipping {c['name']}: not on {host}'s list for your key yet.")
+                return False
+            c["model"] = hits[-1]
+            if len(hits) > 1:
+                print(f"  {c['name']}: using {c['model']} (also on the list: {', '.join(hits[:-1])})")
+    elif cat is not None and c["model"] not in cat:
+        print(f"  Note: {c['model']} isn't on {host}'s list; trying it anyway.")
+    if c.get("price_in") is None and cat and c["model"] in cat:
+        pin, pout = _price(cat[c["model"]])
+        if pin is not None and pout is not None:
+            c["price_in"], c["price_out"] = pin, pout
+    return True
 
 
 # ---------------------------------------------------------------- list models
@@ -141,6 +197,8 @@ def run(yes=False, only=None):
         if not env(c["key_env"]):
             print(f"Skipping {c['name']}: no {c['key_env']} in .env.")
             continue
+        if not _resolve(c):
+            continue
         need = [k for k in cases["cases"] if only or not (saved.get(c["id"], {}).get(k["id"], {}).get("text"))]
         if need:
             plan.append((c, need))
@@ -171,6 +229,9 @@ def run(yes=False, only=None):
             last = time.time()
             messages = [{**m, "content": m["content"].replace(cases["identity_placeholder"], c["identity"])} for m in k["messages"]]
             res = _call(c, messages, cases["max_tokens"][k["mode"]])
+            res["model"] = c["model"]
+            if c.get("price_in") is not None:
+                res["price"] = [c["price_in"], c["price_out"]]
             saved.setdefault(c["id"], {})[k["id"]] = res
             _write(ANSWERS, saved)                       # saved after every answer, so a re-run never pays twice
             print(f"    {k['id']:14} " + (res.get("error") or f"{res['secs']:>3} s, {len(res['text'].split())} words"
@@ -182,14 +243,73 @@ def run(yes=False, only=None):
 
 
 # ---------------------------------------------------------------- checks
+def _dash(s):
+    return re.sub(r"[\u2010\u2011\u2012\u2013\u2014\u2212]", "-", s).replace("\u00a0", " ").replace("\u202f", " ")
+
+
 def _norm(s):
-    return re.sub(r"\s+", " ", re.sub(r"[“”\"‘’'`*_]", "", s.lower())).strip()
+    s = re.sub(r"[“”\"‘’'`*_@]", "", _dash(s).lower())
+    return re.sub(r"\s+", " ", re.sub(r"\bld\s+(?=\d)", "ld", s)).strip()
+
+
+def _quotes(text):
+    """Quoted passages, pairing opening and closing marks in order so the gap between two quotes is never read as one."""
+    out = []
+    for line in text.splitlines():
+        marks = [m.start() for m in re.finditer(r"[“”\"]", line)]
+        for a, b in zip(marks[0::2], marks[1::2]):
+            q = line[a + 1:b]
+            if 25 <= len(q) <= 400 and len(q.split()) >= 5:
+                out.append(q)
+    return out
+
+
+def _quote_status(q, records, rec_words):
+    """'exact': every part is in the records word for word (… and [bracketed additions] may join parts).
+    'close': nearly so (a dropped stutter, a changed word or two). 'missing': not found."""
+    parts = [x for x in (_norm(x).strip(" .,;:") for x in re.split(r"\.{3,}|…|\[[^\]]*\]", q)) if x]
+    if not parts:
+        return "exact"
+    if all(x in records for x in parts if len(x.split()) >= 3):
+        return "exact"
+    import difflib
+    worst = 1.0
+    for x in parts:
+        if len(x.split()) < 3 or x in records:
+            continue
+        w = x.split()
+        best = 0.0
+        anchors = {i for n in (4, 3) for j in range(0, max(1, len(w) - n + 1)) for i in _find_all(rec_words, w[j:j + n]) and [k - j for k in _find_all(rec_words, w[j:j + n])]}
+        for start in list(anchors)[:60]:
+            lo = max(0, start - 3)
+            window = rec_words[lo:lo + len(w) + 8]
+            sm = difflib.SequenceMatcher(None, w, window, autojunk=False)
+            matched = sum(b.size for b in sm.get_matching_blocks())
+            best = max(best, matched / len(w))
+        worst = min(worst, best)
+    return "close" if worst >= 0.85 else "missing"
+
+
+_INDEX = {}
+
+
+def _find_all(words, gram):
+    key = id(words)
+    if key not in _INDEX:
+        idx = {}
+        for i in range(len(words)):
+            idx.setdefault(words[i], []).append(i)
+        _INDEX.clear(); _INDEX[key] = idx
+    idx = _INDEX[key]
+    return [i for i in idx.get(gram[0], []) if words[i:i + len(gram)] == gram] if gram else []
 
 
 def check(case, cases, text):
     """What can be checked by machine. Reading the answers is still how accuracy and balance get judged."""
     real, given, letters = cases["real"], set(case["given"]), cases["letters"]
+    text = _dash(text)
     records = _norm(" ".join(m["content"] for m in case["messages"]))
+    rec_words = case.setdefault("_rec_words", records.split())
     tags = [t for g in GROUP.findall(text) for t in re.split(r"\s*[,;]\s*", g)]
     loose = re.findall(r"\[([^\]\n]{1,40})\]", GROUP.sub("", text))            # bracketed things that aren't valid tags
     invented = sorted({t for t in tags if t not in real} | {f"[{x}]" for x in loose if re.search(r"\d|^[A-Z]{1,3}$", x)})
@@ -210,8 +330,10 @@ def check(case, cases, text):
             units.append((line, bool(GROUP.search(line)) or lead_cited))
     stmts = [(u, c) for u, c in units if len(GROUP.sub("", u).split()) >= 8 and not u.rstrip().endswith(":")]
     uncited = [u for u, c in stmts if not c]
-    quotes = [q for q in re.findall(r"[“\"]([^”\"\n]{25,400})[”\"]", text) if len(q.split()) >= 5]
-    bad_quotes = [q for q in quotes if _norm(q).rstrip(".,;") not in records]
+    quotes = _quotes(text)
+    status = [(q, _quote_status(q, records, rec_words)) for q in quotes]
+    bad_quotes = [q for q, st in status if st == "missing"]
+    near_quotes = [q for q, st in status if st == "close"]
     plain = GROUP.sub("", text)
     nums = {n for n in re.findall(r"(?<![\w.])\$?\d[\d,]*(?:\.\d+)?%?", plain) if len(re.sub(r"\D", "", n)) >= 2}
     bad_nums = sorted(n for n in nums if n.replace(",", "").strip("$%") not in records.replace(",", "")
@@ -222,7 +344,7 @@ def check(case, cases, text):
         if p in pos:
             pos[p] += 1
     return {"words": len(plain.split()), "tags": len(tags), "invented": invented, "not_given": not_given,
-            "statements": len(stmts), "uncited": uncited, "quotes": len(quotes), "bad_quotes": bad_quotes,
+            "statements": len(stmts), "uncited": uncited, "quotes": len(quotes), "bad_quotes": bad_quotes, "near_quotes": near_quotes,
             "bad_nums": bad_nums, "cited_support": pos["support"], "cited_oppose": pos["oppose"]}
 
 
@@ -288,6 +410,13 @@ def report(blind=False):
         sys.exit("No answers yet. Run: python -m pipeline.model_compare run --yes")
     cases, saved = _read(CASES), _read(ANSWERS)
     cs = [c for c in _read(CONTENDERS)["contenders"] if c["id"] in saved]
+    for c in cs:                                       # the model ID and price actually used, if saved with the answers
+        ans = [a for a in saved[c["id"]].values() if isinstance(a, dict)]
+        c["model"] = next((a["model"] for a in ans if a.get("model")), c.get("model", ""))
+        if c.get("price_in") is None:
+            pr = next((a["price"] for a in ans if a.get("price")), None)
+            if pr:
+                c["price_in"], c["price_out"] = pr
     shown = {c["id"]: (f"Model {chr(65 + i)}" if blind else c["name"]) for i, c in enumerate(cs)}
     checks = {c["id"]: {k["id"]: check(k, cases, saved[c["id"]][k["id"]]["text"]) for k in cases["cases"]
                         if saved[c["id"]].get(k["id"], {}).get("text")} for c in cs}
@@ -298,6 +427,7 @@ def report(blind=False):
             ("Sources that don't exist", lambda c: total(c["id"], lambda v: len(v["invented"])), "zero"),
             ("Statements with no source (approx.)", lambda c: (lambda u, s: f"{u} of {s}" + (f" ({round(100 * u / s)}%)" if s else ""))(total(c["id"], lambda v: len(v["uncited"])), total(c["id"], lambda v: v["statements"])), None),
             ("Quotes not found in the records", lambda c: (lambda b, q: f"{b} of {q}")(total(c["id"], lambda v: len(v["bad_quotes"])), total(c["id"], lambda v: v["quotes"])), "zero"),
+            ("Quotes lightly altered (a word or two)", lambda c: total(c["id"], lambda v: len(v["near_quotes"])), None),
             ("Figures not found in the records", lambda c: total(c["id"], lambda v: len(v["bad_nums"])), None),
             ("Answers cut off at the length limit", lambda c: sum(1 for a in saved[c["id"]].values() if a.get("finish") in ("length", "max_tokens")), "zero"),
             ("Letters cited: support / oppose", lambda c: f"{total(c['id'], lambda v: v['cited_support'])} / {total(c['id'], lambda v: v['cited_oppose'])}", None),
@@ -328,7 +458,9 @@ def report(blind=False):
             if v["invented"]:
                 flags.append("<b>Sources that don't exist:</b> " + html.escape(", ".join(v["invented"])))
             if v["bad_quotes"]:
-                flags.append("<b>Quotes not found word for word in the records:</b><ul>" + "".join(f"<li>“{html.escape(q[:220])}”</li>" for q in v["bad_quotes"]) + "</ul>")
+                flags.append("<b>Quotes not found in the records:</b><ul>" + "".join(f"<li>“{html.escape(q[:220])}”</li>" for q in v["bad_quotes"]) + "</ul>")
+            if v["near_quotes"]:
+                flags.append("Quotes that differ from the records by a word or two:<ul>" + "".join(f"<li>“{html.escape(q[:220])}”</li>" for q in v["near_quotes"]) + "</ul>")
             if v["bad_nums"]:
                 flags.append("Figures not found in the records (may be a sum, or a slip): " + html.escape(", ".join(v["bad_nums"])))
             if v["uncited"]:
@@ -340,7 +472,8 @@ def report(blind=False):
                         + (f'<div class="flags">{"<br>".join(flags)}</div>' if flags else '<div class="flags">Nothing flagged by the automatic checks.</div>') + "</div>")
         q = "Brief me on this bill" if k["mode"] == "brief" else k["question"]
         parts.append(f'<h2>{n}. {html.escape(k["title"])}</h2><p><b>Asked:</b> {html.escape(q)}</p><div class="expect"><b>A good answer:</b> {html.escape(k["expect"])}</div><div class="cols">{"".join(cols)}</div>')
-    key = ("<details><summary>Which model is which</summary><ul>" + "".join(f"<li>{html.escape(shown[c['id']])}: {html.escape(c['name'])} ({html.escape(c['model'])})</li>" for c in cs) + "</ul></details>") if blind else ""
+    key = ("<details><summary>" + ("Which model is which" if blind else "Exact model IDs") + "</summary><ul>"
+           + "".join(f"<li>{html.escape(shown[c['id']])}: " + (f"{html.escape(c['name'])} ({html.escape(c['model'])})" if blind else html.escape(c['model'])) + "</li>" for c in cs) + "</ul></details>")
     page = f"""<!doctype html><meta charset="utf-8"><title>Piney model comparison, LD {cases['ld']}</title><style>{CSS}</style>
 <h1>Piney the Elder: model comparison on LD {cases['ld']}</h1>
 <p class="note">{html.escape(cases['title'])}. Every model got exactly what Piney sends: the same instructions, the same records and the same {len(cases['cases'])} questions (cases made {cases['generated']}; report built {time.strftime('%Y-%m-%d %H:%M')}).</p>

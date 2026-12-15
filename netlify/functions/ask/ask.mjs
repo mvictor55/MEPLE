@@ -24,7 +24,7 @@
 // Visitors are counted by a one-day fingerprint of their network address; the address itself is never stored.
 
 import { getStore } from "@netlify/blobs";
-import { buildMessages, DEFAULT_IDENTITY } from "./context.mjs";
+import { buildMessages, DEFAULT_IDENTITY, MAX_TOKENS } from "./context.mjs";
 
 export const config = { path: "/api/ask" };
 
@@ -32,7 +32,6 @@ const GATEWAY = process.env.ASK_GATEWAY_URL || "https://llm-gateway.assemblyai.c
 const MODEL = process.env.ASK_MODEL || "claude-opus-5-5";
 const DAILY_TOTAL = Number(process.env.ASK_DAILY_TOTAL || 150);
 const DAILY_VISITOR = Number(process.env.ASK_DAILY_PER_VISITOR || 5);
-const MAX_TOKENS = { ask: 1300, brief: 2400 };   // room to finish; the prompts ask for much less
 const CLAUDE_TIMEOUT_MS = 50_000;          // Netlify ends a streaming function at 60 seconds
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });

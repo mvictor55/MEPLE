@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { buildMessages } from "../../netlify/functions/ask/context.mjs";
+import { buildMessages, MAX_TOKENS } from "../../netlify/functions/ask/context.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(here, "..", "..", "site", "data");
@@ -60,6 +60,6 @@ const cases = QUESTIONS.map(q => {
   return { ...q, mode: q.mode || "ask", messages, given: [...given], stats };
 });
 const out = { ld: LD, title: docs.bill.title, generated: new Date().toISOString().slice(0, 10), identity_placeholder: IDENTITY,
-              max_tokens: { ask: 1300, brief: 2400 }, real, letters, cases };
+              max_tokens: MAX_TOKENS, real, letters, cases };
 writeFileSync(path.join(here, "cases.json"), JSON.stringify(out));
 console.log(`Wrote ${cases.length} cases for LD ${LD}: ` + cases.map(c => `${c.id} ~${Math.round(c.stats.tokens / 1000)}k tokens`).join(", "));
