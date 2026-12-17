@@ -98,3 +98,30 @@ records. `report --blind` hides the model names. The models are listed in `pipel
 Public AI's models need `PUBLICAI_API_KEY=...` in `.env`. The questions and records are in
 `pipeline/compare/cases.json`, rebuilt with `node pipeline/compare/make_cases.mjs` when the data or Piney's
 prompt changes.
+
+## Trial: SEA-LION v5 on Public AI (added 17 Dec 2026)
+
+In the December comparison, SEA-LION v5 397B (an open model from AI Singapore, served by Public AI) was the first
+open model on public compute to hold up against Claude: ten of ten answered, no invented sources, about 10
+seconds an answer, at roughly a twelfth of Claude's cost. That was ten questions on one bill, so the next step is
+a trial on the live site, not a switch.
+
+Two settings in Netlify turn the trial on:
+
+- `PUBLICAI_API_KEY`: a Public AI key made for the live site (platform.publicai.co > Account > API Keys).
+- `ASK_TRIAL_MODEL`: `sea-lion`
+
+Netlify applies settings at the next deploy, so after changing either one use Deploys > Trigger deploy.
+
+While the trial is on:
+
+- Each question goes to SEA-LION v5 first. If it fails, returns nothing, or hasn't answered in 22 seconds, Claude
+  answers instead, inside the same 50-second limit. Visitors never see the failure.
+- Every answer says which model wrote it, and "How this works" in the panel names both models and both services.
+- `https://me-ple.netlify.app/api/ask` shows which model is active and, under `today`, how many answers each model
+  wrote and how many times Claude had to step in.
+- Netlify's function log has one line per answer with the model, the seconds, and the reason for any fallback.
+  It never contains the question.
+
+To go back to Claude alone, delete `ASK_TRIAL_MODEL` (or empty it) and trigger a deploy. If the Public AI key
+expires or its credit runs out, questions fall back to Claude on their own.

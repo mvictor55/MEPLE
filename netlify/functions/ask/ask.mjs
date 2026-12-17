@@ -5,8 +5,8 @@
 //
 //   GET  /api/ask                      is Ask on, and how many questions this visitor has left today
 //   POST /api/ask {ld, question, mode, history}
-//        streams newline-delimited JSON: {"type":"wait"} every few seconds while Claude works, then
-//        {"type":"answer", text, remaining} or {"type":"error", message}
+//        streams newline-delimited JSON: {"type":"wait"} every few seconds while the model works, then
+//        {"type":"answer", text, model, remaining} or {"type":"error", message}
 //
 // Settings (Netlify: Site configuration > Environment variables):
 //   ASSEMBLYAI_API_KEY   the key that also runs the transcripts; Claude is reached through AssemblyAI's LLM Gateway
@@ -19,6 +19,12 @@
 //   ASK_GATEWAY_URL      optional, any OpenAI-compatible chat endpoint; default AssemblyAI's LLM Gateway
 //   ASK_DAILY_TOTAL      optional, questions per day across everyone, default 150
 //   ASK_PROMPT_CACHE     optional, "0" turns off prompt caching
+//
+// Trying an open model (a trial that can be switched off again with one setting):
+//   ASK_TRIAL_MODEL      optional. "sea-lion" sends each question to SEA-LION v5 on Public AI first; if that fails or
+//                        takes too long, Claude answers instead. Every answer says which model wrote it. Remove the
+//                        setting (or leave it empty) to go back to Claude alone.
+//   PUBLICAI_API_KEY     the Public AI key, needed only while ASK_TRIAL_MODEL is set
 //
 // Only counts and token totals are stored (Netlify Blobs, store "ask-usage"); questions and answers are not.
 // Visitors are counted by a one-day fingerprint of their network address; the address itself is never stored.
@@ -94,30 +100,87 @@ async function loadBill(origin, ld) {
   return { bill, texts: texts || {}, synthesis, lobbying, legislators, transcript };
 }
 
-async function callClaude(messages, maxTokens, signal) {
-  const send = async (msgs) => fetch(GATEWAY, {
-    method: "POST", signal,
-    headers: { authorization: process.env.ASSEMBLYAI_API_KEY || "", "content-type": "application/json" },
-    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, messages: msgs }),
+// The models that can answer. Claude is always there; a trial model, when switched on, is asked first.
+const PROVIDERS = {
+  claude: {
+    name: /^claude/i.test(MODEL) ? "Claude" : MODEL, maker: /^claude/i.test(MODEL) ? "Anthropic" : "", via: process.env.ASK_GATEWAY_URL ? new URL(GATEWAY).host : "AssemblyAI",
+    url: GATEWAY, model: MODEL, keyEnv: "ASSEMBLYAI_API_KEY", auth: "plain",
+    identity: process.env.ASK_MODEL_IDENTITY || DEFAULT_IDENTITY, cache: process.env.ASK_PROMPT_CACHE !== "0",
+  },
+  "sea-lion": {
+    name: "SEA-LION v5", maker: "AI Singapore", via: "Public AI",
+    url: process.env.ASK_TRIAL_URL || "https://api.publicai.co/v1/chat/completions", model: "aisingapore/Qwen-SEA-LION-v5-397B-A17B",
+    keyEnv: "PUBLICAI_API_KEY", auth: "bearer", identity: "SEA-LION, an open model from AI Singapore",
+    params: { reasoning_effort: "none" },      // this model reasons at length unless told not to, and runs out of room
+    stream: true,                              // Public AI's gateway times out on slow answers unless they are streamed
+    timeoutMs: 22_000,                         // leaves Claude time to answer inside the 50 seconds if this one stalls
+  },
+};
+function lineup() {
+  const t = (process.env.ASK_TRIAL_MODEL || "").trim().toLowerCase(), trial = t !== "claude" && PROVIDERS[t];
+  return trial && process.env[trial.keyEnv] ? [trial, PROVIDERS.claude] : [PROVIDERS.claude];
+}
+const shown = p => ({ name: p.name, maker: p.maker, via: p.via });
+
+// Collect an answer the service sends in pieces.
+async function readStream(r) {
+  const dec = new TextDecoder(), reader = r.body.getReader();
+  let buf = "", text = "", finish = null, usage = {};
+  const take = line => {
+    if (!line.startsWith("data:")) return;
+    const data = line.slice(5).trim();
+    if (!data || data === "[DONE]") return;
+    let ev; try { ev = JSON.parse(data); } catch { return; }
+    if (ev.usage) usage = ev.usage;
+    for (const ch of ev.choices || []) {
+      if (typeof ch.delta?.content === "string") text += ch.delta.content;
+      if (ch.finish_reason) finish = ch.finish_reason;
+    }
+  };
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    const lines = buf.split("\n"); buf = lines.pop();
+    lines.forEach(l => take(l.trim()));
+  }
+  take(buf.trim());
+  return { text, finish, usage };
+}
+
+async function callModel(p, messages, maxTokens, signal) {
+  const key = process.env[p.keyEnv] || "";
+  const headers = { "content-type": "application/json", authorization: p.auth === "bearer" ? `Bearer ${key}` : key };
+  if (p.auth === "bearer") headers["user-agent"] = "MEPLE/1.0 (+https://me-ple.netlify.app)";
+  const send = async (msgs) => fetch(p.url, {
+    method: "POST", signal, headers,
+    body: JSON.stringify({ model: p.model, max_tokens: maxTokens, messages: msgs, ...(p.params || {}),
+                           ...(p.stream ? { stream: true, stream_options: { include_usage: true } } : {}) }),
   });
   let r = await send(messages);
   if (r.status >= 400 && r.status < 500 && ![401, 403, 429].includes(r.status) && messages.some(m => m.cache_control)) {   // caching is a gateway beta; retry without it
     r = await send(messages.map(({ cache_control, ...m }) => m));
   }
-  if (r.status === 429) throw Object.assign(new Error("Claude is busy right now (the per-minute limit is shared). Please try again in a minute."), { user: true });
+  if (r.status === 429) throw Object.assign(new Error(`${p.name} is busy right now (the per-minute limit is shared). Please try again in a minute.`), { user: true });
   if (!r.ok) throw new Error(`The model call failed (${r.status}): ${(await r.text()).slice(0, 300)}`);
-  const out = await r.json();
-  const content = out.choices?.[0]?.message?.content;
-  if (!content) throw new Error("The model returned an empty answer.");
-  let text = typeof content === "string" ? content : content.map(p => p.text || "").join("");
+  let text, finish, usage;
+  if (p.stream) ({ text, finish, usage } = await readStream(r));
+  else {
+    const out = await r.json();
+    const content = out.choices?.[0]?.message?.content;
+    text = typeof content === "string" ? content : (content || []).map(x => x.text || "").join("");
+    finish = out.choices?.[0]?.finish_reason; usage = out.usage || {};
+  }
+  text = (text || "").replace(/<think>[\s\S]*?<\/think>/g, "").trim();
+  if (!text) throw new Error("The model returned an empty answer.");
   // If the answer ran into the length limit, end it at its last complete line or sentence and say so.
-  const cut = ["length", "max_tokens"].includes(out.choices?.[0]?.finish_reason);
+  const cut = ["length", "max_tokens"].includes(finish);
   if (cut) {
     const lines = text.trimEnd().split("\n"), last = lines.pop() || "";
     const ended = last.match(/^[\s\S]*[.!?:)\]](?=\s|$)/);          // the part of the last line that is complete
     text = (ended ? [...lines, ended[0]] : lines).join("\n").trimEnd() || text;
   }
-  return { text, cut, usage: out.usage || {} };
+  return { text, cut, usage: usage || {} };
 }
 
 export default async (req, context) => {
@@ -127,8 +190,11 @@ export default async (req, context) => {
 
   if (req.method === "GET") {
     const { mine, all } = await usage(store, user);
+    const models = lineup();
     return json({ on: true, name: user.name, key: user.keyState || (user.name ? "ok" : ""), daily: user.daily,
-                  remaining: all.count >= DAILY_TOTAL ? 0 : Math.max(0, user.daily - mine.count), full: all.count >= DAILY_TOTAL });
+                  remaining: all.count >= DAILY_TOTAL ? 0 : Math.max(0, user.daily - mine.count), full: all.count >= DAILY_TOTAL,
+                  model: shown(models[0]), backup: models[1] ? shown(models[1]) : null,
+                  today: { answered_by: all.by || {}, fell_back: all.fell_back || 0 } });
   }
   if (req.method !== "POST") return json({ error: "Use GET or POST." }, 405);
   // Questions must come from MEPLE's own pages, not from another site's script.
@@ -149,7 +215,7 @@ export default async (req, context) => {
   const { d, mine, all } = await usage(store, user);
   if (mine.count >= user.daily) return json({ error: `You've used today's ${user.daily} questions. The count starts over at midnight.` }, 429);
   if (all.count >= DAILY_TOTAL) return json({ error: "MEPLE has reached today's limit for everyone. Please try again tomorrow." }, 429);
-  // Count the question before Claude is called, so a burst of requests can't run past the limits.
+  // Count the question before a model is called, so a burst of requests can't run past the limits.
   mine.count += 1; all.count += 1;
   await store.setJSON(`${d}/${user.hash}`, mine);
   await store.setJSON(`${d}/_total`, all);
@@ -167,16 +233,33 @@ export default async (req, context) => {
         let docs;
         try { docs = await loadBill(origin, ld); }
         catch (e) { throw Object.assign(new Error(`MEPLE doesn't have a bill numbered LD ${ld}.`), { user: true }); }
-        const { messages, stats } = buildMessages(docs, { ld, question, mode, history, identity: process.env.ASK_MODEL_IDENTITY || DEFAULT_IDENTITY });
-        const ctx = { stats };
-        send({ type: "context", letters: stats.letters, of: stats.of, passages: stats.passages });
-        if (process.env.ASK_PROMPT_CACHE !== "0") messages[0].cache_control = { type: "ephemeral" };
-        const out = await callClaude(messages, MAX_TOKENS[mode], abort.signal);
+        // Ask each model in turn: the trial model first when one is switched on, then Claude.
+        const models = lineup();
+        let out, used, ctx, why = "";
+        for (let i = 0; i < models.length; i++) {
+          const p = models[i], last = i === models.length - 1;
+          const { messages, stats } = buildMessages(docs, { ld, question, mode, history, identity: p.identity });
+          if (!ctx) { ctx = { stats }; send({ type: "context", letters: stats.letters, of: stats.of, passages: stats.passages }); }
+          if (p.cache) messages[0].cache_control = { type: "ephemeral" };
+          const own = new AbortController(), stop = () => own.abort();
+          abort.signal.addEventListener("abort", stop);
+          const limit = !last && p.timeoutMs ? setTimeout(stop, p.timeoutMs) : null;
+          try { out = await callModel(p, messages, MAX_TOKENS[mode], own.signal); used = p; break; }
+          catch (e) {
+            if (last || abort.signal.aborted) throw e;
+            why = e.name === "AbortError" ? `no answer in ${Math.round(p.timeoutMs / 1000)} s` : String(e.message || e).slice(0, 160);
+          } finally { clearTimeout(limit); abort.signal.removeEventListener("abort", stop); }
+        }
+        const secs = Math.round((Date.now() - began) / 1000);
         const tin = out.usage.prompt_tokens || 0, tout = out.usage.completion_tokens || 0;
-        const now = await usage(store, user);        // read again: others may have asked while Claude was working
+        const now = await usage(store, user);        // read again: others may have asked while the model was working
         await store.setJSON(`${d}/${user.hash}`, { ...now.mine, tokens_in: now.mine.tokens_in + tin, tokens_out: now.mine.tokens_out + tout });
-        await store.setJSON(`${d}/_total`, { ...now.all, tokens_in: now.all.tokens_in + tin, tokens_out: now.all.tokens_out + tout });
-        send({ type: "answer", text: out.text, cut: out.cut, secs: Math.round((Date.now() - began) / 1000),
+        await store.setJSON(`${d}/_total`, { ...now.all, tokens_in: now.all.tokens_in + tin, tokens_out: now.all.tokens_out + tout,
+                                             by: { ...(now.all.by || {}), [used.name]: ((now.all.by || {})[used.name] || 0) + 1 },
+                                             fell_back: (now.all.fell_back || 0) + (why ? 1 : 0) });
+        // One line per answer in Netlify's function log: which model, how long, and why a trial model was passed over. Never the question.
+        console.log(`ask ld=${ld} mode=${mode} model="${used.name}" secs=${secs} cut=${out.cut}` + (why ? ` fell_back_from="${models[0].name}" because="${why}"` : ""));
+        send({ type: "answer", text: out.text, cut: out.cut, secs, model: used.name, fallback: !!why,
                letters: ctx.stats.letters, of: ctx.stats.of, passages: ctx.stats.passages, remaining: Math.max(0, user.daily - mine.count),
                cached: out.usage.prompt_tokens_details?.cached_tokens || 0 });
       } catch (e) {

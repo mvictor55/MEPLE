@@ -8,7 +8,7 @@ aren't in the records. The result is one page you open in your browser.
     python -m pipeline.model_compare models            list the models each service offers
     python -m pipeline.model_compare run                show what would run and roughly what it costs
     python -m pipeline.model_compare run --yes          run it (answers already saved are not asked again)
-    python -m pipeline.model_compare run --yes --only kimi-k3          run or re-run one model
+    python -m pipeline.model_compare run --yes --only kimi-k3          run or re-run one model (or several: a,b,c)
     python -m pipeline.model_compare report             rebuild the page from saved answers
     python -m pipeline.model_compare report --blind     hide model names (Model A, B, ...) until you choose to look
 
@@ -53,7 +53,8 @@ def _contenders(only=None):
     for c in rows:
         c.setdefault("model", "")
     if only:
-        rows = [c for c in rows if only.lower() in (c["id"].lower(), c["model"].lower())]
+        want = {x.strip().lower() for x in only.split(",") if x.strip()}
+        rows = [c for c in rows if want & {c["id"].lower(), c["model"].lower()}]
         if not rows:
             sys.exit(f"No contender called {only!r} in {CONTENDERS.name}.")
     return rows
@@ -68,7 +69,7 @@ def _headers(c):
 
 
 def _models_url(c):
-    return c["url"].rsplit("/chat/completions", 1)[0] + "/models"
+    return c.get("models_url") or c["url"].rsplit("/chat/completions", 1)[0] + "/models"
 
 
 _CATALOGS = {}
@@ -112,6 +113,9 @@ def _resolve(c):
             hits = sorted(i for i in cat if re.search(c["find"], i, flags=re.I))
             if not hits:
                 print(f"Skipping {c['name']}: not on {host}'s list for your key yet.")
+                if not _resolve.listed.get(host):
+                    _resolve.listed[host] = True
+                    print(f"  What {host} does list for your key: " + (", ".join(sorted(cat)[:40]) or "nothing"))
                 return False
             c["model"] = hits[-1]
             if len(hits) > 1:
@@ -123,6 +127,9 @@ def _resolve(c):
         if pin is not None and pout is not None:
             c["price_in"], c["price_out"] = pin, pout
     return True
+
+
+_resolve.listed = {}
 
 
 # ---------------------------------------------------------------- list models
@@ -153,38 +160,80 @@ def models():
 
 
 # ---------------------------------------------------------------- run
+def _read_stream(r):
+    """Collect a streamed answer (the service sends it in pieces, which keeps a slow answer from timing out)."""
+    text, thought, finish, usage = [], False, None, {}
+    r.encoding = "utf-8"
+    for line in r.iter_lines(decode_unicode=True):
+        if not line or not line.startswith("data:"):
+            continue
+        data = line[5:].strip()
+        if data == "[DONE]":
+            break
+        try:
+            ev = json.loads(data)
+        except ValueError:
+            continue
+        if ev.get("usage"):
+            usage = ev["usage"]
+        for ch in ev.get("choices") or []:
+            d = ch.get("delta") or {}
+            if isinstance(d.get("content"), str):
+                text.append(d["content"])
+            if d.get("reasoning_content") or d.get("reasoning"):
+                thought = True
+            finish = ch.get("finish_reason") or finish
+    return "".join(text), thought, finish, usage
+
+
 def _call(c, messages, max_tokens):
     body = {"model": c["model"], "max_tokens": max_tokens + int(c.get("extra_tokens", 0)), "messages": messages}
     body.update(c.get("params", {}))
+    stream = bool(c.get("stream"))
+    if stream:
+        body.update({"stream": True, "stream_options": {"include_usage": True}})
     t0 = time.time()
     for attempt in range(5):
         try:
-            r = requests.post(c["url"], headers=_headers(c), json=body, timeout=int(c.get("timeout", 300)))
+            r = requests.post(c["url"], headers=_headers(c), json=body, stream=stream,
+                              timeout=(30, 180) if stream else int(c.get("timeout", 300)))
+            if stream and r.status_code == 400 and "stream_options" in body and "stream_options" in r.text:
+                body.pop("stream_options")                      # a service that doesn't report usage while streaming
+                continue
+            if r.status_code == 429 and attempt < 4:
+                print("      rate limit reached; waiting a minute", flush=True)
+                time.sleep(65)
+                t0 = time.time()
+                continue
+            if r.status_code in (500, 502, 503, 529) and attempt < 4:
+                time.sleep(15 * (attempt + 1))
+                t0 = time.time()
+                continue
+            if r.status_code >= 400:
+                return {"error": f"{r.status_code}: {r.text[:300]}", "secs": round(time.time() - t0)}
+            if stream:
+                text, thought, finish, usage = _read_stream(r)
+            else:
+                out = r.json()
+                ch = (out.get("choices") or [{}])[0]
+                msg = ch.get("message") or {}
+                content = msg.get("content")
+                text = content if isinstance(content, str) else "".join(p.get("text", "") for p in (content or []) if isinstance(p, dict))
+                thought, finish, usage = bool(msg.get("reasoning_content") or msg.get("reasoning")), ch.get("finish_reason"), out.get("usage") or {}
+            break
         except requests.RequestException as e:
+            if isinstance(e, requests.ConnectionError) and attempt < 2:
+                time.sleep(20)                                  # a dropped connection is often brief
+                t0 = time.time()
+                continue
             return {"error": f"No answer: {type(e).__name__} after {round(time.time() - t0)} s", "secs": round(time.time() - t0)}
-        if r.status_code == 429 and attempt < 4:
-            print("      rate limit reached; waiting a minute", flush=True)
-            time.sleep(65)
-            t0 = time.time()
-            continue
-        if r.status_code in (500, 502, 503, 529) and attempt < 4:
-            time.sleep(15 * (attempt + 1))
-            t0 = time.time()
-            continue
-        break
+    else:
+        return {"error": "No answer after 5 tries", "secs": round(time.time() - t0)}
     secs = round(time.time() - t0)
-    if r.status_code >= 400:
-        return {"error": f"{r.status_code}: {r.text[:300]}", "secs": secs}
-    out = r.json()
-    ch = (out.get("choices") or [{}])[0]
-    msg = ch.get("message") or {}
-    content = msg.get("content")
-    text = content if isinstance(content, str) else "".join(p.get("text", "") for p in (content or []) if isinstance(p, dict))
     text = re.sub(r"<think>.*?</think>", "", text or "", flags=re.S).strip()       # some open models think out loud
-    res = {"text": text, "secs": secs, "finish": ch.get("finish_reason"), "usage": out.get("usage") or {}}
+    res = {"text": text, "secs": secs, "finish": finish, "usage": usage or {}}
     if not text:
-        res["error"] = ("No answer text" + (": the model used its whole allowance thinking" if msg.get("reasoning_content") or msg.get("reasoning") else "")
-                        + f" (finish: {ch.get('finish_reason')})")
+        res["error"] = "No answer text" + (": the model used its whole allowance thinking" if thought else "") + f" (finish: {finish})"
     return res
 
 
@@ -192,17 +241,22 @@ def run(yes=False, only=None):
     cases = _read(CASES)
     todo_c = _contenders(only)
     saved = _read(ANSWERS) if ANSWERS.exists() else {}
-    plan = []
+    plan, skipped = [], 0
     for c in todo_c:
         if not env(c["key_env"]):
             print(f"Skipping {c['name']}: no {c['key_env']} in .env.")
+            skipped += 1
             continue
         if not _resolve(c):
+            skipped += 1
             continue
         need = [k for k in cases["cases"] if only or not (saved.get(c["id"], {}).get(k["id"], {}).get("text"))]
         if need:
             plan.append((c, need))
     if not plan:
+        if skipped:
+            print("Nothing ran: " + ("that model was" if skipped == 1 else "those models were") + " skipped (see above). The report is unchanged.")
+            return
         print("Nothing to run: every answer is already saved. Building the report.")
         return report()
     print(f"\nLD {cases['ld']}, {len(cases['cases'])} questions, cases made {cases['generated']}.")
@@ -221,7 +275,7 @@ def run(yes=False, only=None):
     for c, need in plan:
         print(f"\n{c['name']}  ({c['model']})")
         gap = 60.0 * max(k["stats"]["tokens"] for k in need) / float(c.get("tokens_per_minute", 60000))   # stay under the per-minute limit
-        last = 0.0
+        last, down = 0.0, 0
         for k in need:
             wait = last + gap - time.time()
             if wait > 0:
@@ -232,10 +286,16 @@ def run(yes=False, only=None):
             res["model"] = c["model"]
             if c.get("price_in") is not None:
                 res["price"] = [c["price_in"], c["price_out"]]
-            saved.setdefault(c["id"], {})[k["id"]] = res
+            had = saved.get(c["id"], {}).get(k["id"], {})
+            if not (res.get("error") and not res.get("text") and had.get("text")):     # a failed retry never replaces a saved answer
+                saved.setdefault(c["id"], {})[k["id"]] = res
             _write(ANSWERS, saved)                       # saved after every answer, so a re-run never pays twice
             print(f"    {k['id']:14} " + (res.get("error") or f"{res['secs']:>3} s, {len(res['text'].split())} words"
                                            + (", cut off" if res.get("finish") in ("length", "max_tokens") else "")), flush=True)
+            down = down + 1 if (res.get("error") or "").startswith("No answer: ConnectionError") else 0
+            if down >= 2:
+                print(f"    Stopping this model: {c['url'].split('/')[2]} has stopped answering. Run the same command again later; saved answers are kept.")
+                break
             if res.get("error") and re.match(r"(401|403|404)", res["error"]):
                 print(f"    Stopping this model: check its model ID with `python -m pipeline.model_compare models`, or its key.")
                 break

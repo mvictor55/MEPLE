@@ -2022,7 +2022,7 @@ function viewAccess(params){
     <div class="crumb" style="margin-top:22px"><a href="#/">Home</a> / Ask about a bill</div>
     <h1 class="bill-h1">Ask about a bill <span class="pilot">Pilot</span></h1>
     <div class="panel">
-      <p style="font-size:15px;line-height:1.6">MEPLE is testing an assistant that answers questions about a bill from MEPLE's own records: the Legislature's record, written testimony, the testimony synthesis and hearing transcripts, with a source link on every statement. Answers are written by Claude, an AI model, and can be wrong; check the sources. Look for <b>Piney the Elder</b>, the pine tree in the corner of any bill page. Anyone can ask him a few questions a day.</p>
+      <p style="font-size:15px;line-height:1.6">MEPLE is testing an assistant that answers questions about a bill from MEPLE's own records: the Legislature's record, written testimony, the testimony synthesis and hearing transcripts, with a source link on every statement. Answers are written by an AI model and can be wrong; check the sources. Look for <b>Piney the Elder</b>, the pine tree in the corner of any bill page. Anyone can ask him a few questions a day.</p>
       <div id="access-status" class="ask-status" aria-live="polite">Checking…</div>
       <form id="access-form" onsubmit="accessSave(event)" style="margin-top:14px" hidden>
         <label class="tx-fix-f">Access key <span>(only if MEPLE gave you one, for a higher daily limit)</span><input id="access-key" autocomplete="off" spellcheck="false" placeholder="Paste your key"></label>
@@ -2089,7 +2089,7 @@ function askMd(text, b, tx){
 // One question and its answer. Earlier ones fold down to the question so the latest is easy to find.
 function askItemHtml(it, b, tx, latest){
   const q = it.mode==="brief" ? "Brief me on this bill" : it.q;
-  const meta = it.a ? [it.of ? `Read ${fmtN(it.letters)} of ${fmtN(it.of)} letters${it.passages?` and ${fmtN(it.passages)} hearing passages`:""}` : "", it.secs ? `${it.secs} s` : ""].filter(Boolean).join(" · ") : "";
+  const meta = it.a ? [it.model ? `Written by ${it.model}` : "", it.of ? `Read ${fmtN(it.letters)} of ${fmtN(it.of)} letters${it.passages?` and ${fmtN(it.passages)} hearing passages`:""}` : "", it.secs ? `${it.secs} s` : ""].filter(Boolean).join(" · ") : "";
   const body = it.error ? `<div class="ask-err">${esc(it.error)}</div>`
     : it.a ? `<div class="ask-a">${askMd(it.a, b, tx)}${it.cut?`<p class="ask-cut">This answer reached its length limit. Ask a follow-up for the rest.</p>`:""}${meta?`<div class="ask-meta">${esc(meta)}</div>`:""}</div>`
     : `<div class="ask-wait"><span class="ask-dot"></span> <span class="ask-wait-t">${esc(it.status||"Starting…")}</span></div>`;
@@ -2104,6 +2104,12 @@ function askThreadHtml(b, tx){
 }
 function askStart(i){ const box = document.getElementById("ask-q"); if(box){ box.value = ASK_STARTERS[i]; askSend("ask"); } }
 let ASK_CTX = null;   // the bill (and its transcript) on screen, which Piney answers about
+// Which model writes the answers, as the server reports it (Claude unless a trial model is switched on).
+function askModel(){ return (ASK_ME && ASK_ME.model) || {name:"Claude", maker:"Anthropic", via:"AssemblyAI"}; }
+function askAboutText(){
+  const m = askModel(), bk = ASK_ME && ASK_ME.backup;
+  return `Piney the Elder is MEPLE's name for this assistant. His answers are written by ${esc(m.name)}, an AI model${m.maker?` made by ${esc(m.maker)}`:""}, from MEPLE's records for the bill you're viewing: the Legislature's record, written testimony, the testimony synthesis and any hearing transcripts. For a bill with many letters, the model reads the ones that best match your question, taking from each position in turn. Your question is sent to ${esc(m.name)} through ${esc(m.via)} to be answered, so leave out personal details.${bk?` MEPLE is trying ${esc(m.name)} out: if it can't answer in time, your question goes to ${esc(bk.name)} through ${esc(bk.via)} instead. Each answer says which model wrote it.`:""} MEPLE keeps only a count of questions, not the questions or answers. During the pilot each visitor gets a few questions a day.`;
+}
 // ---- Piney the Elder: the floating pine tree on bill pages that opens Ask beside whatever you're reading.
 // He lives outside the page area, so he stays open while you move between tabs or follow a source link.
 const PINEY_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72" aria-hidden="true" focusable="false"><rect x="27.5" y="59" width="9" height="10" rx="2" fill="#7A5230"/><g stroke-linejoin="round" stroke-width="4"><path d="M32 31 L56 59 H8 Z" fill="#17513C" stroke="#17513C"/><path d="M32 17 L50 42 H14 Z" fill="#1F6249" stroke="#1F6249"/><path d="M32 5 L44 25 H20 Z" fill="#2A7558" stroke="#2A7558"/></g><path d="M19.5 48 Q32 43.5 44.5 48 Q45 57 38 62 Q32 66.5 26 62 Q19 57 19.5 48 Z" fill="#F6F3EC"/><path d="M24 51.5 Q28 55 32 51.8 Q36 55 40 51.5 Q37 48.6 32 50 Q27 48.6 24 51.5 Z" fill="#E4DED0"/><circle cx="25.5" cy="43" r="3.1" fill="#fff"/><circle cx="38.5" cy="43" r="3.1" fill="#fff"/><circle cx="26" cy="43.4" r="1.45" fill="#1A1A17"/><circle cx="38" cy="43.4" r="1.45" fill="#1A1A17"/><g fill="none" stroke="#D9A441" stroke-width="1.1"><circle cx="25.5" cy="43" r="4.5"/><circle cx="38.5" cy="43" r="4.5"/><path d="M30 42.4 Q32 41.2 34 42.4"/></g><g stroke="#F6F3EC" stroke-width="2.2" stroke-linecap="round"><path d="M21.5 37.4 L28.5 36"/><path d="M35.5 36 L42.5 37.4"/></g></svg>`;
@@ -2118,7 +2124,7 @@ function pineyEnsure(){
         <div><b>Piney the Elder</b> <span class="pilot">Pilot</span><div class="piney-sub" id="piney-sub"></div></div>
         <button type="button" class="piney-x" aria-label="Close" onclick="pineyClose()">×</button></div>
       <div class="ask-note">Piney's answers are written by AI from MEPLE's records and can be wrong. Each statement links to its source.
-        <details class="ask-about"><summary>How this works</summary><p>Piney the Elder is MEPLE's name for this assistant. His answers are written by Claude, an AI model made by Anthropic, from MEPLE's records for the bill you're viewing: the Legislature's record, written testimony, the testimony synthesis and any hearing transcripts. For a bill with many letters, Claude reads the ones that best match your question, taking from each position in turn. Your question is sent to Claude through AssemblyAI to be answered, so leave out personal details. MEPLE keeps only a count of questions, not the questions or answers. During the pilot each visitor gets a few questions a day.</p></details></div>
+        <details class="ask-about"><summary>How this works</summary><p id="ask-about-p">${askAboutText()}</p></details></div>
       <div class="ask-thread" id="ask-thread"></div>
       <div class="ask-form">
         <div class="ask-row">
@@ -2144,6 +2150,7 @@ async function pineySync(){
   const el = pineyEnsure(), ctx = /^#\/bill\/\d+/.test(location.hash) ? ASK_CTX : null;
   if(!me.on || !ctx){ el.hidden = true; pineyBubble(false); document.body.classList.remove("piney-open"); return; }
   el.hidden = false; document.body.classList.toggle("piney-open", pineyOpenNow);
+  const about = document.getElementById("ask-about-p"); if(about) about.innerHTML = askAboutText();
   if(pineyFor !== ctx.b.ld){          // a different bill: its own conversation
     pineyFor = ctx.b.ld;
     document.getElementById("piney-sub").textContent = `Ask about LD ${ctx.b.ld}`;
@@ -2205,7 +2212,7 @@ async function askSend(mode){
   if(box && mode==="ask") box.value = "";
   askBusy = true; document.querySelectorAll("#ask-panel .ask-form button, .ask-start").forEach(x=>x.disabled = true);
   askRender(); const t0 = Date.now(); let found = "";
-  const tick = setInterval(()=>{ const s = Math.round((Date.now()-t0)/1000); const w = document.querySelector(".ask-item:last-child .ask-wait-t"); if(w) w.textContent = `${found || "Claude is reading the records"}… ${s} s`; }, 1000);
+  const tick = setInterval(()=>{ const s = Math.round((Date.now()-t0)/1000); const w = document.querySelector(".ask-item:last-child .ask-wait-t"); if(w) w.textContent = `${found || `${askModel().name} is reading the records`}… ${s} s`; }, 1000);
   try {
     const r = await fetch("/api/ask", {method:"POST", headers:{"content-type":"application/json", "x-meple-key": askKey()||""},
                                        body: JSON.stringify({ld, question: q, mode, history})});
@@ -2218,8 +2225,8 @@ async function askSend(mode){
       while((nl = buf.indexOf("\n")) >= 0){
         const line = buf.slice(0, nl).trim(); buf = buf.slice(nl+1); if(!line) continue;
         const ev = JSON.parse(line);
-        if(ev.type==="context") found = `Claude is reading ${fmtN(ev.letters)} of ${fmtN(ev.of)} letters${ev.passages?` and ${fmtN(ev.passages)} hearing passages`:""}`;
-        if(ev.type==="answer"){ Object.assign(it, {a: ev.text, cut: ev.cut, secs: ev.secs, letters: ev.letters, of: ev.of, passages: ev.passages}); if(ASK_ME) ASK_ME.remaining = ev.remaining; }
+        if(ev.type==="context") found = `${askModel().name} is reading ${fmtN(ev.letters)} of ${fmtN(ev.of)} letters${ev.passages?` and ${fmtN(ev.passages)} hearing passages`:""}`;
+        if(ev.type==="answer"){ Object.assign(it, {a: ev.text, cut: ev.cut, secs: ev.secs, letters: ev.letters, of: ev.of, passages: ev.passages, model: ev.model}); if(ASK_ME) ASK_ME.remaining = ev.remaining; }
         if(ev.type==="error") it.error = ev.message;
       }
     }
