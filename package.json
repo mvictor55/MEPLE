@@ -1,0 +1,8 @@
+{
+  "name": "meple-office",
+  "private": true,
+  "description": "MEPLE for legislators. Netlify installs this for the server function in netlify/functions. The site itself needs no build.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

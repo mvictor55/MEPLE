@@ -1,0 +1,20 @@
+# MEPLE for legislators. The pages are in site/. Bill records are read from MEPLE itself, so there is one copy of the data.
+[build]
+  publish = "site"
+  command = ""
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# The record: every /data/ request is passed through to MEPLE.
+[[redirects]]
+  from = "/data/*"
+  to = "https://me-ple.netlify.app/data/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

@@ -1,0 +1,4 @@
+node_modules/
+dev/s/
+dev/serve.log
+__pycache__/
