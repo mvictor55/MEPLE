@@ -1,0 +1,27 @@
+from playwright.sync_api import sync_playwright
+U='http://127.0.0.1:8130/'
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']); cx=b.new_context(viewport={'width':1280,'height':900}); cx.grant_permissions(['clipboard-read','clipboard-write']); pg=cx.new_page(); errs=[]
+    pg.on('pageerror',lambda e:errs.append('PAGE '+str(e)[:300])); pg.on('response',lambda r:r.status>=400 and errs.append(f'{r.status} {r.url}')); pg.on('console',lambda m:m.type=='error' and errs.append(m.text[:200]))
+    sh=lambda n,f=False:(pg.wait_for_timeout(400),pg.screenshot(path=f'dev/s/{n}.png',full_page=f))
+    pg.goto(U); pg.wait_for_timeout(2500); pg.fill('#o-name','sayre'); pg.click('#o-names button'); pg.wait_for_timeout(800)
+    print('SUB:',pg.inner_text('.o-sub').replace('\n',' | ')); print('HEAD:',pg.inner_text('.d-offhead .d-acts').replace('\n',' | '))
+    print('side empty:',pg.inner_text('#o-list')[:80])
+    pg.click('#o-mine .o-bill:has-text("LD 1740") button'); pg.click('#o-mine .o-bill:has-text("LD 1942") button'); print('count:',pg.inner_text('#o-count'),'| side:',pg.inner_text('#o-list ol').replace('\n',' ')[:200])
+    bb=pg.eval_on_selector('#o-side','e=>{const r=e.getBoundingClientRect();return [Math.round(r.top),Math.round(r.left),Math.round(r.width)]}'); print('side box',bb)
+    pg.mouse.wheel(0,900); pg.wait_for_timeout(400); print('side top after scroll',pg.eval_on_selector('#o-side','e=>Math.round(e.getBoundingClientRect().top)')); sh('b1')
+    pg.evaluate('scrollTo(0,0)'); pg.click('.o-sub button:has-text("Energy")'); pg.wait_for_timeout(900); print('EUT:',pg.inner_text('#o-pane h2'),'||',pg.inner_text('#o-res > p')); print('seg:',pg.inner_text('.o-seg').replace('\n',' '),'| rows',len(pg.query_selector_all('#o-res .o-bill')),'| pressed',pg.inner_text('.o-seg button[aria-pressed=true]'))
+    pg.click('#o-res .o-bill >> nth=0 >> button'); print('count:',pg.inner_text('#o-count')); sh('b2')
+    pg.fill('#o-find','solar'); pg.wait_for_timeout(900); print('solar:',pg.inner_text('#o-res > p')[:160])
+    pg.click('.o-seg button:has-text("All")'); pg.wait_for_timeout(300); print('all rows',len(pg.query_selector_all('#o-res .o-bill')))
+    pg.click('.o-sub button:has-text("Criminal")'); pg.wait_for_timeout(700); print('CJPS:',pg.inner_text('#o-res > p')[:140],'| find box:',repr(pg.input_value('#o-find')))
+    pg.click('text=Change my committees'); pg.check('.o-coms label:has-text("Taxation") input'); pg.wait_for_timeout(400); print('SUB after add:',pg.inner_text('.o-sub').replace('\n',' | '))
+    pg.click('text=Change my committees'); pg.uncheck('.o-coms label:has-text("Criminal") input'); pg.wait_for_timeout(400); print('SUB after remove current:',pg.inner_text('.o-sub').replace('\n',' | '),'| pane:',pg.inner_text('#o-pane h2'))
+    pg.click('.o-sub button:has-text("Search all")'); pg.wait_for_timeout(400); pg.click('.d-chips button:has-text("Housing")'); pg.wait_for_timeout(1200); print('search:',pg.inner_text('#o-res > p')[:150])
+    pg.click('nav.tabs >> text=Brief me on a bill'); pg.wait_for_timeout(400); pg.click('#o-count'); pg.wait_for_timeout(1200); print('after Your list click: hash',pg.evaluate('location.hash'),'side visible top',pg.eval_on_selector('#o-side','e=>Math.round(e.getBoundingClientRect().top)'))
+    pg.reload(); pg.wait_for_timeout(2000); print('persist SUB:',pg.inner_text('.o-sub').replace('\n',' | '),'| list',pg.inner_text('#o-count'))
+    pg.click('#o-list .o-x >> nth=0'); print('after remove:',pg.inner_text('#o-count'))
+    pg.set_viewport_size({'width':390,'height':800}); pg.goto(U+'#/office'); pg.wait_for_timeout(1200); print('m overflow',pg.evaluate('document.documentElement.scrollWidth-innerWidth'),'| bar:',pg.inner_text('.o-bar').replace('\n',' ')); sh('bm1')
+    pg.click('.o-bar button'); pg.wait_for_timeout(1200); print('m side top',pg.eval_on_selector('#o-side','e=>Math.round(e.getBoundingClientRect().top)')); sh('bm2')
+    pg.click('text=Not you? Change'); pg.wait_for_timeout(300); pg.click("text=I'm new this session"); pg.wait_for_timeout(500); print('new SUB:',pg.inner_text('.o-sub').replace('\n',' | '))
+    print('errors',errs)
