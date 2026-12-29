@@ -1,19 +1,22 @@
 /* MEPLE for legislators. Runs on a copy of MEPLE's own page (index.html) and reads the 132nd Legislature's record from MEPLE.
    There is no sign-in yet: a legislator picks their name, and the list they make stays in their own browser.
+   Members and committee seats are the 133rd Legislature's (office/session.json, made by rosters133.py).
    Uses the page's helpers (D, esc, fmtN, pl, billMini, tabsNav, statusChip, askMd, askState...), which index.html defines after this file. */
 const OFFICE = (() => {
   const KEY = "meple-office-v1", DUE = "Thursday, January 7, 2027, at 4:00 p.m.";
   const CAL = "https://legislature.maine.gov/house/HouseActivities/HouseCalendarDetails/699";
   const REC = ld => `https://legislature.maine.gov/legis/bills/display_ps.asp?LD=${ld}&snum=132`;
-  // Seats that changed with the 2026 election. Everyone else is shown with the seat they held in 2025-26.
-  const NOW = {"h-sayre-daniel": {title:"Sen.", name:"Dan Sayre", seat:"Senate District 34. Senate chair of Energy, Utilities and Technology", coms:["EUT","CJPS"]}};
-  let s = {me:null, lists:{}, notes:{}, briefs:{}, coms:{}}, X = {ends:{}};
-  try { s = {...s, ...JSON.parse(localStorage.getItem(KEY)||"{}")}; } catch(e){}
+  const GOES_BY = {"h-sayre-daniel":"Dan Sayre"};
+  let s = {me:null, lists:{}, briefs:{}, coms:{}}, X = {ends:{}, members:[], mById:{}, coms:{}, comList:[]};
+  try { s = {...s, ...JSON.parse(localStorage.getItem(KEY)||"{}")}; delete s.notes; } catch(e){}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} };
-  const me = () => s.me && s.me!=="new" ? D.legById[s.me] : null;
+  const me = () => s.me && s.me!=="new" ? X.mById[s.me] : null;          // the member, as seated in the 133rd
+  const rec = () => { const M = me(); return M && M.old ? D.legById[M.old] : null; };   // their 2025-26 record, if they served then
   const list = () => s.lists[s.me||"new"] ||= [];
-  const title = L => (NOW[L.id]||{}).title || (L.chamber==="Senate" ? "Sen." : "Rep.");
-  const nm = L => (NOW[L.id]||{}).name || L.name;
+  const title = M => M.chamber==="Senate" ? "Sen." : "Rep.";
+  const nm = M => GOES_BY[M.id] || M.name;
+  const cname = c => (X.coms[c]||{}).name || comName(c);
+  const seat = M => (M.district ? `${M.chamber} District ${M.district}` : M.position || M.chamber) + (M.position && M.district ? `, ${M.position}` : "");
   const clean = b => b.title.replace(/ \((TITLE CHANGE|EMERGENCY)\)/g,"");
   const passed = b => b.status==="enacted";
   const byTest = (a,b) => (b.testimony_count||0)-(a.testimony_count||0) || a.ld-b.ld;
@@ -23,9 +26,9 @@ const OFFICE = (() => {
   /* ---- who are you ---- */
   function names(q){
     const w = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const l = !w.length ? [] : D.legislators.filter(L=>w.every(x=>L.name.toLowerCase().includes(x))).sort((a,b)=>a.name.split(" ").pop().localeCompare(b.name.split(" ").pop())).slice(0,8);
-    setIf("o-names", l.map(L=>`<button type="button" class="d-pk" onclick="OFFICE.be('${esc(L.id)}')"><b>${esc(L.name)}</b> ${esc(L.chamber)} District ${esc(L.district)} in 2025–26 · ${esc(L.party)}${L.town?`, ${esc(L.town)}`:""}</button>`).join("")
-      || (w.length ? `<p class="src" style="margin:8px 0 0">No member of the 132nd Legislature matches that. If you are new this session, use the button below.</p>` : ""));
+    const l = !w.length ? [] : X.members.filter(M=>w.every(x=>M.name.toLowerCase().includes(x))).sort((a,b)=>a.name.localeCompare(b.name)).slice(0,8);
+    setIf("o-names", l.map(M=>`<button type="button" class="d-pk" onclick="OFFICE.be('${esc(M.id)}')"><b>${esc(M.name)}</b> ${esc(seat(M))} · ${M.party==="T" ? esc(M.place) : `${esc(M.party)}${M.place?`, ${esc(M.place)}`:""}`}${M.old?"":" · new this session"}</button>`).join("")
+      || (w.length ? `<p class="src" style="margin:8px 0 0">No member of the 133rd Legislature matches that. You can still use the search and briefings with the button below.</p>` : ""));
   }
   function be(id){ s.me = id; save(); find = ""; com = ""; view = "mine"; show = "all"; location.hash==="#/office" ? render() : (location.hash = "#/office"); window.scrollTo(0,0); }
   function pickView(){
@@ -34,17 +37,18 @@ const OFFICE = (() => {
       <p class="d-lead">For Maine legislators getting ready for the 2027 session. See which of your bills you could bring back and how each one ended, check whether an idea has been tried, and get a briefing on any bill from 2025–26. Bill requests are due ${DUE}</p>
       <label class="d-f">Find your name<input id="o-name" type="search" autocomplete="off" placeholder="Start typing your name" oninput="OFFICE.names(this.value)"></label>
       <div id="o-names" class="d-picks" aria-live="polite"></div>
-      <p style="margin-top:18px"><button class="btn ghost" type="button" onclick="OFFICE.be('new')">I'm new this session</button></p>
-      <p class="src">The names are the members of the 132nd Legislature (2025–26). There is no sign-in yet. Everything here comes from the public record, and the list you make is saved only in this browser.</p></div></div>`;
+      <p style="margin-top:18px"><button class="btn ghost" type="button" onclick="OFFICE.be('new')">Continue without a name</button></p>
+      <p class="src">The names and committee seats are the 133rd Legislature's, from the Legislature's website on December 29, 2026. There is no sign-in yet. Everything here comes from the public record, and the list you make is saved only in this browser.</p></div></div>`;
   }
 
   /* ---- the office ---- */
   function office(params){
     if(!s.me || (s.me!=="new" && !me())) return pickView();
-    const L = me(), tab = params.get("tab")==="brief" ? "brief" : "overview";
+    const M = me(), tab = params.get("tab")==="brief" ? "brief" : "overview";
     setTitle(tab==="brief" ? "Brief me on a bill" : "Before you file");
-    const seat = L ? ((NOW[L.id]||{}).seat || `${L.chamber} District ${L.district} in 2025–26`) : "New this session";
-    return `<div class="wrap d-office" style="padding-bottom:56px"><div class="d-offhead"><div><h1>${L ? `${esc(title(L))} ${esc(nm(L))}'s office` : "Your office"}</h1><div class="src" style="margin:0">${esc(seat)}. Your list and notes are saved in this browser only.</div></div><div class="d-acts"><a class="btn primary sm" id="o-count" href="#/office" onclick="OFFICE.showList()">${countLabel()}</a><button class="btn ghost sm" type="button" onclick="OFFICE.be(null)">Not you? Change</button></div></div>
+    const chairs = M ? M.coms.filter(c=>/chair/i.test(c.role)).map(c=>`${c.role} of ${cname(c.code)}`) : [];
+    const line = M ? [seat(M), ...chairs].join(". ") : "No name chosen";
+    return `<div class="wrap d-office" style="padding-bottom:56px"><div class="d-offhead"><div><h1>${M ? `${esc(title(M))} ${esc(nm(M))}'s office` : "Your office"}</h1><div class="src" style="margin:0">${esc(line)}. Your list is saved in this browser only.</div></div><div class="d-acts"><a class="btn primary sm" id="o-count" href="#/office" onclick="OFFICE.showList()">${countLabel()}</a><button class="btn ghost sm" type="button" onclick="OFFICE.be(null)">Not you? Change</button></div></div>
       ${tabsNav("/office", [["overview","Before you file"],["brief","Brief me on a bill"]], tab)}
       ${tab==="brief" ? brief(params) : file()}</div>`;
   }
@@ -63,7 +67,7 @@ const OFFICE = (() => {
       <div class="o-links"><a href="#/office?tab=brief&ld=${b.ld}">Brief me on it</a> · ${out(REC(b.ld), "Official record")}</div></div>`;
   }
   function mine(){
-    const L = me(); if(!L) return `<p style="font-size:15.5px">You have no bills from 2025–26. Use the search below to see what has been tried on your ideas, and add any bill to your list.</p>`;
+    const L = rec(); if(!L) return `<p style="font-size:15.5px">${me() ? "You are new this session, so there are no bills of yours from 2025–26." : "Pick your name to see your own bills from 2025–26."} Use your committee tabs or the search to see what has been tried, and add any bill to your list.</p>`;
     const l = D.index.filter(b=>b.sponsor_id===L.id), lost = l.filter(b=>!passed(b)).sort(byTest);
     const co = D.index.filter(b=>(b.cosponsor_ids||[]).includes(L.id) && !passed(b)).sort(byTest);
     return (!l.length ? `<p style="font-size:15.5px">The record shows no bills with you as lead sponsor in 2025–26.</p>`
@@ -71,18 +75,17 @@ const OFFICE = (() => {
       + (co.length ? `<details class="o-co"><summary>${pl(co.length,"bill")} you cosponsored that didn't pass</summary>${co.map(row).join("")}</details>` : "");
   }
   function listText(){
-    const L = me(), l = list().map(ld=>D.idxByLd[ld]).filter(Boolean), n = (s.notes[s.me]||"").trim();
+    const L = me(), l = list().map(ld=>D.idxByLd[ld]).filter(Boolean);
     return `Bills to bring back in 2027${L?`\n${title(L)} ${nm(L)}`:""}\nFrom the 132nd Legislature (2025-26)\n\n`
       + l.map(b=>`LD ${b.ld}, ${clean(b)}\nHow it ended: ${(X.ends[b.ld]||{}).e || "Passed."}\nRecord: ${REC(b.ld)}`).join("\n\n")
-      + (n ? `\n\nNotes:\n${n}` : "") + `\n\nBill requests are due ${DUE}\nFrom MEPLE's record of the Maine Legislature. Nothing was filed with the Revisor's Office.`;
+      + `\n\nBill requests are due ${DUE}\nFrom MEPLE's record of the Maine Legislature. Nothing was filed with the Revisor's Office.`;
   }
   const countLabel = () => `Your list for 2027 · ${list().length}`;
   function listPanel(){
     const l = list().map(ld=>D.idxByLd[ld]).filter(Boolean);
     if(!l.length) return `<p class="src" style="margin:0">Nothing here yet. Press <b>Bring back</b> beside any bill and it lands on this list.</p>`;
     return `<ol class="o-list">${l.map(b=>`<li><a href="#/office?tab=brief&ld=${b.ld}" title="${esc(b.title)}"><b>LD ${b.ld}</b> <span class="clamp2">${esc(clean(b))}</span></a><button type="button" class="o-x" aria-label="Remove LD ${b.ld} from your list" title="Remove" onclick="OFFICE.back(${b.ld})">×</button></li>`).join("")}</ol>
-      <label class="d-f">Notes to yourself<textarea id="o-notes" rows="3" oninput="OFFICE.note(this.value)" placeholder="What to change this time, who to ask to cosponsor">${esc(s.notes[s.me]||"")}</textarea></label>
-      <div class="d-acts" style="margin-top:12px"><button class="btn primary sm" type="button" onclick="OFFICE.copy(this)">Copy the list</button><a class="btn ghost sm" href="mailto:" onclick="this.href=OFFICE.mailto()">Email it to myself</a></div>
+      <div class="d-acts" style="margin-top:4px"><button class="btn primary sm" type="button" onclick="OFFICE.copy(this)">Copy the list</button><a class="btn ghost sm" href="mailto:" onclick="this.href=OFFICE.mailto()">Email it to myself</a></div>
       <p class="src">Each bill goes out with how it ended and a link to its official record. Nothing is filed with the Revisor's Office from here.</p>`;
   }
   function back(ld){ const l = list(), i = l.indexOf(ld); if(i<0) l.push(ld); else l.splice(i,1); save();
@@ -90,25 +93,27 @@ const OFFICE = (() => {
     setIf("o-list", listPanel()); setIf("o-count", countLabel()); setIf("o-barn", pl(l.length, "bill"));
     const side = document.getElementById("o-side"); if(side && i<0){ side.classList.remove("o-flash"); void side.offsetWidth; side.classList.add("o-flash"); } }
   function showList(){ setTimeout(()=>{ const e = document.getElementById("o-side"); if(e){ e.scrollIntoView({behavior:"smooth", block:"start"}); e.classList.remove("o-flash"); void e.offsetWidth; e.classList.add("o-flash"); } }, 350); }
-  function note(v){ s.notes[s.me] = v; save(); }
   async function copy(btn){ try { await navigator.clipboard.writeText(listText()); btn.textContent = "Copied"; } catch(e){ btn.textContent = "Couldn't copy. Use the email button."; } setTimeout(()=>{ btn.textContent = "Copy the list"; }, 2500); }
   const mailto = () => `mailto:?subject=${encodeURIComponent("Bills to bring back in 2027")}&body=${encodeURIComponent(listText())}`;
 
   let find = "", com = "", shown = 15, HAY = null, turn = 0, view = "mine", show = "all";
+  const scope = () => view!=="mine" && view!=="search" ? ((X.coms[view]||{}).from || []) : com ? [com] : null;   // 2025-26 committees whose bills are in play
+  const scopeName = () => scope().map(comName).join(" and ");
   const hay = () => HAY ||= fetch("office/summaries.json").then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(S=>Object.fromEntries(D.index.map(b=>[b.ld, (b.title+" "+(S[b.ld]||"")).toLowerCase()])));
   async function results(){
     const my = ++turn, w = find.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    if(!w.length && !com){ setIf("o-res", `<p class="src">Type a few words, or pick a committee, to see every bill on it from 2025–26 and how each one ended.</p>`); return; }
+    const sc = scope();
+    if(!w.length && !sc){ setIf("o-res", `<p class="src">Type a few words, or pick a committee, to see every bill on it from 2025–26 and how each one ended.</p>`); return; }
     let H; try { H = w.length ? await hay() : {}; } catch(e){ setIf("o-res", `<p>Couldn't load the bill summaries. Check your connection and try again.</p>`); HAY = null; return; }
     if(my!==turn) return;
-    const l = D.index.filter(b=>(!com || b.committee_code===com) && w.every(x=>H[b.ld].includes(x))).sort(byTest), n = l.filter(passed).length;
-    const what = w.length ? `mention${l.length===1?"s":""} "${esc(find.trim())}"` : `went to ${esc(comName(com))}`;
-    if(!l.length){ setIf("o-res", `<p class="src">No bill${com?` in ${esc(comName(com))}`:""} has all of those words in its title or summary. Try fewer words, or the official term.</p>`); return; }
+    const l = D.index.filter(b=>(!sc || sc.includes(b.committee_code)) && w.every(x=>H[b.ld].includes(x))).sort(byTest), n = l.filter(passed).length;
+    const what = w.length ? `mention${l.length===1?"s":""} "${esc(find.trim())}"` : `went to ${esc(scopeName())}`;
+    if(!l.length){ setIf("o-res", `<p class="src">No bill${sc?` in ${esc(scopeName())}`:""} has all of those words in its title or summary. Try fewer words, or the official term.</p>`); return; }
     const by = {}; l.filter(b=>!passed(b)).forEach(b=>{ const k = how(b); by[k] = (by[k]||0)+1; });
     const rest = Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${v} ${v===1 ? k.replace(/^were /,"was ") : k}`).join(", ");
     const seg = [["all","All",l.length],["lost","Didn't pass",l.length-n],["passed","Passed",n]].map(([k,t,c])=>`<button type="button" aria-pressed="${show===k}" onclick="OFFICE.show('${k}')">${t} <span>${fmtN(c)}</span></button>`).join("");
     const pick = show==="lost" ? l.filter(b=>!passed(b)) : show==="passed" ? l.filter(passed) : l;
-    setIf("o-res", `<p style="font-size:16px;margin:14px 0 10px"><b>${pl(l.length,"bill")}</b> ${w.length&&com?`in ${esc(comName(com))} `:""}${what}. <b>${n}</b> passed${rest?`; ${rest}`:""}. People sent <b>${fmtN(l.reduce((t,b)=>t+(b.testimony_count||0),0))}</b> pieces of testimony.</p>
+    setIf("o-res", `<p style="font-size:16px;margin:14px 0 10px"><b>${pl(l.length,"bill")}</b> ${w.length&&sc?`in ${esc(scopeName())} `:""}${what}. <b>${n}</b> passed${rest?`; ${rest}`:""}. People sent <b>${fmtN(l.reduce((t,b)=>t+(b.testimony_count||0),0))}</b> pieces of testimony.</p>
       <div class="o-seg" role="group" aria-label="Which bills to show">${seg}</div>
       ${pick.slice(0,shown).map(row).join("") || `<p class="src">None.</p>`}${pick.length>shown ? `<div style="margin-top:12px"><button class="btn ghost block" type="button" onclick="OFFICE.more()">Show 15 more <span style="font-weight:400;color:var(--ink-3)">· ${fmtN(pick.length-shown)} remaining</span></button></div>` : ""}`);
   }
@@ -116,26 +121,25 @@ const OFFICE = (() => {
   function setFind(q, fill){ find = q; shown = 15; if(fill){ const f = document.getElementById("o-find"); if(f) f.value = q; }
     document.querySelectorAll(".d-chips button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.q===q));
     clearTimeout(wait); wait = setTimeout(results, fill ? 0 : 180); }
-  // Committees: the ones a member picks, else their current seats where we know them, else the ones they sat on in 2025-26.
-  const myComs = () => { const L = me(), own = s.coms[s.me||"new"];
-    return (own || (L ? ((NOW[L.id]||{}).coms || (L.committees||[]).map(c=>c.code)) : [])).filter(c=>D.comByCode[c]); };
+  // Committees: the member's seats in the 133rd, unless they have changed the list themselves.
+  const myComs = () => { const M = me(), own = s.coms[s.me||"new"]; return (own || (M ? M.coms.map(c=>c.code) : [])).filter(c=>X.coms[c]); };
   function setCom(code, on){ const l = myComs().filter(c=>c!==code); if(on) l.push(code); s.coms[s.me||"new"] = l; save(); if(view===code && !on) view = "mine"; paneAll(); }
-  function setView(v){ view = v; find = ""; shown = 15; com = v==="mine" || v==="search" ? "" : v; show = com ? "lost" : "all"; paneAll(); }
+  function setView(v){ view = v; find = ""; shown = 15; com = ""; show = v==="mine" || v==="search" ? "all" : "lost"; paneAll(); }
   function subNav(){
-    const L = me(), lost = L ? D.index.filter(b=>b.sponsor_id===L.id && !passed(b)).length : 0;
+    const L = rec(), lost = L ? D.index.filter(b=>b.sponsor_id===L.id && !passed(b)).length : 0, n = c => D.index.filter(b=>X.coms[c].from.includes(b.committee_code)).length;
     const tab = (k, t, n) => `<button type="button" role="tab" aria-selected="${view===k}" onclick="OFFICE.view('${k}')">${esc(t)}${n!=null?` <span>${fmtN(n)}</span>`:""}</button>`;
-    return `<div class="o-sub" role="tablist" aria-label="Which bills">${tab("mine","My bills", L ? lost : null)}${myComs().map(c=>tab(c, comName(c), D.index.filter(b=>b.committee_code===c).length)).join("")}${tab("search","Search all bills")}</div>
-      <details class="o-pickcom"><summary>Change my committees</summary><p class="src" style="margin:8px 0">Tick the committees you sit on in 2027. Each gets a tab with the bills it handled in 2025–26.</p><div class="o-coms">${[...D.committees].sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<label><input type="checkbox" ${myComs().includes(c.code)?"checked":""} onchange="OFFICE.setCom('${esc(c.code)}', this.checked)"> ${esc(c.name)}</label>`).join("")}</div></details>`;
+    return `<div class="o-sub" role="tablist" aria-label="Which bills">${tab("mine","My bills", L ? lost : null)}${myComs().map(c=>tab(c, cname(c), n(c))).join("")}${tab("search","Search all bills")}</div>
+      <details class="o-pickcom"><summary>Change my committees</summary><p class="src" style="margin:8px 0">These start as your joint standing committee seats for 2027. Each one gets a tab with the bills on its subjects from 2025–26.</p><div class="o-coms">${X.comList.map(c=>`<label><input type="checkbox" ${myComs().includes(c.code)?"checked":""} onchange="OFFICE.setCom('${esc(c.code)}', this.checked)"> ${esc(c.name)}</label>`).join("")}</div></details>`;
   }
   function pane(){
     if(view==="mine") return `<div class="panel"><h2>Your bills from last session</h2><div id="o-mine">${mine()}</div></div>`;
     const c = view==="search" ? "" : view; setTimeout(results, 0);
-    return `<div class="panel"><h2>${c ? `${esc(comName(c))}: bills from last session` : "Has this been tried?"}</h2>
+    return `<div class="panel"><h2>${c ? `${esc(cname(c))}: bills from last session` : "Has this been tried?"}</h2>${c && X.coms[c].note ? `<p class="o-note">${esc(X.coms[c].note)}</p>` : ""}
       <div class="d-find o-find"><input id="o-find" type="search" aria-label="Words to look for in bill titles and summaries" placeholder="${c ? "Narrow by words, such as solar or broadband" : "Words from the idea, such as heat pumps or school lunch"}" value="${esc(find)}" oninput="OFFICE.find(this.value)">
         ${c ? "" : `<select aria-label="Committee" onchange="OFFICE.com(this.value)"><option value="">All committees</option>${[...D.committees].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<option value="${esc(x.code)}"${x.code===com?" selected":""}>${esc(x.name)}</option>`).join("")}</select>`}</div>
       ${c ? "" : `<div class="d-chips">${["property tax","child care","housing","PFAS","broadband","net energy billing"].map(q=>`<button type="button" data-q="${q}" aria-pressed="${q===find}" onclick="OFFICE.find('${q}',1)">${q[0].toUpperCase()+q.slice(1)}</button>`).join("")}</div>`}
       <div id="o-res" aria-live="polite"></div>
-      <div class="src">${c ? `Every bill referred to this committee in the 132nd Legislature, most testimony first. Words` : `Looks through all ${fmtN(D.index.length)} bills of the 132nd Legislature. Words`} are matched against each bill's title and official summary, so a bill that describes the idea another way won't show.</div></div>`;
+      <div class="src">${c ? `Every bill referred to ${esc(X.coms[c].from.map(comName).join(" and "))} in the 132nd Legislature, most testimony first. Words` : `Looks through all ${fmtN(D.index.length)} bills of the 132nd Legislature. Words`} are matched against each bill's title and official summary, so a bill that describes the idea another way won't show.</div></div>`;
   }
   function paneAll(){ setIf("o-subnav", subNav()); setIf("o-pane", pane()); }
   function file(){
@@ -207,7 +211,7 @@ const OFFICE = (() => {
     const history = [{q:"Brief me on this bill", a:g.text}, ...g.qa.filter(y=>y!==x && y.a).map(y=>({q:y.q, a:y.a}))].slice(-3);
     await run(ld, g, async () => { try { const a = await piney(ld, "ask", q, history, ev=>{ g.found = `Piney is reading ${fmtN(ev.letters)} of ${fmtN(ev.of)} letters`; }); x.a = a.text; x.quotes = a.quotes; } catch(err){ x.err = err.message || "Couldn't answer just now."; } });
   }
-  const hits = q => { q = q.trim().toLowerCase(); const n = (q.match(/^(?:ld\s*)?(\d+)$/)||[])[1], L = me();
+  const hits = q => { q = q.trim().toLowerCase(); const n = (q.match(/^(?:ld\s*)?(\d+)$/)||[])[1], L = rec();
     const first = (L ? D.index.filter(b=>b.sponsor_id===L.id && !passed(b)) : []).sort(byTest).slice(0,6);
     return (!q ? (first.length ? first : (D.meta.featured||[]).map(l=>D.idxByLd[l]).filter(Boolean))
       : n ? D.index.filter(b=>String(b.ld).startsWith(n)).sort((a,b)=>a.ld-b.ld)
@@ -259,8 +263,10 @@ const OFFICE = (() => {
   }
   async function load(){
     try { X.ends = await fetch("office/ends.json").then(r=>r.json()); } catch(e){ X.ends = {}; }
+    try { const S = await fetch("office/session.json").then(r=>r.json()); X.members = S.members; X.comList = S.committees;
+      X.mById = Object.fromEntries(S.members.map(M=>[M.id, M])); X.coms = Object.fromEntries(S.committees.map(c=>[c.code, c])); } catch(e){}
     if(!/^#\/./.test(location.hash)) location.hash = "#/office";
   }
-  return {load, chrome, routes:{office}, names, be, back, note, copy, mailto, find:setFind, com:c=>{ com = c; shown = 15; results(); }, more:()=>{ shown += 15; results(); }, show:k=>{ show = k; shown = 15; results(); }, view:setView, setCom, showList,
+  return {load, chrome, routes:{office}, names, be, back, copy, mailto, find:setFind, com:c=>{ com = c; shown = 15; results(); }, more:()=>{ shown += 15; results(); }, show:k=>{ show = k; shown = 15; results(); }, view:setView, setCom, showList,
           pick:q=>setIf("o-picks", picks(q)), write, fu:more};
 })();

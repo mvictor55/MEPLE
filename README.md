@@ -5,7 +5,9 @@ An early test site for Maine legislators, built on [MEPLE](https://me-ple.netlif
 - **Before you file**: a legislator's own bills that didn't pass, how each one ended, a list to bring back, and a search of all 2,245 bills.
 - **Brief me on a bill**: the bill's record, then a short AI briefing from Piney with a source on each statement.
 
-There is no sign-in. A legislator picks their name; their list and notes stay in their own browser.
+There is no sign-in. A legislator picks their name; their list stays in their own browser.
+
+Members and joint standing committee seats are the 133rd Legislature's, read from legislature.maine.gov on December 29, 2026 (`rosters133.py`, pages saved in `raw133/`). Each returning member is matched to their 2025–26 record. Three committees are new in 2027 (Governance and Elections, Housing and Community Planning, Veterans and Business Affairs); their tabs show the bills of the 2025–26 committees whose subjects they took over, with a note saying so.
 
 ## How it is put together
 

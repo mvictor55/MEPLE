@@ -54,6 +54,9 @@ for b in idx:
     ends[b['ld']]={'e':ending(b,d),'c':', '.join(f"{r['signer_count']} {low(r['recommendation'])} ({r['label'].replace(' report','').lower() if 'ority' in r['label'] else r['label']})" for r in reps) if len(reps)>1 else '','v':[v[:6] for v in sorted(rc.values())]}
     assert ends[b['ld']]['e'],b
 put('office/ends.json',ends); put('office/summaries.json',summ)
+# Members and joint standing committee seats of the 133rd Legislature (rosters133.py reads the pages saved in raw133/)
+import sys; sys.path.insert(0,H); import rosters133 as R
+put('office/session.json',{'fetched':'2026-12-29','members':R.out,'committees':R.coms})
 
 s=open(M+'/site/index.html',encoding='utf-8').read()
 def rep(a,b,n=1):
