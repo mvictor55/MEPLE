@@ -765,9 +765,94 @@
     .tx-tab .d-long,.tx-tab .k-long{display:none}
     .tx-tab .d-short,.tx-tab .k-short{display:inline}
   }
+  /* ---- issues (topic > issue > part > proposal), after MAPLE 3.0 ---- */
+  .trail{font-size:13.5px;color:var(--ink-3);margin-bottom:12px;line-height:1.6}
+  .trail a{padding:4px 0}
+  .from{display:inline-flex;align-items:center;font-family:var(--sans);font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;line-height:1.5;white-space:nowrap;letter-spacing:0;text-transform:none;vertical-align:middle}
+  .from.rec{background:var(--pine-soft);color:var(--pine)}
+  .from.us{background:#fff;color:var(--ink-2);border:1px solid var(--hairline-2)}
+  .iss-topics{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+  .iss-topics a{border:1px solid var(--hairline-2);background:#fff;border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+  .iss-topics a:hover{background:var(--pine-soft);color:var(--pine);text-decoration:none}
+  .iss-topic{padding-top:26px;scroll-margin-top:66px}
+  .iss-topic > h2{font-family:var(--serif);font-size:21px;margin-bottom:10px;letter-spacing:-.01em}
+  .iss-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  a.iss-card{background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);padding:15px 17px;color:inherit;display:flex;flex-direction:column;gap:3px}
+  a.iss-card:hover{box-shadow:var(--shadow);border-color:var(--hairline-2);text-decoration:none}
+  .iss-card h3{font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.3;color:var(--pine)}
+  .iss-card p{font-size:13.5px;color:var(--ink-2);line-height:1.45}
+  .iss-card .n{font-size:13px;color:var(--ink-3);margin-top:auto;padding-top:5px}
+  .iss-head{padding:26px 0 18px}
+  .iss-head h1{font-family:var(--serif);font-size:32px;line-height:1.2;letter-spacing:-.01em}
+  .iss-head .lede{font-size:16.5px;color:var(--ink-2);margin-top:8px;max-width:680px}
+  .iss-over{font-size:14px;color:var(--ink-2);background:var(--amber-soft);border-radius:8px;padding:9px 14px;margin-top:14px;max-width:760px}
+  .panel h2.plain{font-family:var(--serif);font-size:19px;text-transform:none;letter-spacing:-.005em;color:var(--ink);margin-bottom:4px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+  .panel h2.plain + p{font-size:14px;color:var(--ink-2);margin-bottom:8px}
+  .part-list{list-style:none;columns:2;column-gap:36px}
+  .part-list li{break-inside:avoid;border-top:1px solid var(--hairline)}
+  .part-list a{display:flex;justify-content:space-between;gap:14px;padding:10px 4px;align-items:baseline;font-size:15px;font-weight:600}
+  .part-list a:hover{background:var(--pine-soft);text-decoration:none}
+  .part-list .n{font-weight:400;font-size:13px;color:var(--ink-3);white-space:nowrap}
+  .iss-cols{display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;align-items:start}
+  .part-menu{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow:auto;padding:14px 10px}
+  .part-menu h2{padding:0 8px}
+  .part-menu a{display:flex;justify-content:space-between;gap:10px;padding:7px 8px;font-size:14px;border-radius:6px;color:var(--ink-2);line-height:1.35}
+  .part-menu a:hover{background:var(--pine-soft);text-decoration:none}
+  .part-menu a.on{background:var(--pine-soft);color:var(--pine);font-weight:700}
+  .part-menu .n{color:var(--ink-3);font-size:12.5px;font-weight:400}
+  .part-pick{display:none}
+  .stand-bar{display:flex;gap:2px;height:14px;margin:2px 0 10px}
+  .stand-bar span{min-width:3px}
+  .stand-bar span:first-child{border-radius:4px 0 0 4px} .stand-bar span:last-child{border-radius:0 4px 4px 0} .stand-bar span:only-child{border-radius:4px}
+  .stand-keys{display:flex;flex-wrap:wrap;gap:7px}
+  .stand-keys button,.stand-keys .k{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--hairline-2);background:#fff;border-radius:8px;padding:8px 11px;font-size:13.5px;color:var(--ink-2);min-height:38px}
+  .stand-keys button:hover{background:var(--pine-soft)}
+  .stand-keys button[aria-pressed=true]{border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine);color:var(--ink)}
+  .stand-keys b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .sw{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
+  .prop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:15px 2px;border-top:1px solid var(--hairline)}
+  .prop h3{font-family:var(--serif);font-size:16.5px;font-weight:600;line-height:1.35}
+  .prop p{font-size:13.5px;color:var(--ink-2);line-height:1.5;margin-top:2px}
+  .prop p.us{color:var(--ink-3)}
+  .prop .side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:13px;color:var(--ink-3);text-align:right}
+  .stand{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+  .iss-note{font-size:13.5px;color:var(--ink-2);line-height:1.55;padding:4px 2px 40px;max-width:760px}
+  .iss-note details{margin-top:8px} .iss-note summary{cursor:pointer;font-weight:600;color:var(--pine-mid);padding:6px 0}
+  .iss-note p{margin:0 0 8px}
+  .place dt{font-size:13px;font-weight:700;color:var(--ink);margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+  .place dt:first-child{margin-top:0}
+  .place dd{font-size:14px;color:var(--ink-2);margin-top:3px;line-height:1.5}
+  .place form{margin-top:8px;display:grid;gap:8px}
+  .place [hidden]{display:none}
+  .place textarea{width:100%;border:1px solid var(--hairline-2);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;min-height:70px}
+  .linkbtn{background:none;border:none;color:var(--pine-mid);font-weight:600;font-size:13px;padding:6px 0;text-align:left}
+  .home-iss{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 30px}
+  .home-iss h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin-bottom:4px}
+  .home-iss a{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--hairline);font-weight:600;font-size:15px}
+  .home-iss a .n{font-weight:400;font-size:13px;color:var(--ink-3)}
+  .iss-find{display:flex;gap:8px;margin-top:18px;max-width:640px} .iss-find input{flex:1;min-width:0;border:1px solid var(--hairline-2);border-radius:8px;padding:11px 14px;font-size:16px;background:#fff}
+  details.panel > summary{cursor:pointer;list-style-position:outside;margin-left:16px} details.panel > summary h2{display:inline-flex!important;margin:0} details.panel[open] > summary{margin-bottom:6px}
+  details.panel > p{font-size:14px;color:var(--ink-2);margin-bottom:8px}
+  @media(max-width:900px){
+    .iss-topics{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none} .iss-topics a{white-space:nowrap}
+    .iss-grid,.home-iss{grid-template-columns:1fr}
+    .iss-grid{gap:8px}
+    .iss-cols{grid-template-columns:1fr;gap:0}
+    .part-menu{display:none}
+    .part-pick{display:block;margin-bottom:14px}
+    .part-pick select{width:100%;border:1px solid var(--hairline-2);border-radius:8px;padding:11px 12px;font-size:15px;background:#fff;color:var(--ink)}
+    .part-list{columns:1}
+    .part-list a{padding:12px 2px}
+    .iss-head h1{font-size:27px}
+    .prop{grid-template-columns:minmax(0,1fr)}
+    .prop .side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:4px;text-align:left}
+    .home-iss a{padding:11px 0}
+  }
+  @media(min-width:901px) and (max-width:1000px){ nav.main{gap:0} nav.main a{padding:8px 6px;font-size:13.5px} .site-inner{gap:12px} }
 </style>
 </head>
 <body>
+<form name="wrong-place" netlify netlify-honeypot="bot-field" hidden><input name="ld"><input name="place"><textarea name="note"></textarea><input name="bot-field"></form>
 <form name="transcript-correction" netlify netlify-honeypot="bot-field" hidden>
   <input name="ld"><input name="meeting"><input name="time"><input name="speaker"><input name="line"><input name="page">
   <input name="kind"><textarea name="correction"></textarea><input name="email"><input name="bot-field">
@@ -789,6 +874,7 @@
       </span>
     </a>
     <nav class="main" id="nav">
+      <a href="#/issues" data-nav="issues">Issues</a>
       <a href="#/bills" data-nav="bills">Bills</a>
       <a href="#/testimony" data-nav="testimony">Testimony</a>
       <a href="#/legislators" data-nav="legislators">Legislators</a>
@@ -813,6 +899,7 @@
       </div>
       <div>
         <h4>Explore</h4>
+        <a href="#/issues">Browse by issue</a>
         <a href="#/bills">Browse bills</a>
         <a href="#/testimony">Testimony archive</a>
         <a href="#/legislators">Find your legislators</a>
@@ -864,6 +951,8 @@ async function loadCore(){
   D.legById = Object.fromEntries(legislators.map(l=>[l.id,l]));
   D.comByCode = Object.fromEntries(committees.map(c=>[c.code,c]));
   D.idxByLd = Object.fromEntries(index.map(b=>[b.ld,b]));
+  D.iss = issuesInit(await loadOptional("issues.json"));   // null until pipeline.issues has run: the issue pages and links are left out
+  if(!D.iss) document.querySelectorAll('a[href="#/issues"]').forEach(a=>a.remove());
 }
 async function loadBill(ld){
   if(!D.bills[ld]) D.bills[ld] = await getJSON(`bills/LD${ld}.json`);
@@ -1378,8 +1467,8 @@ function viewHome(){
       <h1>The people's voice, <em>on the record</em> in Augusta.</h1>
       <p class="lede">Read and search what Mainers have already told the Legislature: every written testimony on the public record for the ${esc(D.meta.legislature)}, bill by bill, in one place, free.</p>
       <p class="lede" style="font-size:15px;margin-top:10px">Submitting testimony through MEPLE is planned for the 133rd Legislature. Until then, <a href="${LEG_TESTIFY}" target="_blank" rel="noopener" style="color:#F3C98B;text-decoration:underline">testify on the Legislature's own site ↗</a>.</p>
-      <form class="searchbar" onsubmit="event.preventDefault(); location.hash='#/bills?q='+encodeURIComponent(this.q.value)">
-        <input name="q" type="search" placeholder="${matchMedia('(max-width:600px)').matches?"Search bills or an LD number":"Search bills — try &quot;data center&quot;, &quot;privacy&quot;, or an LD number…"}" aria-label="Search bills">
+      <form class="searchbar" onsubmit="event.preventDefault(); location.hash=(D.iss?'#/issues?q=':'#/bills?q=')+encodeURIComponent(this.q.value)">
+        <input name="q" type="search" placeholder="${matchMedia('(max-width:600px)').matches?"Rent, lobster, an LD number":"Search: rent, lobster, privacy, or an LD number"}" aria-label="Search bills">
         <button type="submit">Search</button>
       </form>
       <div class="hint">${top.length?`Most testimony: ${top.map(b=>`<a href="#/bill/${b.ld}">LD ${b.ld}</a>`).join(" · ")}`:""}</div>
@@ -1392,6 +1481,11 @@ function viewHome(){
       <div class="stat"><div class="n">${fmtN(c.legislators||D.legislators.length)}</div><div class="l" title="House: ${esc(houseLine(c))} · Senate: ${fmtN(c.senate||35)} members">Legislators · ${fmtN((c.house||151)-(c.house_tribal||0))} House, ${fmtN(c.senate||35)} Senate</div></div>
       <div class="stat"><div class="n">${fmtN(c.committees||D.committees.length)}</div><div class="l">Joint standing committees</div></div>
     </div>
+
+    ${D.iss?`<section class="block">
+      <div class="sec-head"><h2>Start with an issue</h2><a class="more" href="#/issues">What each one covers →</a></div>
+      <div class="home-iss">${D.iss.topics.map(t=>`<div><h3>${esc(t.name)}</h3>${D.iss.list.filter(i=>i.topic===t.id).map(i=>`<a href="${issHref(i.id)}"><span>${esc(i.name)}</span><span class="n">${fmtN(D.iss.in(i.id).length)}</span></a>`).join("")}</div>`).join("")}</div>
+    </section>`:""}
 
     <section class="block">
       <div class="sec-head">
@@ -1412,7 +1506,7 @@ function viewHome(){
     <div class="how">
       <h2>How it works</h2>
       <div class="grid-3">
-        <div class="step"><div class="num">1</div><h3>Find your bill</h3><p>Search by keyword, LD number, committee, or sponsor. Every bill carries the official summary alongside the bill text and its history.</p></div>
+        <div class="step"><div class="num">1</div><h3>Find your issue</h3><p>Pick an issue and a part of it, or search by keyword or LD number. Every bill carries the official summary alongside the bill text and its history.</p></div>
         <div class="step"><div class="num">2</div><h3>Read what people said</h3><p>Every written testimony the Legislature has posted for the bill, searchable by name, organization, or town, with the official PDF one click away.</p></div>
         <div class="step"><div class="num">3</div><h3>Testify with the Legislature</h3><p>MEPLE doesn't submit testimony yet; that's planned for the 133rd Legislature. Today, submit written testimony through the <a href="${LEG_TESTIFY}" target="_blank" rel="noopener">Legislature's online form ↗</a>, which sends it to the committee.</p></div>
       </div>
@@ -1430,11 +1524,265 @@ function viewHome(){
   </div>`;
 }
 
+/* ---------- issues: topic > issue > part > proposal > bill (after MAPLE 3.0) ----------
+   data/issues.json is written by pipeline/issues.py. Two sources are kept apart on every page:
+   the official record (the committee a bill was sent to sets the issue it mainly belongs to) and MEPLE's own sorting
+   (the part a bill is in). A bill whose committee and subject point to different issues is on both pages.
+   Readers see "issue", "part" and "proposal"; a proposal is one idea under every LD number it was filed as, which in
+   Maine is nearly always one. */
+const STAND = {   // where a proposal ended; colors mark the four that got somewhere, greys the two that didn't
+  law:       ["Became law", "#1B7A57", "Signed by the Governor, or law without a signature. Resolves count here too."],
+  table:     ["Passed, not funded", "#C9862B", "The House and Senate both passed it. It costs money, so it waited on the Special Appropriations Table, and it was still there when the Legislature adjourned."],
+  passed:    ["Passed a chamber", "#4A7FC1", "The House, the Senate or both passed some version of it, but it did not become law."],
+  vetoed:    ["Vetoed", "#D03B3B", "The Legislature passed it, the Governor vetoed it, and the veto stood."],
+  down:      ["Voted down or not reached", "#8E8B84", "The House and Senate voted it down, or never voted on passing it before the session ended."],
+  committee: ["Stopped in committee", "#CFCBC1", "Every member of the committee voted against it, or its sponsor withdrew it."],
+};
+const STAND_ORDER = ["law","table","passed","vetoed","down","committee"];
+function issuesInit(raw){
+  if(!raw) return null;
+  const I = {topics:raw.topics, list:raw.issues.filter(i=>i.id!=="many"), many:raw.issues.find(i=>i.id==="many"), disagree:raw.disagree, by:{}, bill:{}, props:[], propOf:{}, works:{}};
+  raw.issues.forEach(i=>{ I.by[i.id] = i; i.part = Object.fromEntries(i.parts.map(p=>[p.id,p])); i.committees.forEach(c=>(I.works[c] = I.works[c]||[]).push(i.id)); });
+  const grouped = {}; raw.proposals.forEach(g=>g.forEach(ld=>{ grouped[ld] = g; }));
+  for(const row of D.index){
+    const b = raw.bills[row.ld]; if(!b) continue;
+    I.bill[row.ld] = {issue:b.i, part:b.p, main:b.m||b.i, stand:raw.standings[b.s], doubt:!!b.q, concept:!!b.c};
+  }
+  for(const row of D.index){
+    const x = I.bill[row.ld]; if(!x) continue;
+    const g = grouped[row.ld] || [row.ld];
+    if(g[0]!==row.ld) continue;     // the bill that got furthest carries the proposal
+    const p = {...x, ld:row.ld, lds:g, row, testimony:g.reduce((s,n)=>s+(D.idxByLd[n].testimony_count||0),0)};
+    I.props.push(p); g.forEach(n=>{ I.propOf[n] = p; });
+  }
+  I.in = id => I.props.filter(p=>p.issue===id);                      // sorted here by MEPLE
+  I.page = id => I.props.filter(p=>p.issue===id || p.main===id);     // everything on the issue's page
+  return I;
+}
+const fromRec = `<span class="from rec">Official record</span>`, fromUs = `<span class="from us">Sorted by MEPLE</span>`;
+const issHref = (i, p) => `#/issues/${i}${p?`/${p}`:""}`;
+const issLink = (i, p) => { const x = D.iss.by[i]; return `<a href="${issHref(i,p)}">${esc(p ? x.part[p].name : x.name)}</a>`; };
+const propN = n => pl(n, "proposal");
+function standMark(k){ const s = STAND[k]; return `<span class="stand" title="${esc(s[2])}"><span class="sw" style="background:${s[1]}"></span>${esc(s[0])}</span>`; }
+function standCounts(props){ const c = {}; STAND_ORDER.forEach(k=>c[k]=0); props.forEach(p=>c[p.stand]++); return c; }
+function standBar(c){
+  const tot = STAND_ORDER.reduce((s,k)=>s+c[k],0); if(!tot) return "";
+  return `<div class="stand-bar" role="img" aria-label="${STAND_ORDER.filter(k=>c[k]).map(k=>`${c[k]} ${STAND[k][0]}`).join(", ")}">${STAND_ORDER.filter(k=>c[k]).map(k=>`<span style="flex:${c[k]} 0 0;background:${STAND[k][1]}" title="${esc(STAND[k][0])}: ${fmtN(c[k])} of ${fmtN(tot)}"></span>`).join("")}</div>`;
+}
+function standMeanings(){ return STAND_ORDER.map(k=>`<p><b>${esc(STAND[k][0])}.</b> ${esc(STAND[k][2])}</p>`).join(""); }
+/* Titles open with the same few words; "An Act to" says nothing in a list. The full title is on the bill's page. */
+function propName(t){
+  const s = String(t||"").replace(/\s*\((EMERGENCY|GOVERNOR'S BILL|TITLE CHANGE[^)]*|BY REQUEST|MANDATE|BOND ISSUE)\)/g,"").replace(/^(An Act|Resolve,?|RESOLUTION,?)\s+(to\s+|Regarding\s+|Concerning\s+)?/i,"");
+  return s.charAt(0).toUpperCase()+s.slice(1);
+}
+function recordLine(row){
+  if(!row.committee_code) return `Never sent to a committee.`;
+  const com = `the <a href="#/committee/${esc(row.committee_code)}">${esc(comName(row.committee_code))} Committee</a>`;
+  return row.hearing_date ? `Heard by ${com}, ${esc(fmtDate(row.hearing_date))}.` : `Sent to ${com}. No public hearing is on record.`;
+}
+function propRow(p, at={}){   // at: {issue, part} the page it is on, so the row doesn't repeat it
+  const others = p.lds.slice(1), sorted = p.issue==="many" ? "" :
+      at.part ? (p.main!==p.issue ? `Also in ${issLink(p.main)} ${fromRec}` : "")
+    : at.issue===p.issue ? `Sorted by MEPLE: ${issLink(p.issue,p.part)}${p.main!==p.issue?`. Also in ${issLink(p.main)} ${fromRec}`:""}`
+    : `Sorted by MEPLE: ${issLink(p.issue)}, ${issLink(p.issue,p.part)}`;
+  return `<div class="prop">
+    <div>
+      <h3><a href="#/bill/${p.ld}" title="${esc(p.row.title)}">${esc(propName(p.row.title))}</a></h3>
+      <p><b>LD ${p.ld}</b>${others.length?`, also filed as ${others.map(n=>`<a href="#/bill/${n}">LD ${n}</a>`).join(" and ")}`:""} · ${esc(legName(p.row.sponsor_id,false))}</p>
+      <p>${recordLine(p.row)}</p>
+      ${sorted?`<p class="us">${sorted}</p>`:""}
+    </div>
+    <div class="side">${standMark(p.stand)}<span>${p.testimony?pl(p.testimony,"testimony","testimonies"):"No testimony"}</span></div>
+  </div>`;
+}
+const wordStart = q => { const ts = String(q||"").toLowerCase().split(/\s+/).filter(Boolean).map(t=>new RegExp("(^|[^a-z0-9])"+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"))); return s => ts.every(t=>t.test(s)); };
+function propHay(p){ return p.lds.map(n=>`ld ${n} ld${n} ${D.idxByLd[n].title}`).join(" ").toLowerCase(); }
+/* The list of proposals: the same tools on an issue's page and a part's page. What is chosen is kept in the address. */
+function propList(all, params, at={}){
+  const q = (params.get("find")||"").trim(), st = params.get("at")||"", com = params.get("com")||"", sort = params.get("sort")||"far", n = Math.max(20, Number(params.get("n"))||20);
+  const match = wordStart(q);
+  const base = all.filter(p=>(!q || match(propHay(p))) && (!com || p.lds.some(x=>D.idxByLd[x].committee_code===com)));
+  const c = standCounts(base);
+  const list = base.filter(p=>!st || p.stand===st);
+  const rank = p => STAND_ORDER.indexOf(p.stand);
+  list.sort(sort==="testimony" ? (a,b)=>b.testimony-a.testimony || a.ld-b.ld : sort==="ld" ? (a,b)=>a.ld-b.ld : (a,b)=>rank(a)-rank(b) || b.testimony-a.testimony || a.ld-b.ld);
+  const coms = Object.entries(all.reduce((m,p)=>{ const k = p.row.committee_code; if(k) m[k] = (m[k]||0)+1; return m; },{})).sort((a,b)=>b[1]-a[1]);
+  const tools = all.length>8;
+  return `<div class="panel" id="proposals">
+    <h2 class="plain">${at.title||"All proposals"}</h2><p>${propN(all.length)}, ${esc(D.meta.legislature)}, ${esc(D.meta.years)}</p>
+    ${tools?`<div class="filters">
+      <input type="search" style="flex:1;min-width:190px" placeholder="Search these proposals" aria-label="Search these proposals" value="${esc(q)}" oninput="updateParam('find', this.value, true)">
+      ${coms.length>1?`<select onchange="updateParam('com', this.value, true)" aria-label="Committee"><option value="">Any committee</option>${coms.map(([k,x])=>`<option value="${esc(k)}" ${k===com?"selected":""}>${esc(comName(k))} (${fmtN(x)})</option>`).join("")}</select>`:""}
+      <select onchange="updateParam('sort', this.value, true)" aria-label="Sort"><option value="">Furthest along</option><option value="testimony" ${sort==="testimony"?"selected":""}>Most testimony</option><option value="ld" ${sort==="ld"?"selected":""}>LD number</option></select>
+    </div>`:""}
+    ${standBar(c)}
+    <div class="stand-keys" role="group" aria-label="Where they ended">
+      ${tools?`<button type="button" aria-pressed="${!st}" onclick="updateParam('at','',true)"><b>${fmtN(base.length)}</b> All</button>`:""}
+      ${STAND_ORDER.filter(k=>c[k]||st===k).map(k=>{ const inner = `<span class="sw" style="background:${STAND[k][1]}"></span><b>${fmtN(c[k])}</b> ${esc(STAND[k][0])}`;
+        return tools ? `<button type="button" aria-pressed="${st===k}" title="${esc(STAND[k][2])}" onclick="updateParam('at','${st===k?"":k}',true)">${inner}</button>` : `<span class="k" title="${esc(STAND[k][2])}">${inner}</span>`; }).join("")}
+    </div>
+    ${st?`<p style="font-size:13.5px;color:var(--ink-2);margin-top:10px">${esc(STAND[st][2])}</p>`:""}
+    <div style="margin-top:14px">${list.slice(0,n).map(p=>propRow(p, at)).join("") || `<div class="empty" style="padding:26px">Nothing here matches.</div>`}</div>
+    ${moreBtn("n", Math.min(n,list.length), list.length)}
+  </div>`;
+}
+function issOver(){ return `<div class="iss-over">This is the ${esc(D.meta.legislature)} (${esc(D.meta.years)}), which is over. The 133rd's bills aren't on MEPLE yet. The issues and their parts are meant to stay the same from one Legislature to the next.</div>`; }
+function issFoot(){
+  return `<div class="iss-note"><p>This is a draft. AI drafted the names of the parts and sorted the bills into them, and nobody has checked it yet. <a href="#/issues/how">How bills are sorted</a></p>
+    <details><summary>What the outcomes mean</summary>${standMeanings()}</details></div>`;
+}
+function issTestimony(props){
+  const w = props.filter(p=>p.testimony); if(!w.length) return "";
+  const tot = w.reduce((s,p)=>s+p.testimony,0), top = [...w].sort((a,b)=>b.testimony-a.testimony).slice(0,3);
+  return `<div class="panel"><h2 class="plain">What people said</h2>
+    <p>${pl(tot,"written testimony","written testimonies")} on ${propN(w.length)}. A letter filed under two bills counts under each. The most on:</p>
+    ${top.map(p=>`<div class="prop" style="padding:11px 2px"><h3 style="font-size:15.5px"><a href="#/bill/${p.ld}?tab=testimony">${esc(propName(p.row.title))}</a></h3><div class="side">${pl(p.testimony,"testimony","testimonies")}</div></div>`).join("")}</div>`;
+}
+function viewIssues(params){
+  const I = D.iss; setTitle("Issues");
+  const q = (params.get("q")||"").trim();
+  const head = `<div class="page-head"><div class="wrap">
+    <h1>Issues</h1><p>Start with something you care about. See what was proposed, what became of it, and what people told the Legislature.</p>
+    <form class="iss-find" onsubmit="event.preventDefault();location.hash='#/issues'+(this.q.value.trim()?'?q='+encodeURIComponent(this.q.value.trim()):'')">
+      <input name="q" type="search" placeholder="Search every issue: rent, lobster, an LD number" value="${esc(q)}" aria-label="Search every issue"><button class="btn primary" type="submit">Search</button></form>
+  </div></div>`;
+  if(q){
+    const m = wordStart(q);
+    const parts = I.list.flatMap(i=>i.parts.filter(p=>m(`${p.name} ${p.covers} ${i.name}`.toLowerCase())).map(p=>[i,p]));
+    const hits = I.props.filter(p=>/^(ld\s*)?\d+$/i.test(q) ? p.lds.includes(Number(q.replace(/\D/g,""))) : m(propHay(p)));
+    const rank = p => STAND_ORDER.indexOf(p.stand); hits.sort((a,b)=>b.testimony-a.testimony || rank(a)-rank(b));
+    const n = Math.max(20, Number(params.get("n"))||20);
+    return head + `<div class="wrap" style="padding-top:22px">
+      <p style="margin-bottom:14px"><a href="#/issues">← All issues</a></p>
+      ${parts.length?`<div class="panel"><h2 class="plain">Parts of an issue</h2><ul class="part-list">${parts.slice(0,12).map(([i,p])=>`<li><a href="${issHref(i.id,p.id)}"><span>${esc(p.name)} <span class="n">${esc(i.name)}</span></span><span class="n">${fmtN(I.in(i.id).filter(x=>x.part===p.id).length)}</span></a></li>`).join("")}</ul></div>`:""}
+      <div class="panel"><h2 class="plain">Proposals</h2><p>${propN(hits.length)} with “${esc(q)}” in the title or number. Most testimony first.</p>
+        ${hits.slice(0,n).map(p=>propRow(p)).join("") || `<div class="empty" style="padding:26px">No title has those words. Try a shorter word, or <a href="#/bills?q=${encodeURIComponent(q)}">search all bills</a>.</div>`}
+        ${moreBtn("n", Math.min(n,hits.length), hits.length)}</div>${issFoot()}</div>`;
+  }
+  const c = standCounts(I.props);
+  return head + `<div class="wrap" style="padding-top:20px">
+    <nav class="iss-topics" aria-label="Topics">${I.topics.map(t=>`<a href="#/issues" onclick="event.preventDefault();document.getElementById('topic-${t.id}').scrollIntoView()">${esc(t.name)}</a>`).join("")}</nav>
+    ${I.topics.map(t=>`<section class="iss-topic" id="topic-${t.id}"><h2>${esc(t.name)}</h2><div class="iss-grid">${I.list.filter(i=>i.topic===t.id).map(i=>{ const ps = I.in(i.id);
+      return `<a class="iss-card" href="${issHref(i.id)}"><h3>${esc(i.name)}</h3><p>${esc(i.hint)}</p><div class="n">${propN(ps.length)} · ${fmtN(ps.filter(p=>p.stand==="law").length)} became law</div></a>`; }).join("")}</div></section>`).join("")}
+    <section class="iss-topic"><h2>Not about one issue</h2><div class="iss-grid"><a class="iss-card" href="#/issues/many"><h3>${esc(I.many.name)}</h3><p>${esc(I.many.parts[0].covers)}</p><div class="n">${propN(I.in("many").length)}</div></a></div></section>
+    <div class="panel" style="margin-top:34px"><h2 class="plain">What became of this Legislature's proposals</h2><p>${propN(I.props.length)}, counted once each by how far they got.</p>
+      ${standBar(c)}<div class="stand-keys">${STAND_ORDER.map(k=>`<span class="k" title="${esc(STAND[k][2])}"><span class="sw" style="background:${STAND[k][1]}"></span><b>${fmtN(c[k])}</b> ${esc(STAND[k][0])}</span>`).join("")}</div></div>
+    ${issFoot()}</div>`;
+}
+function issMissing(){ setTitle("Issue not found"); return `<div class="wrap"><div class="empty">Issue not found. <a href="#/issues">All issues</a></div></div>`; }
+function viewIssue(id, params){
+  const I = D.iss, i = I.by[id]; if(!i) return issMissing();
+  setTitle(i.name);
+  if(id==="many") return `<div class="wrap"><div class="iss-head"><div class="trail"><a href="#/issues">All issues</a></div><h1>${esc(i.name)}</h1><p class="lede">${esc(i.parts[0].covers)}</p></div>${propList(I.in(id), params, {issue:id, part:"many"})}${issFoot()}</div>`;
+  const mine = I.in(id), here = I.page(id), also = here.filter(p=>p.issue!==id), topic = I.topics.find(t=>t.id===i.topic);
+  const lname = i.name.charAt(0).toLowerCase()+i.name.slice(1), aName = /^(wabanaki)/i.test(i.name) ? i.name : lname;
+  const alsoBy = Object.entries(also.reduce((m,p)=>{ m[p.issue] = (m[p.issue]||0)+1; return m; },{})).sort((a,b)=>b[1]-a[1]);
+  const works = i.committees.map(c=>`<a href="#/committee/${esc(c)}">${esc(comName(c))}</a>`);
+  const mainly = params.get("mainly")||"";
+  const shown = mainly && I.by[mainly] ? also.filter(p=>p.issue===mainly) : here;
+  return `<div class="wrap">
+    <div class="iss-head"><div class="trail"><a href="#/issues">All issues</a> › ${esc(topic.name)}</div>
+      <h1>${esc(i.name)}</h1><p class="lede">${esc(i.hint)}.</p>${issOver()}</div>
+    <div class="panel"><h2 class="plain">Parts of this issue ${fromUs}</h2>
+      <p>${propN(mine.length)}, sorted by what they would do, whichever committee heard them.</p>
+      <ul class="part-list">${i.parts.map(p=>`<li><a href="${issHref(id,p.id)}"><span>${esc(p.name)}</span><span class="n">${propN(mine.filter(x=>x.part===p.id).length)}</span></a></li>`).join("")}</ul></div>
+    ${also.length?`<details class="panel"${mainly?" open":""}><summary><h2 class="plain">Sent here, mainly about something else ${fromRec} <span class="n" style="font:400 13px var(--sans);color:var(--ink-3)">${propN(also.length)}</span></h2></summary>
+      <p>The Legislature sent these to a committee that works on ${esc(aName)}, so they stay on this page. MEPLE sorts them under another issue.</p>
+      <ul class="part-list">${alsoBy.map(([k,n])=>`<li><a href="${issHref(id)}?mainly=${k}" onclick="pendingScroll='proposals'"><span>${esc(I.by[k].name)}</span><span class="n">${propN(n)}</span></a></li>`).join("")}</ul></details>`:""}
+    ${mainly && I.by[mainly]?`<div class="iss-over" style="margin:0 0 14px">Showing only those mainly about ${esc(I.by[mainly].name)}. <a href="${issHref(id)}">Show all</a></div>`:""}
+    ${propList(shown, params, {issue:id})}
+    ${issTestimony(here)}
+    <p class="src" style="margin:0 0 6px">Committee${works.length===1?" that works":"s that work"} on this issue: ${works.join(", ")}.</p>
+    ${issFoot()}</div>`;
+}
+function viewIssuePart(id, pid, params){
+  const I = D.iss, i = I.by[id], p = i && i.part[pid]; if(!p || id==="many") return issMissing();
+  setTitle(`${p.name} · ${i.name}`);
+  const mine = I.in(id), here = mine.filter(x=>x.part===pid), n = k => mine.filter(x=>x.part===k).length;
+  const topic = I.topics.find(t=>t.id===i.topic);
+  return `<div class="wrap">
+    <div class="iss-head"><div class="trail"><a href="#/issues">All issues</a> › ${esc(topic.name)} › <a href="${issHref(id)}">${esc(i.name)}</a></div>
+      <h1>${esc(p.name)}</h1><p class="lede">${esc(p.covers)}</p></div>
+    <div class="iss-cols">
+      <nav class="panel part-menu" aria-label="Parts of ${esc(i.name)}"><h2>${esc(i.name)}</h2>${i.parts.map(x=>`<a href="${issHref(id,x.id)}" class="${x.id===pid?"on":""}"${x.id===pid?' aria-current="page"':""}><span>${esc(x.name)}</span><span class="n">${fmtN(n(x.id))}</span></a>`).join("")}</nav>
+      <div>
+        <div class="part-pick"><select aria-label="Another part of ${esc(i.name)}" onchange="location.hash=this.value">${i.parts.map(x=>`<option value="${issHref(id,x.id)}" ${x.id===pid?"selected":""}>${esc(x.name)} (${fmtN(n(x.id))})</option>`).join("")}</select></div>
+        ${propList(here, params, {issue:id, part:pid, title:`Proposals ${fromUs}`})}
+        ${here.length>3?issTestimony(here):""}
+        ${issFoot()}
+      </div>
+    </div></div>`;
+}
+function viewIssuesHow(){
+  const I = D.iss; setTitle("How bills are sorted");
+  const parts = I.list.flatMap(i=>i.parts), k = f => parts.filter(p=>p.from===f).length;
+  const bills = Object.values(I.bill), dis = bills.filter(b=>b.main!==b.issue).length;
+  const groups = I.disagree.filter(d=>d.n>=4);
+  const grouped = I.props.filter(p=>p.lds.length>1);
+  return `<div class="page-head"><div class="wrap"><div class="trail"><a href="#/issues">All issues</a></div><h1>How bills are sorted</h1><p>What comes from the Legislature, what MEPLE added, and what nobody has checked.</p></div></div>
+  <div class="wrap"><div class="prose" style="max-width:820px;padding-top:12px">
+    <h2>From the official record</h2>
+    <p>The Legislature sends each bill to a committee, and the committee sets the issue a bill mainly belongs to. Most Maine committees work on several issues. Judiciary, for one, works on courts, guns, the Wabanaki Nations and data privacy. So a bill goes under whichever of its committee's issues fits what it would do.</p>
+    <p>Two groups have no committee to go by: bills sent to Appropriations, which takes every subject, and the ${fmtN(D.index.filter(b=>!b.committee_code).length)} bills never sent to a committee.</p>
+    <h2>Added by MEPLE</h2>
+    <p>Every issue has parts, ${fmtN(parts.length)} in all. MEPLE puts each bill in the one part that fits what it would do, from its title and the start of its official summary. AI drafted the parts and did the sorting. <b>Nobody has checked it yet.</b></p>
+    <p>${fmtN(bills.filter(b=>b.concept).length)} bills were filed as concept drafts, with little more than a title, so their place is less certain. ${fmtN(bills.filter(b=>b.doubt).length)} others are marked doubtful.</p>
+    <h2>When the two disagree</h2>
+    <p>The committee and the subject point to different issues for ${fmtN(dis)} bills. Those are on both pages, and each page says why. These are the largest groups. A person could decide that a whole group belongs under its subject instead.</p>
+    <table class="plain"><tr><th>Committee</th><th>Subject, as MEPLE sorts it</th><th style="text-align:right">Bills</th></tr>
+      ${groups.map(d=>`<tr><td style="white-space:normal">${esc(comName(d.committee))}</td><td>${issLink(d.issue)}: ${issLink(d.issue,d.part)}</td><td style="text-align:right">${fmtN(d.n)}</td></tr>`).join("")}</table>
+    <h2>Proposals and LD numbers</h2>
+    <p>A proposal is one idea under every number it was filed as. In Maine that is nearly always one: a bill keeps its LD number from start to finish, and the House and Senate share it. MEPLE joins bills only when they were filed in the same year under the same title. That makes ${fmtN(grouped.length)} proposals with more than one number: ${grouped.map(p=>p.lds.map(n=>`<a href="#/bill/${n}">LD ${n}</a>`).join(" with ")).join("; ")}.</p>
+    <h2>Shared with Massachusetts</h2>
+    <p>The issues follow <a href="https://www.mapletestimony.org" target="_blank" rel="noopener">MAPLE</a>'s, so the same subject has the same name in both states. ${fmtN(k("shared"))} parts carry MAPLE's name, ${fmtN(k("adapted"))} are MAPLE's changed to fit Maine, and ${fmtN(k("maine"))} are only here, such as ${issLink("fishing","lobster")}, ${issLink("families","general-assistance")}, ${issLink("environment","dams")} and ${issLink("wabanaki","self-government")}.</p>
+    <h2>What the outcomes mean</h2>${standMeanings()}
+  </div></div>`;
+}
+/* On a bill's page: the way back up, and where the bill sits, by source. */
+function billTrail(ld){
+  const x = D.iss && D.iss.bill[ld]; if(!x) return `<a href="#/bills">Bills</a> / LD ${ld}`;
+  if(x.issue==="many") return `<a href="#/issues">All issues</a> › <a href="#/issues/many">${esc(D.iss.many.name)}</a>`;
+  return `<a href="#/issues">All issues</a> › ${issLink(x.main)}${x.main===x.issue?` › ${issLink(x.issue,x.part)}`:""}`;
+}
+function billGroupNote(ld){
+  const p = D.iss && D.iss.propOf[ld]; if(!p || p.lds.length<2) return "";
+  const o = p.lds.filter(n=>n!==ld);
+  return `<div class="iss-over" style="margin:0 0 14px">Also filed under the same title as ${o.map(n=>`<a href="#/bill/${n}">LD ${n}</a>`).join(" and ")}. ${p.ld===ld?"This one got furthest.":`<a href="#/bill/${p.ld}">LD ${p.ld}</a> got furthest.`} Their texts can differ.</div>`;
+}
+function placePanel(b){
+  const x = D.iss && D.iss.bill[b.ld]; if(!x) return "";
+  const code = b.committee_code, works = (D.iss.works[code]||[]);
+  const rec = !code ? "Never sent to a committee, so nothing in the record sets an issue."
+    : !works.length ? `Sent to the ${esc(comName(code))} Committee, which takes bills on every subject and sets no issue.`
+    : `Sent to the <a href="#/committee/${esc(code)}">${esc(comName(code))} Committee</a>, which works on ${works.length===1?"this issue":`${works.length} issues`}. That puts it under ${issLink(x.main)}.`;
+  const why = x.issue==="many" ? "It covers many subjects, so it is in no part of an issue."
+    : `${issLink(x.issue)}: ${issLink(x.issue,x.part)}. ${x.concept?"It was filed as a concept draft, with little more than a title, so this is less certain. ":x.doubt?"Another part could fit as well. ":""}AI sorted it, and nobody has checked it yet.`;
+  return `<div class="panel place"><h2>Where it fits</h2><dl><dt>Its issue ${fromRec}</dt><dd>${rec}</dd><dt>Its part ${fromUs}</dt><dd>${why}</dd></dl>
+    <button type="button" class="linkbtn" onclick="this.hidden=true;this.nextElementSibling.hidden=false;this.nextElementSibling.querySelector('textarea').focus()">Report a wrong place</button>
+    <form hidden onsubmit="return placeSend(event)"><input type="hidden" name="form-name" value="wrong-place"><input type="hidden" name="ld" value="${b.ld}"><input type="hidden" name="place" value="${esc(x.issue)}/${esc(x.part)}"><input name="bot-field" hidden>
+      <textarea name="note" required aria-label="Where should LD ${b.ld} go, and why?" placeholder="Where should it go, and why?"></textarea><button class="btn ghost sm" type="submit">Send</button></form></div>`;
+}
+async function placeSend(e){
+  e.preventDefault(); const f = e.target;
+  try { const r = await fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:new URLSearchParams(new FormData(f)).toString()});
+    if(!r.ok) throw new Error(r.status); f.outerHTML = `<p style="font-size:14px;margin-top:8px"><b>Thank you.</b> Your note was sent.</p>`; }
+  catch(err){ let m = f.querySelector(".err"); if(!m){ m = document.createElement("p"); m.className = "err"; m.style.cssText = "font-size:13.5px;color:var(--oppose-ink)"; f.append(m); } m.textContent = "That didn't send. Please try again in a moment."; }
+  return false;
+}
+function morePanel(ld){
+  const p = D.iss && D.iss.propOf[ld]; if(!p || p.issue==="many") return "";
+  const rest = D.iss.in(p.issue).filter(x=>x.part===p.part && x!==p).sort((a,b)=>b.testimony-a.testimony || a.ld-b.ld); if(!rest.length) return "";
+  return `<div class="panel"><h2 class="plain">More in “${esc(D.iss.by[p.issue].part[p.part].name)}” ${fromUs}</h2>
+    ${rest.slice(0,4).map(x=>`<div class="prop" style="padding:11px 2px"><div><h3 style="font-size:15.5px"><a href="#/bill/${x.ld}">${esc(propName(x.row.title))}</a></h3><p>LD ${x.ld}</p></div><div class="side">${standMark(x.stand)}</div></div>`).join("")}
+    <div class="src" style="font-size:14px"><a href="${issHref(p.issue,p.part)}">See ${rest.length+1===2?"both":`all ${fmtN(rest.length+1)}`} proposals in this part →</a></div></div>`;
+}
+
 function viewBills(params){
   setTitle("Bills");
   const q = (params.get("q")||"").trim().toLowerCase();
   const com = params.get("committee")||"";
   const st = params.get("status")||"";
+  const iss = D.iss && D.iss.by[params.get("issue")] ? params.get("issue") : "";
   const sort = params.get("sort")||"testimony";
   const page = Math.max(1, Number(params.get("page")||1));
   const ldq = q.replace(/^ld\s*/,"");
@@ -1442,7 +1790,8 @@ function viewBills(params){
     const s = D.legById[b.sponsor_id];
     const hay = `ld ${b.ld} ${b.paper||""} ${b.title} ${(b.tags||[]).join(" ")} ${s?s.name:""} ${comName(b.committee_code)}`.toLowerCase();
     const qok = !q || hay.includes(q) || (/^\d+$/.test(ldq) && String(b.ld)===ldq);
-    return qok && (!com || b.committee_code===com) && (!st || b.status===st);
+    const at = iss && D.iss.bill[b.ld];
+    return qok && (!com || b.committee_code===com) && (!st || b.status===st) && (!iss || (at && (at.issue===iss || at.main===iss)));
   });
   // Newest = most recently printed (highest LD number); Most lobbied = distinct lobbying clients, then monthly reports (never pay)
   if(sort==="testimony") list.sort((a,b)=>(b.testimony_count||0)-(a.testimony_count||0) || a.ld-b.ld);
@@ -1461,6 +1810,7 @@ function viewBills(params){
     <div class="toolbar">
       <input type="search" placeholder="Search by keyword, LD number, sponsor…" value="${esc(params.get("q")||"")}"
         oninput="updateParam('q', this.value, true)" aria-label="Search bills">
+      ${D.iss?`<select onchange="updateParam('issue', this.value, true)" aria-label="Filter by issue"><option value="">All issues</option>${D.iss.topics.map(t=>`<optgroup label="${esc(t.name)}">${D.iss.list.filter(i=>i.topic===t.id).map(i=>`<option value="${i.id}" ${i.id===iss?"selected":""}>${esc(i.name)}</option>`).join("")}</optgroup>`).join("")}</select>`:""}
       <select onchange="updateParam('committee', this.value, true)" aria-label="Filter by committee">
         <option value="">All committees</option>
         ${D.committees.map(c=>`<option ${c.code===com?"selected":""} value="${esc(c.code)}">${esc(c.name)}</option>`).join("")}
@@ -2836,9 +3186,10 @@ async function viewBill(ld, params=new URLSearchParams()){
   const tot = c.support + c.neutral + c.unclear + c.oppose;
   const miniBar = tot ? `<div class="tile-bar" role="img" aria-label="${c.support} support, ${c.neutral} neither,${c.unclear?` ${c.unclear} unclear,`:""} ${c.oppose} oppose">${[["support","var(--support)",c.support],["neutral","var(--neutral)",c.neutral+c.unclear],["oppose","var(--oppose)",c.oppose]].filter(([,,n])=>n).map(([k,col,n])=>`<span style="width:${Math.max(2,n/tot*100)}%;background:${col}"></span>`).join("")}</div>` : `<div class="tile-bar empty"></div>`;
   const head = `
-    <div class="crumb"><a href="#/bills">Bills</a> / LD ${b.ld}</div>
+    <div class="trail">${billTrail(b.ld)}</div>
     <div class="ld">LD ${b.ld}${b.paper?` · ${esc(b.paper)}`:""} · ${esc(D.meta.legislature.toUpperCase())}</div>
     <h1 class="bill-h1">${esc(b.title)}</h1>
+    ${billGroupNote(b.ld)}
     <div class="bd-meta">
       <span>${statusChip(b, true)}</span>
       <span>Sponsor: <b>${legLink(b.sponsor_id)}</b>${sp?` (${esc(sp.party||"")}-${esc(sp.town||"")})`:""}</span>
@@ -2917,7 +3268,7 @@ async function viewBill(ld, params=new URLSearchParams()){
         <div class="src"><a href="#${base}?tab=votes">Full history and votes →</a></div></div>
       ${top.length?`<div class="panel"><h2>From the testimony</h2>
         <div style="display:flex;flex-direction:column;gap:10px">${top.map(t=>testimonyItem(t, texts[t.id] ?? null, {clamp:true, compact:true, syn: v2 ? syn : null})).join("")}</div>
-        <div class="src" style="font-size:14px;margin-top:12px"><a href="#${base}?tab=testimony">See all ${fmtN(all.length)} letter${all.length===1?"":"s"} →</a></div></div>`:""}`;
+        <div class="src" style="font-size:14px;margin-top:12px"><a href="#${base}?tab=testimony">See all ${fmtN(all.length)} letter${all.length===1?"":"s"} →</a></div></div>`:""}${morePanel(b.ld)}`;
     aside = `<aside>
         <div class="panel">
           <h2>Add your voice</h2>
@@ -2926,7 +3277,7 @@ async function viewBill(ld, params=new URLSearchParams()){
         </div>
         ${mediaPanel(b, tx)}
         ${docs.length?`<div class="panel"><h2>Documents</h2>${docs.map((d,i)=>`<div class="${i?"doc-more":""}" style="font-size:14px;margin-bottom:6px"><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label)} ↗</a></div>`).join("")}${docs.length>1?`<div class="doc-all" style="font-size:14px"><a href="#${base}?tab=text">All ${pl(docs.length, "document")} →</a></div>`:""}</div>`:""}
-        ${(b.tags||[]).length?`<div class="panel"><h2>Topics</h2><div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${D.iss?placePanel(b):(b.tags||[]).length?`<div class="panel"><h2>Topics</h2><div style="display:flex;gap:8px;flex-wrap:wrap">
           ${b.tags.map(t=>`<a class="chip died" href="#/bills?q=${encodeURIComponent(t)}">${esc(t)}</a>`).join("")}</div></div>`:""}
       </aside>`;
   }
@@ -3366,6 +3717,7 @@ async function viewCommittee(code, params=new URLSearchParams()){
         <div class="panel"><h2>Outcomes</h2>${hbars(byOutcome.map(([k,l,cnt])=>[`<a href="#${base}?tab=bills&o=${k}">${esc(l)}</a>`, cnt]))}</div>
         <div class="panel"><h2>Members · ${fmtN(members.length)}</h2>${chairs.map(memberLine).join("")}
           <div class="src"><a href="#${base}?tab=members">All members →</a></div></div>
+        ${D.iss&&(D.iss.works[code]||[]).length?`<div class="panel"><h2>Issues this committee works on</h2>${D.iss.works[code].map(k=>[k,bills.filter(b=>(D.iss.bill[b.ld]||{}).main===k).length]).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div style="font-size:14px;margin-bottom:7px;display:flex;justify-content:space-between;gap:10px">${issLink(k)}<span style="color:var(--ink-3);white-space:nowrap">${pl(n,"bill")}</span></div>`).join("")}</div>`:""}
       </div>
     </div>`;
   }
@@ -3721,7 +4073,7 @@ function viewNotFound(){
   return `<div class="wrap"><div class="empty" style="padding:64px 16px">
     <h1 style="font-family:var(--serif);font-size:26px;color:var(--ink);margin-bottom:10px">No page at this address</h1>
     <p style="margin-bottom:16px">The link may be mistyped or out of date.</p>
-    <p><a href="#/bills">Bills</a> · <a href="#/legislators">Legislators</a> · <a href="#/">Home page</a></p>
+    <p><a href="#/issues">Issues</a> · <a href="#/bills">Bills</a> · <a href="#/legislators">Legislators</a> · <a href="#/">Home page</a></p>
   </div></div>`;
 }
 
@@ -3737,6 +4089,7 @@ async function render(scroll=true){
   pendingLetter = null; pageTitle = null; ASK_CTX = null; glossClose();
   try{
     if(seg.length===0){ html = viewHome(); }
+    else if(seg[0]==="issues" && D.iss){ nav="issues"; html = !seg[1] ? viewIssues(params) : seg[1]==="how" ? viewIssuesHow() : seg[2] ? viewIssuePart(seg[1], seg[2], params) : viewIssue(seg[1], params); }
     else if(seg[0]==="bills" && seg.length===1){ html = viewBills(params); nav="bills"; }
     else if(seg[0]==="bill"){ html = await viewBill(seg[1], params); nav="bills"; }
     else if(seg[0]==="testimony"){ html = await viewTestimony(params); nav="testimony"; }

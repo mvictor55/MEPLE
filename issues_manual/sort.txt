@@ -1,0 +1,565 @@
+# MEPLE's issues, their parts, and which part each bill of the 132nd is in.
+# Issue line:  ## id | name | topic | committees that work on it | what it covers
+# Part line:   id | name | shared / adapted / maine | what it covers      then the LD numbers, indented
+#   shared = MAPLE 3.0 has a part with this name; adapted = MAPLE has the part, renamed or merged for Maine; maine = only here
+# A "?" after an LD number marks a doubtful placement. AI drafted the names and the sorting; nobody has checked them.
+
+## housing | Housing | housing | HED | Zoning, mobile home parks, rent, shelter, affordable homes
+zoning | Zoning and building more homes | shared | What towns may allow and require where homes are built: density, lot sizes, accessory apartments, parking, subdivisions, growth plans and impact fees.
+  128 161 319 427 546 907 997 1143 1181? 1184 1246 1247 1272 1375 1385 1396 1453 1498 1662 1751 1829 1914 1921 1926 1940 2079 2173 2230
+mobile-homes | Mobile home parks, manufactured homes and condos | adapted | Rents, sales and rules at mobile home parks, residents buying their park, manufactured and tiny homes, and condominium associations.
+  255 364 365 554 760 949 1016 1067 1145 1183 1419 1723 1765 1768 2149 2229 2231
+rent | Rent, landlords and tenants | shared | Leases, rent, fees, mold and evictions, and what landlords may refuse a tenant for.
+  521 733? 824 847 990 1036 1344 1471 1479 1534 1552 1750 1806 1927 2176?
+affordable | Affordable housing | shared | Money, loans, bonds and tax breaks to build or keep homes that cost less, and the Maine State Housing Authority's programs for them.
+  690 916 963 970 1041 1106 1238 1424 1657 1783 1912 1924 2057 2116 2127 2164
+rental-help | Rental assistance and preventing homelessness | shared | Vouchers, eviction prevention, housing help for students and families, and the rights of people without homes.
+  384 641 747 748 1287 1410 1522 1910
+shelter | Emergency shelter | shared | Opening, paying for and running shelters and warming centers.
+  698 731 1190 1244 1476 1681 2124
+buying | Buying, owning and keeping a home | shared | Down payments, first homes, home repair and foreclosure.
+  184 403 845 1082 1167 1444 1486 1569 2077
+building-codes | Building codes and home construction | maine | The Maine Uniform Building and Energy Code, who must follow it, inspections and what they add to the cost of a home.
+  445 603 659 741 2097 2224 2225
+
+## transportation | Transportation | housing | TRA | Roads and bridges, licenses and inspections, rail and ferries, tolls
+transit | Buses, trains and ferries | shared | State ferries, passenger and freight rail, unused rail lines and trails on them, and buses.
+  29 30 280 447 472 487 511 676 947 956 1015 1186 1231 1268 1359 1451 1612 1644 1680 1731 2062
+road-safety | Road safety and the rules of the road | adapted | Speed, headlights, warning lights, work zones, and people walking, cycling or driving a carriage.
+  329 348 478 1384 1457 1531 1568 2053
+impaired | Impaired, distracted and reckless driving | shared | Driving drunk or on drugs, the tests for it, and penalties when someone is hurt.
+  96 962 1135 1815 1886 2237
+licenses | Driver's licenses and IDs | shared | Getting, keeping and regaining a license, REAL ID, what a license shows, and driver education.
+  160 446 773 1305? 1329 1360 1411 1480 1616 2047
+registration | Vehicle registration and inspection | shared | Yearly inspections, registration, and which vehicles may be on the road.
+  2 159 320 547 566 661 667 850 1010 1156 1209 1342 1390 1508 1709 2191
+plates | License plates | shared | Special, veterans' and transporter plates, and what they cost.
+  864 925 989 1315
+towing | Parking and towing | shared | Parking tickets on private lots and rules for towing companies.
+  1377 1794 1846 2137 2241
+trucks | Trucks and school buses | shared | Weight limits, equipment, school buses and the people who drive them.
+  232 285 312 433 1039 1714 2068 2159
+money | Tolls and transportation funding | shared | The Highway Fund, the Maine Turnpike, tolls, and money for local roads.
+  154 164 274 275 290 367 821 1194 1292 1549 1804 1809 2152 2213
+roads | Road work, highways and bridges | shared | Building and repairing roads, culverts and bridges, and how projects are chosen.
+  287 394 836 923? 1020 1138? 1340 1562 1632 1756
+naming | Naming roads and bridges | shared | Naming a bridge, road or crossing for a person or for veterans.
+  37 79 162 200 243 289 345 393 460 463 464 516 569 610 617 621 672 685 686 796 862 2027 2028 2029 2033 2181 2183 2184 2185 2186
+ports | Ports and ship pilots | maine | Harbors, port districts, large yachts, and the pilots who bring ships in.
+  115 1182 1477 1874
+other | Other transportation bills | shared | Fits none of the parts above.
+  304
+
+## arts | Arts, culture and history | housing | EDU | Historic places, libraries, film and the arts
+history | History and historic places | shared | Historic sites and buildings, tax credits to restore them, museums, archives and anniversaries.
+  146 435 616 674 761 762 1019 1264 1282 1614 1648 1755
+libraries | Libraries | shared | Public and school libraries.
+  1404
+arts | Arts, culture and tourism | shared | Artists, film production and the creative economy.
+  109? 1493 1957
+
+## public-health | Public health | health | HHS HCIFS | Ambulances, hospitals, health licenses, vaccines, tobacco, dental care
+vaccines | Vaccines | shared | Which vaccines are required, who may give them, who pays, and exemptions.
+  93 174 436 727 871 917 2071 2146
+reproductive | Abortion and reproductive care | shared | Abortion, contraception and family planning: access, limits, consent and public money.
+  143 253 335 538 682 886 887 975 1007 1119 1154 1418
+end-of-life | End-of-life care | shared | Medical aid in dying, palliative care and orders not to resuscitate.
+  410 613 712
+pregnancy | Pregnancy, newborns and women's health | shared | Care before and after birth, infant deaths, and menopause.
+  94 518 1006 1028 1079 1460 1485
+tobacco | Tobacco, vaping and nicotine | adapted | Where tobacco and vapes may be sold, how they are taxed, and the Fund for a Healthy Maine.
+  166 278 754 1658 1772 1938 2134
+hospitals | Hospitals and clinics | shared | Licensing hospitals, clinics and other facilities, closing birthing units, and money for free clinics.
+  67 70 764 1254 1961 2001 2189
+workforce | Health care workers and staffing | shared | Shortages, training, loan help, background checks and temporary nurses.
+  625 703 898 1157 1204 1281 1311 1613 1720 1769 2083 2200
+health-licenses | Licenses for health professions | shared | Who needs a license to give care, what each profession may do, and agreements with other states.
+  90 105 416 649 805 961 1128 1166 1220 1290 1413 1501 1757 1803 1854 2088 2166 2233 2242
+patients | Patients' rights and safety | shared | Telehealth, health records, organ transplants, and care for transgender patients.
+  380 742 790 1055 1945 2154?
+medicines | Prescription drugs and pharmacies | shared | How medicines are prescribed, tracked, filled and shipped.
+  239 765 890 1277 2019
+prevention | Disease prevention and screening | shared | Awareness, research and planning for illness, ticks, poison control and local health boards.
+  389 650 689 792 1012 1487? 1688 1970
+ambulances | Ambulances and emergency care | adapted | Emergency medical services: how they are run, licensed, paid for and staffed, and LifeFlight.
+  123 176 238 245 306 484 507 583 722 841 969 1369 1387 1452 1510 1530 1599 1676 1981 2091 2119 2128 2132 2133
+dental | Dental care | maine | Finding a dentist, dental licenses, and what hygienists and assistants may do.
+  23 448 806 1374 1615 1652 1746 1891 2030 2123 2206 2209
+home-hazards | Fluoride, lead, mold and indoor air | shared | Fluoride in water, radon, and other hazards in buildings.
+  1232 1570
+food-safety | Food safety and labeling | shared | What food labels must say and how food is inspected.
+  113
+funerals | Funerals, burial and medical examiners | adapted | The medical examiner's office, unclaimed remains and moving the dead.
+  248 249 250 562
+vital-records | Birth, marriage and death records | shared | Who may get vital records and how they are filed.
+  83 408
+other | Other public health bills | shared | Fits none of the parts above.
+  663
+
+## health-costs | Health care costs and insurance | health | HCIFS HHS | Health insurance, MaineCare, medical debt, drug prices, hospital mergers
+medical-debt | Medical bills and debt | shared | What patients are billed, help from hospitals, and medical debt on credit reports.
+  558 902 1030 1512 1937 2129
+plans | Health plans and premiums | shared | What health plans cost, how they are sold and overseen, and help choosing one.
+  270 378 519 520 843 893 910 1152 1402 1470 1511 1837 1906 2208
+coverage | Treatments health insurance must cover | shared | Tests, medicines and care that private health plans must pay for.
+  107 163 582 627 784 1310 1502 1589 1687
+approvals | Insurance approvals and denials | shared | Prior authorization, step therapy, and the use of artificial intelligence to deny claims.
+  5 178 459 955 1301 1496
+drug-prices | Prescription drug costs and pharmacy benefit managers | adapted | What medicines cost, drug makers' rebates, the 340B discount program, and the companies that run drug benefits.
+  180 675 697 729 1018 1053 1100 1580 2005 2011 2151
+insurer-pay | How insurers pay doctors and clinics | shared | Contracts and payment rates between insurers and those who give care.
+  1192 1713 1785
+dental-insurance | Dental insurance | shared | What dental plans cover and how they pay dentists.
+  1058 1361 1800 1834
+mainecare-covers | Care that MaineCare covers | adapted | The treatments, rides and services MaineCare members can get, and how long they wait.
+  167 263 376 480 865 1125 1523 1634 1835
+mainecare-who | Who qualifies for MaineCare | adapted | Income and asset limits, coverage for children and immigrants, and claims on a member's estate.
+  169 429? 591 782 842 896 1151
+mainecare-pays | What MaineCare pays providers | adapted | MaineCare's rates and how quickly it pays hospitals, ambulances, clinics and others.
+  35 182 331 514 1429 1447 1758 1878 1948 2177
+oversight | Health care costs, mergers and hospital finances | adapted | Certificates of need, private equity, mergers and sales of hospitals, and data on what care costs.
+  189 310 645 743 985 1497 1578 1663 1890 1972 2167 2190 2196 2197 2198 2199 2201 2202
+public-plan | Single-payer and public health plans | shared | One state-run plan for everyone, or letting more people buy into MaineCare.
+  1070 1269 1883
+
+## mental-health | Mental health and addiction | health | HHS | Treatment, recovery residences, overdoses, youth care, involuntary commitment
+services | Mental health services | shared | Clinics, crisis respite, trauma recovery and hospital beds for mental illness.
+  63 563 721 1425 1443 1843 2144
+youth | Youth mental health | shared | Mental health care for children and teenagers, in and out of school, and children waiting in hospitals for a place.
+  791 858 1203 1398 1426 1631 1745 2065 2125
+crisis | Mental health crises and suicide prevention | shared | Crisis teams, suicide prevention and learning from suicide deaths.
+  1216 2108
+treatment | Addiction treatment and recovery homes | shared | Treatment, recovery residences, recovery centers and recovery high schools.
+  215 503 604 1328 1362 1753 1946 1973
+overdoses | Preventing drug use and overdoses | shared | Naloxone, syringe services, overdose prevention centers, immunity for calling for help, and opioid settlement money.
+  110 219 710 755 1024 1078 1235 1646 1738
+commitment | Involuntary commitment and patients' rights | shared | When a person can be held or treated against their will, and who speaks for them.
+  831 1239 1416 1799 1866 1989
+clinicians | Therapists, social workers and counselors | shared | Licensing, training and shortages of mental health workers.
+  258 1084 1298 1380 1590 1990 2074
+
+## older-adults | Older adults | health | HHS | Nursing homes, home care, assisted living, protection from abuse
+nursing-homes | Nursing homes | shared | Money, safety and beds in nursing homes, and oversight of long-term care.
+  759 763 772 960 980 1345 1489 2131
+home-care | Home care | shared | Care that lets older people stay home, and the agencies that give it.
+  49 327 977 1442 1583
+assisted-living | Assisted living and residential care | adapted | Licensing and paying for assisted housing and small care homes.
+  979 1237 1243
+abuse | Elder abuse and adult protection | adapted | Reporting and preventing abuse, neglect and scams aimed at older or dependent adults.
+  51 1445 1459 2021
+aging | Senior centers, dementia and aging services | shared | Area agencies on aging, dementia and the long-term care ombudsman.
+  814 1102 1677
+
+## veterans | Veterans and the National Guard | health | VLA | Veterans' services, homelessness, the Guard and military families
+services | Veterans' benefits and services | adapted | The Maine Bureau of Veterans' Services, help leaving the military, and hiring veterans.
+  58 620 662 1839
+health-housing | Veterans' health care and housing | shared | Keeping veterans housed, suicide prevention, and exposure to chemicals at Gagetown.
+  108 126 1640 2135
+guard | National Guard and military families | shared | Who may send the Guard to combat, military justice, and jobs for military spouses.
+  57 265 2130
+
+## schools | Schools | education | EDU | School funding, what schools teach, teachers, transfers, special education, safety
+funding | School funding | adapted | The state's school funding formula, how it counts students, and what districts may carry over.
+  181 193 318 324 501 673 1103 1518 2034 2226
+buildings | School buildings | shared | Building, repairing, heating and cooling schools, and who pays.
+  11 242 363 826 1087 1312 1887 1892
+staff | Teachers and school staff | shared | Pay, certification, training, vacancies and misconduct.
+  34 369 470 696 803 1163 1327 1357 1495 1571 1626 2015 2175 2192
+teaching | What schools teach | shared | The Learning Results, reading, math, money, history, health and outdoor education.
+  74 78 81 281 315 360 361 370 471 543 550 701 730 823 895 957 1069 1202 1395 1482 1543 1639 1701 1716 1740
+graduation | Testing and graduation | shared | Diplomas and graduation rates.
+  628 974
+special-education | Special education and restraint | adapted | Paying for special education, shortened days, and restraint and seclusion.
+  71 933 1098 1248 2172
+safety | School safety | shared | Threats, alarms, security officers, and what police share with schools.
+  21 168 386 808 1076
+discipline | Discipline, bullying and attendance | shared | Suspension, behavior and showing up.
+  165 322 1071 1097 2204
+health | Student health and school meals | shared | Meals, period products, seizures, start times, masks and care at school.
+  155 211 217 396 577 587 776 828 1123 1256 1461 1858 2017 2046 2064
+choice | Charter schools, private schools and home instruction | adapted | Charter schools, public money for private schools, home instruction, and the Maine School of Science and Mathematics.
+  220 282 420 482 787 854 1011 1718 1853 2008 2109
+transfers | Moving between school districts | maine | Superintendents' agreements that let a student attend another district, and tuition for students without a local school.
+  31 218 512 607 1588 1719 1760
+boards | School boards, districts and parents' rights | adapted | How districts are run, budget votes, joining and leaving a district, curriculum openness and parents' consent.
+  22 323 513 660 817 849 919 927 1271 1439 1466 1579 1586 1881 1992 2020 2050 2111
+career | Vocational schools and career training | shared | Career and technical education, adult education and internships.
+  972 1627 1705 1764 2014 2147
+after-school | After-school, summer and community programs | adapted | Community schools, summer school and programs outside the school day.
+  973 1332 1389 1624
+sports | School sports, facilities and names, by sex and gender | maine | Which teams, bathrooms and names students may use, and what schools must do.
+  233 868 1002 1134 1704 2239
+technology | Phones, AI and student data | shared | Phones and other devices in class, and artificial intelligence at school.
+  170 643 1234 2052
+other | Other school bills | shared | Fits none of the parts above, or covers several.
+  86 295 354
+
+## colleges | Colleges and universities | education | EDU | Tuition and aid, the University of Maine System, community colleges
+aid | College tuition and financial aid | shared | Free community college, scholarships and tuition waivers.
+  46 98 581 700 736 1118 1255 1759 2099
+loans | Student loans and debt | shared | Help repaying student loans.
+  651 1225 1574
+running | College programs, buildings and finances | adapted | State money for the University of Maine System and community colleges, law and medical schools, admissions and campus rules.
+  198 375 377 457 642 680 681 1014 1162 1219 1285 1533 1558 1833 2045 2098
+
+## families | Children, families and disability services | education | HHS | Child protection, child care, General Assistance, food and cash help, disability services
+child-protection | Foster care and child protection | shared | Reporting and investigating abuse and neglect, foster care, court cases, and who watches the department.
+  52 84 99 122 156 431 555 752 766 770 802 869 889 891 922 1001 1108 1233 1316 1397 1406 1409 1544 1893 1922 2105
+child-care | Child care and preschool | shared | Finding and paying for child care, licensing it, paying the people who do it, and public preschool.
+  202 203 346 388 437 561 1191 1280 1414 1421 1428 1469 1555 1689 1728 1736 1859 1955 2066 2114
+general-assistance | General Assistance | maine | The help towns must give people who can't pay for basic needs: who qualifies, limits, and how much the State pays back.
+  453 637 657 978 1017 1029 1046 1066 1081 1178 1274 1959 1996
+cash-food | Cash and food assistance | shared | SNAP, TANF, state supplements to Social Security, and who may get them.
+  85 612 834 840 938 943 1367 1707 1711 2051 2122
+developmental | Autism and developmental disabilities | shared | Services, group homes and advocates for people with intellectual and developmental disabilities.
+  768 769 800 1509 1606 2117
+disability | Disability services and rights | adapted | Brain injury, medically complex children, and savings accounts for people with disabilities.
+  623 1540 1735
+caregivers | Caregivers and direct care workers | adapted | Respite and pay for family caregivers and for direct support workers.
+  279 709 815 1932
+children | Services for children and parents | shared | Help for parents before trouble starts, childhood trauma, camps and youth programs.
+  134 1060 1061 1199 1261 1703
+
+## energy | Energy and utilities | climate | EUT | Electric bills, solar and net energy billing, power lines, water districts
+bills | Utility bills and help paying them | shared | What electricity, heat and water cost, how prices are set, and help for people who can't pay.
+  186 241 466 568 585 633 905 995 1075 1080 1223 1792 1949 1952 1966 2112 2203
+solar | Solar power and net energy billing | adapted | Net energy billing and who pays for it, where solar goes, and small plug-in panels.
+  32 257 359 450 515 711 801 830 839 906 935 1207 1317 1321 1730 1777 1860 1936 1964 1976
+sources | Hydro, wind, nuclear and storage | adapted | Other ways to make and store electricity.
+  300 342 371 601 1130
+grid | Power lines, utility poles and the grid | adapted | Transmission lines, planning the grid, taking land for lines, and utility poles.
+  197 469 596 694 810 838 873 1240 1675 1726 1913 2038 2113
+goals | Clean energy goals and buying power | adapted | How much power must be renewable, contracts to buy it, and jobs in the change to cleaner energy.
+  204 343 444 597 638 897 1063 1250 1251 1420 1700 1850 1868
+efficiency | Energy efficiency and weatherization | adapted | The Efficiency Maine Trust, home energy help, and using less at peak times.
+  946 996 1158 1967 2140 2220
+heating | Natural gas, wood and heating fuels | adapted | Wood heat, natural gas, shared heat networks, and keeping a choice of fuel.
+  502 556 1212 1473 1513 1525 1585 1619
+electric-vehicles | Electric vehicles | shared | Fees on electric vehicles, chargers and rebates.
+  622 1133 1242? 1258 1875
+overseers | Who oversees utilities and energy | maine | The Public Utilities Commission, the Public Advocate, the new Department of Energy Resources, and rules for utility companies.
+  301 837 860 861 1048 1160 1270 1309 1358 1405 1412 1592 1686 1929? 1963 2153
+water-districts | Water, sewer and sanitary districts | maine | Charters, debt limits and boundaries of local water and sewer districts.
+  114 293 481 832 1127 1346 1747 2041 2043 2234 2243
+
+## environment | Environment | climate | ENR ACF | PFAS, dams, trash and recycling, public land, shorelines, pets
+pfas | PFAS | maine | "Forever chemicals" in water, soil, products and firefighting foam: testing, limits and help for people affected.
+  130 222 400 407 451 493 827 987 1111 1326 1557 1604 1786 1903 1982
+drinking-water | Drinking water and wells | adapted | Private wells, who may use groundwater, and studying the State's water.
+  500 757 1696 2115
+water-quality | Water quality, sewers and septic systems | adapted | Lakes and rivers, storm water, sewage and discharge permits.
+  25 296 401 465 646 1550 2187
+toxics | Toxic chemicals and pollution | shared | Cosmetics, artificial turf, oil terminals, salvage yards and cleanup money.
+  26 317 1165 1177 1507
+trash | Trash, recycling and landfills | adapted | The Juniper Ridge landfill, sludge, batteries, food waste and town trash.
+  92 121 231 235 297 474 605 920 1035 1065 1349 1519 1633 1782 1793 2070 2227
+bottles | Bottle deposits, plastics and packaging | adapted | The bottle bill, bag fees, foam and plastic containers, and who pays to recycle packaging.
+  56 69 476 479 1122 1306 1423 1564 1582 1721 1928 2036 2141
+dams | Dams and hydropower permits | maine | Repairing, removing, owning and permitting dams, and the lakes behind them.
+  62 212 430 529 531 846 1083 1210 1382 1698 1848 2174
+shorelines | Beaches, wetlands and shorelines | adapted | Seawalls, dunes, vernal pools and building near the water.
+  65 228 488 497 630 735 1882 1904 2063 2171
+climate | Climate change and flooding | shared | The State's climate goals, flood data, who pays for damage, and bills against geoengineering.
+  495 499 560 635 758 825 1037 1472 1808 1870 2037
+public-land | Parks, trails and public land | adapted | State parks, Land for Maine's Future, conservation easements, trails and land the State sells or buys.
+  24 183 226 362 491 510 593 1043 1054 1072 1093 1529 1724 1762 2006
+permits | Environmental permits and boards | maine | How the Department and Board of Environmental Protection decide, and what large projects must show.
+  36 75 138 269 383 708 1458 2210
+mining | Mining and quarries | maine | Metal mining, quarries and blasting.
+  704 795 1073
+pets | Pets and animal welfare | shared | Dog licenses, kennels, rescues and rabies.
+  133 308 498 528 1057 1771
+
+## farming | Farming and forestry | climate | ACF | Farms, local food, timber, pesticides, agricultural fairs
+farms | Farms and farmland | shared | Money, land, taxes and rules for farms and what they grow.
+  299 473? 606 942 1140 1252 1297 1386 1450 1528 1655 1699 1739 1925 1999 2094
+meat | Meat and poultry | maine | Inspecting and processing meat and poultry, and lab-grown meat.
+  311 1198 1257 1601 2238
+food | Local food and food banks | shared | Hunger, food banks, and buying food from Maine farms.
+  124 415 468 1141 1605 2004 2040
+forests | Forests and logging | maine | Timber harvesting, wood products, forest carbon and forest fires.
+  39 261 379 417 750 798
+fairs | Agricultural fairs | maine | Licenses, dates and state money for fairs.
+  932 1213 2026 2096
+pesticides | Pesticides and pollinators | shared | Which pesticides may be used, where, and penalties for misuse.
+  356 1201 1323 1697
+
+## fishing | Commercial fishing and the coast | climate | MAR | Lobster, elvers, scallops, aquaculture, working waterfronts
+lobster | Lobster and crab | maine | Licenses, waiting lists, trap limits, sizes and marketing.
+  336 851 1341 1561 1790 2002
+elvers | Elvers and river herring | maine | Baby eels, alewives, and the licenses to catch and sell them.
+  44 325 816 1094
+shellfish | Scallops, shellfish, menhaden and other catches | maine | Licenses, seasons and limits for scallops, shrimp, halibut, green crab, menhaden and shellfish.
+  214 489 1176 1253 1352 1353 1503 1678 1679 2031
+aquaculture | Aquaculture and seaweed | maine | Leases to grow fish, oysters and seaweed, and testing what is grown.
+  64 1026 1279 1595 1596 1722 1991 2025
+waterfront | Working waterfronts | maine | Keeping wharves and access for people who fish, and rebuilding after storms.
+  619 744 1023 1168 1245 1433 1625 1694 1845 1864 2143
+management | How marine fisheries are managed | maine | The Department of Marine Resources, ocean boundaries, suspensions and safety at sea.
+  144 475 553 687 968 1319 1708 2013 2024
+
+## outdoors | Hunting, fishing and the outdoors | climate | IFW | Hunting, freshwater fishing, ATVs, boats, wildlife, access to land
+hunting | Hunting and trapping | maine | Seasons, permits and limits for deer, moose, turkey and coyote, Sunday hunting, and young hunters.
+  6 40 139 205 439 441 716 751 777 820 866 937 988 1050 1293 1322 1343 1364 1403 1430 1438 1692 2054 2217
+freshwater-fishing | Freshwater fishing | maine | Rules for lakes and rivers, hatcheries, bait and ice fishing derbies.
+  47 76 77 728 940 971 1142 1478
+atvs | ATVs, snowmobiles and trails | adapted | Registering ATVs, how big they may be, where they may go, and money for trails.
+  19 276 341 350 557 1051 1547 1565
+boats | Boats, moorings and docks | maine | Life jackets, registration, moorings, floating structures and public launches.
+  153 173 1042 1435 1448 1763 2023 2215
+wildlife | Wildlife and habitat | adapted | Loons, endangered animals, invasive species and natural areas.
+  171 402 1095 1241 1548 1661 2118 2240
+access | Public access to private land | maine | Keeping land open to the public, and protecting owners who do.
+  976 1308 1441 1623 1953 2221
+licenses | Licenses, guides and agency rules | maine | What licenses cost and who gets them free, outfitters, sporting camps, and yearly changes to the wildlife laws.
+  27 95 101 157 552 964 1171 1532 1737 2055 2236
+
+## elections | Elections and voting | democracy | VLA | Voter ID, ranked-choice voting, absentee ballots, campaign money
+voter-id | Voter registration, ID and eligibility | shared | Who may vote, showing identification, and registering.
+  38 175 266 349 397 734 1149 1431 1437 1446 1880
+absentee | Absentee and early voting | adapted | Getting, returning and counting absentee ballots.
+  158 718 1148 1527
+ranked-choice | Ranked-choice voting and primaries | adapted | Where ranked-choice voting is used, and who may vote in and run in a primary.
+  234 309 656 668 911 1422 1666
+electors | Presidential electors | maine | The National Popular Vote compact and how Maine divides its electoral votes.
+  252 1356 1373
+campaign-money | Campaign money, lobbying and ethics | adapted | Contributions, the Maine Clean Election Act, disclosure, and rules for lobbyists.
+  9 118 207 390 454 517 818 855 951 1229 1350 1415 1576 1690 1787 1814 2000
+running | How elections are run and protected | shared | Ballots, counting, recounts, petitions and what may happen at the polls.
+  13 199 313 600 615 1116 1289 1381 1685 1702 1977
+
+## courts | Courts and the justice system | democracy | JUD CJPS | Public defense, crime and sentences, family law, civil rights, lawsuits
+courthouses | Courts, judges and juries | shared | Judges, juries, courthouses, court fees, filing online and treatment courts.
+  8 16 20 338 530 640 654 738 739 753 779 879 921 924 1032 1085 1266 1370 1371 1715 1810 1823 1896 1909 1965 1997 2205
+public-defense | Public defense and legal aid | maine | Lawyers for people who can't afford one: how they are assigned, trained and paid, and legal help in rural Maine.
+  374 456 883 884 1022 1101 1175 1491 1650 1691 1706 1796 1801 1802 1825 2059 2193 2194 2195
+trials | Bail, evidence and criminal trials | shared | Bail, speedy trials, and what each side must share.
+  179 267 340 428 527 1536 1607 1780 1817
+crimes | Crimes and penalties | shared | What is a crime, self-defense, and penalties for theft, robbery and assault.
+  303 330 486 532 592 688 986 1146 1147 1189 1773 1888 1930
+drug-laws | Drug laws and penalties | shared | Penalties for having and selling drugs.
+  59 717 771 1034 1200 1263 1288 1366 1779
+sentences | Sentences and criminal records | shared | Mandatory minimums, life sentences, wrongful convictions, and sealing old records.
+  246 259 268 425 449 737 1113 1335 1856 1871 1911 1916 1917 1918 1919
+juvenile | Juvenile justice | shared | Young people charged with crimes, and the Long Creek youth center.
+  42 102 535 740 1849 1923 2126
+domestic-violence | Domestic violence and crime victims | shared | Protection orders, help for victims, and programs for people who abuse.
+  43 458 534 586 665 666 670 809 875 950 981 1129 1139 1572 1598 1811 2120 2163
+sexual-assault | Sexual assault and trafficking | shared | Evidence kits, help for survivors, time limits and penalties.
+  117 332 385 412 524 549 1427 1651 1695 1805 1816 1877 1978 2136 2168 2207
+family-law | Divorce, custody and parents' rights | adapted | Divorce, custody, visits, spousal support, marriage age and family court.
+  492 504 541 1185 1618 1832 1842 1974 2142
+probate | Wills, estates and guardians | shared | Probate courts, small estates and guardianship of adults.
+  505 966 1173 1440 1545 1766
+property | Land, deeds and property rights | shared | Deed fraud, unfair transfers and limits on landscaping rules.
+  353 1027 1132 2182
+lawsuits | Lawsuits and liability | shared | Suing the State, a town, a school or a business, and who is protected from it.
+  227 1008 1222 1347 1348 1660 1667 1761 1994
+civil-rights | Civil rights and discrimination | adapted | The Maine Human Rights Act: whom it protects, and how it is enforced.
+  10 141 260 284 426 1136 1337 1351 1432 1647 1898
+personal-privacy | Surveillance, doxing and personal privacy | shared | Doxing, private and faked images, and officials' home addresses.
+  230 537 1944 2121
+
+## public-safety | Public safety | democracy | CJPS JUD | Guns, police, prisons and jails, fire, immigration enforcement
+guns | Guns and other weapons | shared | Buying, carrying, storing and giving up guns, waiting periods and extreme risk orders.
+  208 411 424 525 677 829 885 953 983 998 1009 1049 1062 1104 1109 1120 1126 1137 1174 1187 1230 1299 1378 1379 1463 1743 1821 1867 2032
+police | Police staffing, training and conduct | adapted | Hiring and training officers, state police in rural counties, and holding police to account.
+  298 419 461 477 523 639 723 726 993 1295 1600 1671 1784 2073 2081 2165
+prisons | Prisons and jails | shared | Conditions, costs and work in prisons, and who pays for county jails.
+  17 18 45 97 333 334 405 533 626 647 719 852 930 931 1000 1693 1710 1725 1749 1775 1950 1962 1979 2058 2157 2232 2235
+reentry | Parole, probation and reentry | shared | Supervision outside prison, bringing back parole, and coming home.
+  244 418 421 423 648 822 1074 1684 1844 1941 2161
+fire | Fire safety and fire departments | shared | Fire departments, alarms and detectors, fireworks and campfires.
+  28 679 939 1005 1179 1526 1659 2012 2016 2076 2100 2223
+emergencies | Emergency and disaster preparedness | shared | Storms, 911, emergency broadcasts and homeland security.
+  1 120 224 692 1436 2003 2107
+immigration | Immigration enforcement | shared | How state and local police work with federal immigration officers, and what agencies share.
+  387 422 1259 1318 1656 1971 2106
+missing | Solving crimes and finding missing people | shared | Missing people, Silver Alerts, unidentified remains and crime labs.
+  172 496 540 904 1150
+sex-offenders | Sex offender registry | shared | Who is on the registry and where they may live.
+  1215 1836
+responders | Support for first responders | adapted | Peer support, wellness and length-of-service awards.
+  786 882 1830 1980
+other | Other public safety bills | shared | Fits none of the parts above.
+  352 485
+
+## state-government | State government | democracy | SLG | The Legislature, emergency powers, public records, state officers, agency rules
+legislature | The Legislature | shared | Sessions, pay, districts, committees and how laws are made.
+  127 132 136 196 216 273 316 434 590 624 775 944 954 1004 1059 1546 1563 1575 1577 1629 1649 1668 1673 1968
+officers | Choosing state officers | maine | Whether voters or the Legislature should pick the Secretary of State, Attorney General, Treasurer and Auditor.
+  147 148 149 150 452 455 508 749 1052 1068 1161 1193 1303 1454
+governor | The Governor and emergency powers | maine | How long an emergency lasts, who can end it, and the Governor's spending.
+  119 551 789 1331 1524 1573 1594
+records | Public records and open meetings | shared | The Freedom of Access Act: what is public, how fast agencies must answer, and what it costs.
+  12 152 251 1399 1484 1645 1683 1742 1788 1797 1813 1824 1826 1827 1828 2219
+rules | Agency rules | adapted | How agencies make rules, how long rules last, and who reviews them.
+  236 490 965 1131 1262 1372 1408 1778
+buying | Government purchasing | shared | Bids, contracts and grants.
+  100 602 857 1449 1494
+budget | State budget, borrowing and audits | adapted | How the State budgets, borrows, invests and checks its spending.
+  594 678 1383 1521 1636 2156
+buildings | State land and buildings | adapted | Land the State sells, safety in state buildings, and who may be kept out of them.
+  50 774 984 1121 1776 1958 2138 2139 2150
+symbols | State symbols, holidays and awareness days | adapted | Holidays, daylight time, official animals and songs, place names, and days that mark a cause.
+  3 4 53 72 73 80 247 254 321 373 567 702 724 804 1214 2069
+agencies | State agencies, boards and commissions | adapted | Creating, closing and staffing state offices and boards.
+  129 135 564 693 732 1155 1566 1593 1969 2228
+other | Other state government bills | shared | Fits none of the parts above.
+  695
+
+## local-government | Towns and counties | democracy | SLG | How towns and counties are run, town roads, local votes, the unorganized territory
+running | How towns are run | adapted | Town meetings, officers, contracts, notices and boundaries.
+  991 1090 1091 1196 1560 1995 2042 2214
+counties | Counties | maine | County commissioners, budgets, sheriffs and registers of deeds.
+  286 358 915 1153 1542 1556 1741 1767 1884 2009 2158
+votes | Local votes and referendums | maine | How many people must vote for a local measure to pass, and recounts.
+  1388 1483 1517 1635
+budgets | Local budgets, borrowing and state mandates | adapted | Limits on local taxes and debt, and what the State makes towns pay for.
+  542 634 1013
+town-roads | Town ways and private roads | maine | Abandoned and discontinued roads, and who keeps private roads up.
+  928 994 1985
+local-rules | Local rules and fines | shared | What towns may regulate: lights, dangerous buildings, street vendors.
+  1417 1462 1628 1934
+unorganized | The unorganized territory | maine | Land use, services and taxes where there is no town government, and towns giving theirs up.
+  41 103? 398 870 1302 1584 2039 2075 2222
+
+## public-employees | Public employees and pensions | democracy | LAB SLG | State retirement, retiree health insurance, state workers' pay
+pensions | Pension amounts and cost-of-living raises | shared | How much retired state workers and teachers get, and raises for inflation.
+  900 1003 1021 1040 1791 1872
+special-plans | Early retirement and special plans | adapted | Which jobs can retire early, and with what benefit.
+  137 579 794 1124 1236 2067 2085
+retirement-rules | How the retirement system is run | adapted | Counting years of service, contributions, and the Maine Public Employees Retirement System.
+  89 240 462 1025 1218 1611 1670 1947 2022
+disability | Disability and line-of-duty benefits | shared | Benefits for public workers hurt on the job and for their families.
+  669 1114 1638 2093 2145 2169
+health | Health insurance for public employees | shared | Coverage and premiums for state workers, teachers and retirees, and who may join the plan.
+  91 111 328 467 707 848 999 1115 2148
+pay | Pay, hiring and civil service | adapted | Collective bargaining money, pay studies, probation and hiring rules.
+  914 1105 1265 1539 1744 1986 1987 1988 2086 2090 2180 2245
+
+## wabanaki | Wabanaki Nations | democracy | JUD | Self-government, tribal taxes and gaming, Wabanaki studies
+self-government | Recognition and self-government | maine | The Settlement Acts, what authority the Wabanaki Nations have, and recognizing tribes.
+  391 395 812 813 958 1900
+taxes-gaming | Tribal taxes and gaming | maine | How tribal land, sales and income are taxed, and gaming revenue.
+  785 982 1164 1260 1851
+culture | Education, culture and services | maine | Wabanaki studies, access to parks, fisheries and tribal police.
+  14 339 1172 1474 1933
+
+## jobs | Jobs and workers' rights | work | LAB | Paid family leave, wages, farmworkers, unemployment, job training
+paid-leave | Paid leave and time off | shared | Paid family and medical leave, and earned paid leave.
+  55 406 539 575 833 894 952 1169 1221 1249 1273 1307 1333 1400 1712 2018
+wages | Minimum wage, overtime and hours | shared | The minimum wage, overtime, and pay for showing up.
+  112 206 598 599 653 853 1267 1492 1865
+farmworkers | Farmworkers | maine | Pay, housing and the right to organize for people who work on farms.
+  357 588 589 655 2089
+fair-pay | Fair pay, discrimination and harassment | adapted | Posting pay, wage gaps between women and men, and harassment at work.
+  54 522 799 941 1554
+hiring | Hiring, hours and job rules | adapted | Teen workers, flexible hours, monitoring workers, drug tests, app-based and domestic work.
+  60 61 618 644 877 1774 2110
+wage-theft | Wage theft and labor law enforcement | adapted | Getting paid what is owed, and enforcing labor law.
+  66 573 1587 1748 2049
+injuries | Workplace safety and injured workers | shared | Workers' compensation, indoor air and safety training.
+  82 131 572 1195 1407 1993
+unemployment | Unemployment insurance | shared | Who qualifies, how much they get, and what employers pay.
+  664 706 797 1538 2101
+training | Job training and apprenticeships | shared | Career exploration, trades, credentials and the state workforce board.
+  87 725 783 876? 967 1117 1465 1653 1812 1956
+unions | Unions and collective bargaining | shared | Union fees and the Maine Labor Relations Board.
+  187 2218
+other | Other jobs bills | shared | Fits none of the parts above.
+  571 574
+
+## taxes | Taxes | work | TAX | Property, income and sales taxes, the homestead exemption, revenue sharing
+homestead | Homestead exemption and property tax relief | adapted | Lower property taxes for people who live in their homes, older residents and people with low incomes.
+  7 140 264 294 326 559 565 570 658 715 934 1112 1144 1304 1481 1541 1665 1729 1770 2244
+property | Property tax rules and bills | shared | How property is valued, taxed at different rates, exempted and appealed.
+  432 438 614 1278 1325 1355 1368 1464 1506 1591 1610 1630 1795 1852 1885
+liens | Tax liens and foreclosures by towns | maine | What happens to a home when property taxes aren't paid.
+  399 526 745 1841 1895
+veterans | Tax relief for veterans and the military | shared | Property and income tax breaks for veterans and their survivors.
+  366 888 892 909 1857
+town-money | Revenue sharing and tax increment financing | maine | State money shared with towns, and how towns use new tax value to pay for projects.
+  185 237 283 382 652 1044 1045 1291 1537 1621 1798 1931
+local-taxes | Local option taxes | adapted | Letting towns add their own tax on lodging, meals or other sales.
+  632 746 1641 1869
+income | Income and estate taxes | shared | Tax rates and brackets, taxes on high incomes, deductions, and ending the income tax.
+  106 229 671 714 856 1047 1089 1294 1363 1520 1617 1622 1682 1899
+sales | Sales, lodging and use taxes | adapted | What is taxed at the register, exemptions, and rates.
+  145 190 192 225 256 291 372 440 443 908 1056 1077 1099 1211 1313 1330 1505 1515 1602 1734 1807 1954 2078
+business | Business taxes | shared | Corporate income, business equipment and mining taxes.
+  191 223 819 936 1206 1603 1664 1879 1939
+credits | Tax credits for businesses and industries | maine | Credits meant to start companies, research, processing and investment.
+  125 756 926 1217 1275 1889 1951 2044
+vehicles | Vehicle excise and fuel taxes | adapted | The tax on cars, campers and gasoline, and who doesn't pay it.
+  15 305 611 807 1581 1732 1781
+collection | State tax collection and limits | adapted | Updating the tax code, appeals, amnesty, and limits on raising taxes.
+  48 68 221 288 778 1107 1499 1553 1818 1876 2010 2178 2188
+
+## technology | Technology, AI and privacy | work | EUT JUD | Data privacy, artificial intelligence, data centers, internet
+privacy | Data privacy and cybersecurity | shared | What companies and agencies may do with people's data, and keeping it safe.
+  595 1088 1224 1284 1822 2092 2103
+ai | Artificial intelligence | shared | Telling people when they are talking to a machine, chatbots, and AI in state decisions and therapy.
+  872 1727 2082 2162
+children-online | Social media and children online | shared | Age limits and age checks.
+  844 1873
+internet | Internet, phone and cable service | shared | Broadband, net neutrality and wireless signals.
+  536 878 1096 1752 1975
+data-centers | Data centers | maine | Where data centers may go, the power they use, and tax breaks for them.
+  307 713 912
+
+## economy | Economy and small business | work | HED VLA | Small business, new industries, redevelopment, casinos and lottery
+small-business | Small businesses and business rules | adapted | Loans and help for small businesses, and old Sunday closing laws.
+  195 277 337 691 1208 1500 1733
+new-industries | New industries and jobs | shared | Research, life sciences, space, the blue economy and trade.
+  483? 506 629 788 1336 1516 1643 1863 1943 2216
+regions | Redevelopment and regional growth | adapted | Reusing old buildings and bases, and the Maine Redevelopment Land Bank.
+  351 901 945 1170 1338 1637 1819
+gaming | Casinos, sports betting and the lottery | shared | Sports betting, casinos, raffles, beano, fantasy contests, harness racing and the lottery.
+  33 213 404 793 811 835 863 1086 1188 1434 1490 1838 1862 1902 2007 2048 2080 2095
+
+## consumers | Consumer protection and licensing | work | HED HCIFS VLA LAB | Prices and fees, car repair, alcohol, licenses for trades
+prices | Prices, fees and event tickets | adapted | Hidden fees, changing prices, card surcharges, paper bills and ticket resale.
+  151 414 913 992 1031 1159 1180 1504 1597 1894 1907 2061
+repair | The right to repair | maine | Who can get the parts, tools and data to fix cars and electronics.
+  292 442 1227 1228 1394 1467 1468 1908 2211
+vehicles | Buying cars, boats and sleds | adapted | Dealers, manufacturers and advertising.
+  188 1296 1324 2104 2179
+warranties | Warranties, subscriptions and fair dealing | adapted | Implied warranties, canceling a subscription, self-storage, and the Unfair Trade Practices Act.
+  88 194 1300 1391 1642
+alcohol | Alcohol sales rules | shared | Who may sell, make, ship and taste beer, wine and spirits.
+  262 494 631 636 683 684 1033 1092 1334 1354 1376 1456 1551 1754 1855 2155 2160
+trades | Licenses for trades and services | shared | Licenses for electricians, contractors, hairdressers, accountants and others.
+  116 271 272 409 509 545 576 578 767 1226 1393 1789 1861 1905 1935 2035 2084 2087
+real-estate | Real estate agents, appraisers and sales | adapted | What sellers must disclose, and appraisers' licenses.
+  413 1514
+
+## insurance | Insurance, banking and loans | work | HCIFS | Car and home insurance, banks, loans, cryptocurrency, retirement savings
+auto | Auto insurance | shared | What car and truck insurance must cover and cost.
+  899 918 1064 1276 1401
+other-insurance | Home, life and other insurance | adapted | Funeral insurance, insurance agents, and insurers and climate risk.
+  867 881 1674
+banks | Banks, credit unions and payments | adapted | Account fees, money transfers, payroll companies and securities.
+  142 580 720 880 1110 1392 2060 2072
+loans | Mortgages, loans and debt | adapted | Small loans, credit cards, mortgages, pay advances, and loans during a government shutdown.
+  201 314 381 874 1901 1915 2056 2102
+crypto | Cryptocurrency and financial fraud | adapted | Crypto kiosks, wallets and taxes.
+  1197 1205 1286 1339 1475 1998
+saving | Saving and retirement plans | adapted | The Maine Retirement Savings Program for workers without a plan.
+  344 355 1283
+
+## cannabis | Cannabis and hemp | work | VLA | Adult use, medical cannabis, testing, hemp products
+adult-use | Cannabis licenses, sales and taxes | shared | Growing, selling and taxing adult use cannabis, and sharing the money with towns.
+  177 302 347 392 584 859 1314 1365 1654 1669 1672 1820 1831 1897 1942
+testing | Cannabis safety, labels and advertising | shared | Testing, radiation, labels and ads.
+  104 368 903 959 1488 1567 1620
+medical | Medical cannabis | shared | Patients, caregivers and background checks for them.
+  544 929 948 1038 1559 1609 1717 1840 1847
+illegal | Illegal growing | maine | Finding and stopping unlicensed growing operations.
+  1320 1455 1535 1608
+hemp | Hemp products that can intoxicate | maine | Who may buy them, and how they are taxed.
+  548 1920 1960 1983
+
+## many | Budget bills and bills on many subjects | - | - | -
+many | Budget bills and bills on many subjects | shared | State budgets and yearly corrections to the laws. They are in no part of any issue.
+  209 210 608 609 699 705 780 781 1984 2170 2212

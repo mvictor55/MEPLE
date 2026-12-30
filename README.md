@@ -135,6 +135,20 @@ sides set by reading a letter. `pipeline.build` applies it, recording
 `position_source` as `model`, `person` or `none`, and keeping a replaced keyword
 label in `keyword_label`; keyword labels stay `inferred`.
 
+**Issues** (`python -m pipeline.issues`, after `build`) follow MAPLE 3.0's hierarchy: topic, issue, part, proposal, bill.
+`issues_manual/sort.txt` holds the issues, their parts, the committees that work on each issue, and the one part every bill
+is in. Edit it by hand to move a bill or rename a part, then run the step; it stops if a bill is missing or listed twice.
+It writes `site/data/issues.json`, and the site leaves the issue pages out if that file is absent.
+
+- The committee a bill was sent to sets the issue it mainly belongs to (the official record). The part is MEPLE's own
+  sorting. Where the two point to different issues the bill is on both pages, and `#/issues/how` lists the largest groups.
+- AI drafted the parts and sorted the bills, from each title and the start of its official summary. Nobody has checked it.
+- A Maine bill keeps one LD number, so a proposal is nearly always one bill. Bills are joined only when they have the same
+  title (after MAPLE's verb-form rule) and were filed in the same year of the session.
+- "Passed, not funded" means both chambers passed the bill and its last recorded move left it on the Special Appropriations
+  Table when the Legislature adjourned.
+- "Report a wrong place" on a bill's page posts to the Netlify form `wrong-place`.
+
 ## Running the pipeline
 
 Needs Python 3.11+, `pip install -r requirements.txt`, `playwright install chromium`,
